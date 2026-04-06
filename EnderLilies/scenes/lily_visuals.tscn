@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://lb0kl26nesj5"]
+
+[ext_resource type="SpineSkeletonDataResource" uid="uid://m2wsruda0qha" path="res://EnderLilies/spine/lily_spine_data.tres" id="1_520sg"]
+
+[node name="LilyCharacter" type="Node2D"]
+
+[node name="Visuals" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("1_520sg")
+preview_skin = "p0001_Lily"
+preview_animation = "locomotion/idle"
+preview_frame = false
+preview_time = 0.0
+unique_name_in_owner = true
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -124.0
+offset_top = -532.0
+offset_right = 137.0
+offset_bottom = 17.0
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-25, -496)
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(14, -246)

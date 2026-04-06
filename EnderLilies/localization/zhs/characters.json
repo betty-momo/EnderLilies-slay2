@@ -1,0 +1,19 @@
+{
+  "ENDERLILIES-LILY_CHARACTER.title": "莉莉",
+  "ENDERLILIES-LILY_CHARACTER.titleObject": "莉莉",
+  "ENDERLILIES-LILY_CHARACTER.description": "来自[purple]边陲之国[/purple]的幸存白巫女。\n 她在净化污秽的旅途中来到了尖塔，召唤[purple]守护者[/purple]为她而战。",
+
+  
+  "ENDERLILIES-LILY_CHARACTER.pronounSubject": "她",
+  "ENDERLILIES-LILY_CHARACTER.pronounObject": "她",
+  "ENDERLILIES-LILY_CHARACTER.pronounPossessive": "她的",
+  "ENDERLILIES-LILY_CHARACTER.possessiveAdjective": "她的",
+
+  "ENDERLILIES-LILY_CHARACTER.aromaPrinciple": "[sine][white]……净化……[/white][/sine]",
+  "ENDERLILIES-LILY_CHARACTER.goldMonologue": "[sine]这些碎片……能唤醒记忆吗？[/sine]",
+  "ENDERLILIES-LILY_CHARACTER.eventDeathPrevention": "还没有……结束……",
+
+  "ENDERLILIES-LILY_CHARACTER.cardsModifierTitle": "莉莉卡牌",
+  "ENDERLILIES-LILY_CHARACTER.cardsModifierDescription": "白巫女的卡牌将出现在奖励中。",
+  "ENDERLILIES-LILY_CHARACTER.unlockText": "用[pink]任意角色[/pink]通关一次来解锁莉莉。"
+}

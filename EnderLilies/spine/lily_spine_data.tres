@@ -1,0 +1,8 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3 uid="uid://m2wsruda0qha"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://b3e6t8o3dy4a5" path="res://EnderLilies/spine/p0001_Lily.atlas" id="1_pufbx"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://c4kvtyiscl1uw" path="res://EnderLilies/spine/p0001_Lily.skel" id="2_pufbx"]
+
+[resource]
+atlas_res = ExtResource("1_pufbx")
+skeleton_file_res = ExtResource("2_pufbx")

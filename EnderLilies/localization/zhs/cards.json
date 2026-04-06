@@ -1,0 +1,7 @@
+{
+  "ENDERLILIES-LILY_STRIKE.title": "打击",
+  "ENDERLILIES-LILY_STRIKE.description": "造成 {Damage:diff()} 点伤害。",
+
+  "ENDERLILIES-LILY_DEFEND.title": "防御",
+  "ENDERLILIES-LILY_DEFEND.description": "获得 {Block:diff()} 点格挡。"
+}

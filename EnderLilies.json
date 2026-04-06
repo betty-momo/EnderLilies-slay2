@@ -1,0 +1,11 @@
+{
+  "id": "EnderLilies",           
+  "name": "终焉之莉莉",
+  "author": "Betty",
+  "description": "终焉之莉莉角色Mod",
+  "version": "1.0",
+  "has_pck": true,         
+  "has_dll": true,        
+  "dependencies": ["BaseLib"],    
+  "affects_gameplay": true 
+}

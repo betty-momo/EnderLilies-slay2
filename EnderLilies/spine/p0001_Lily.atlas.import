@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://b3e6t8o3dy4a5"
+path="res://.godot/imported/p0001_Lily.atlas-9597f03202e6f3963baa3e868b91b919.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/p0001_Lily.atlas"
+dest_files=["res://.godot/imported/p0001_Lily.atlas-9597f03202e6f3963baa3e868b91b919.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"
