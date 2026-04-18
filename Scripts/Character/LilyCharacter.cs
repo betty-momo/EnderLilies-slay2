@@ -19,18 +19,20 @@ public class LilyCharacter : PlaceholderCharacterModel
     public override CharacterGender Gender => CharacterGender.Feminine;
     public override int StartingHp => 60;
 
-    // 初始卡组
+    // 初始卡组（与一代一致：4 打击 + 4 防御 + 终焉一击 + 咏叹调）
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<LilyStrike>(), ModelDb.Card<LilyStrike>(), ModelDb.Card<LilyStrike>(), 
-        ModelDb.Card<LilyStrike>(), ModelDb.Card<LilyStrike>(),
-        ModelDb.Card<LilyDefend>(), ModelDb.Card<LilyDefend>(), ModelDb.Card<LilyDefend>(), 
-        ModelDb.Card<LilyDefend>(), ModelDb.Card<LilyDefend>()
+        ModelDb.Card<LilyStrike>(), ModelDb.Card<LilyStrike>(), ModelDb.Card<LilyStrike>(), ModelDb.Card<LilyStrike>(),
+        ModelDb.Card<LilyDefend>(), ModelDb.Card<LilyDefend>(), ModelDb.Card<LilyDefend>(), ModelDb.Card<LilyDefend>(),
+        ModelDb.Card<FinalStrike>(),
+        ModelDb.Card<Aria>()
     ];
     public const string CharacterId = "EnderLilies-Lily_Character"; 
     
     // 初始遗物
-    public override IReadOnlyList<RelicModel> StartingRelics => [ ModelDb.Relic<BurningBlood>() ];
-
+// 在 LilyCharacter.cs 中修改
+    public override IReadOnlyList<RelicModel> StartingRelics => [ 
+        ModelDb.Relic<EnderLilies.Scripts.Relics.DullAmulet>() 
+    ];
     public override CardPoolModel CardPool => ModelDb.CardPool<LilyCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<LilyRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<LilyPotionPool>();

@@ -1,0 +1,5 @@
+{
+  "ENDERLILIES-DULL_AMULET.title": "黯淡的护符",
+  "ENDERLILIES-DULL_AMULET.description": "每回合当你打出第一张牌时：\n打出[orange]攻击牌[/orange]：对所有敌人造成 {Damage:diff()} 点伤害。\n打出[blue]技能牌[/blue]：获得 {Block:diff()} 点格挡。\n打出[gold]能力牌[/gold]：获得 {ArtifactPower:diff()} 层人工制品。",
+  "ENDERLILIES-DULL_AMULET.flavor": "[sine][white]“虽然已经失去了光泽，但它曾属于某位深爱着这个世界的白巫女。”[/white][/sine]"
+}

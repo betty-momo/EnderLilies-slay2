@@ -1,0 +1,63 @@
+{
+  "ENDERLILIES-RESIDUE_POWER.title": "残渣",
+  "ENDERLILIES-RESIDUE_POWER.description": "下个回合开始时，随机[blue]强化[/blue]若干张还未被强化的[gold]魂灵[/gold]卡。",
+  "ENDERLILIES-RESIDUE_POWER.smartDescription": "下个回合开始时，随机[blue]强化[/blue][blue]{Amount}[/blue]张还未被强化的[gold]魂灵[/gold]卡，然后[blue]消耗[/blue]。",
+
+  "ENDERLILIES-SOUL_EVOCATION_POWER.title": "唤魂",
+  "ENDERLILIES-SOUL_EVOCATION_POWER.description": "每当一张[gold]魂灵[/gold]卡被[blue]残渣[/blue]强化时，抽若干张牌。",
+  "ENDERLILIES-SOUL_EVOCATION_POWER.smartDescription": "每当一张[gold]魂灵[/gold]卡被[blue]残渣[/blue]强化时，抽[blue]{Amount}[/blue]张牌。",
+
+  "ENDERLILIES-EROSION_POWER.title": "侵蚀",
+  "ENDERLILIES-EROSION_POWER.description": "每累积[blue]10[/blue]点侵蚀，你打出的攻击牌造成[blue]+1[/blue]点伤害。",
+  "ENDERLILIES-EROSION_POWER.smartDescription": "当前[blue]{Amount}[/blue]点侵蚀，你的攻击牌造成[blue]+{Amount}÷10[/blue]点伤害。",
+
+  "ENDERLILIES-EGO_POWER.title": "本我",
+  "ENDERLILIES-EGO_POWER.description": "[gold]残渣[/gold]的强化效果改为[blue]手动选择[/blue]。",
+
+  "ENDERLILIES-RESOLVE_POWER.title": "决心",
+  "ENDERLILIES-RESOLVE_POWER.description": "自身[gold]污秽[/gold]层数达到[gold]最大生命值[/gold]才会死亡。",
+
+  "ENDERLILIES-MANEUVER_POWER.title": "周旋",
+  "ENDERLILIES-MANEUVER_POWER.description": "本回合内，每次受到来自玩家的未被格挡伤害，玩家获得该伤害一半的[gold]格挡[/gold]。",
+
+  "ENDERLILIES-FILTH_POWER.title": "污秽",
+  "ENDERLILIES-FILTH_POWER.description": "每累计[blue]10[/blue]层：造成普通伤害[blue]-1[/blue]，受到攻击伤害[blue]+10%[/blue]。\n若层数 ≥ 当前生命值，回合结束时死亡。",
+  "ENDERLILIES-FILTH_POWER.smartDescription": "当前[blue]{Amount}[/blue]层：造成普通伤害[blue]-{Amount}÷10[/blue]，受到攻击伤害[blue]+{Amount}÷10×10%[/blue]。\n若层数 ≥ 当前生命值（持有[gold]决心[/gold]时为最大生命值），回合结束时死亡。",
+
+  "ENDERLILIES-HIDDEN_EXPERIMENT_POWER.title": "隐藏的实验体",
+  "ENDERLILIES-HIDDEN_EXPERIMENT_POWER.description": "受到攻击伤害时，对所有敌人造成当前[gold]残渣[/gold]层数 + 额外点数的伤害。",
+  "ENDERLILIES-HIDDEN_EXPERIMENT_POWER.smartDescription": "受到攻击伤害时，对所有敌人造成当前[gold]残渣[/gold]层数 [blue]+{Amount}[/blue] 点伤害。",
+
+  "ENDERLILIES-WESTERN_MERCHANT_POWER.title": "西方商人",
+  "ENDERLILIES-WESTERN_MERCHANT_POWER.description": "回合结束时，随机对一名敌人造成伤害 3 次。",
+  "ENDERLILIES-WESTERN_MERCHANT_POWER.smartDescription": "回合结束时，随机对一名敌人造成[blue]{Amount}[/blue]点伤害 3 次。",
+
+  "ENDERLILIES-FALSE_DAWN_POWER.title": "虚假的黎明",
+  "ENDERLILIES-FALSE_DAWN_POWER.description": "本回合受到攻击伤害时，改为获得等量层数的[gold]污秽[/gold]（等量回血）。",
+
+  "ENDERLILIES-DRAGON_BREATH_POWER.title": "腐龙之息",
+  "ENDERLILIES-DRAGON_BREATH_POWER.description": "本回合内，每次对敌人造成未被格挡伤害，给予该敌人等量的[gold]污秽[/gold]。",
+
+  "ENDERLILIES-RAIN_OF_DEATH_POWER.title": "死亡之雨",
+  "ENDERLILIES-RAIN_OF_DEATH_POWER.description": "每回合开始时，所有角色获得等同于其[gold]最大生命值[/gold] 10% 的[gold]污秽[/gold]（最少 1）。",
+
+  "ENDERLILIES-FLOWER_WITCH_POWER.title": "花之魔女",
+  "ENDERLILIES-FLOWER_WITCH_POWER.description": "本回合内，每当你打出[gold]攻击[/gold]牌，对所有敌人造成伤害并获得[gold]残渣[/gold]。",
+  "ENDERLILIES-FLOWER_WITCH_POWER.smartDescription": "本回合内，每当你打出[gold]攻击[/gold]牌，对所有敌人造成伤害并获得[blue]{Amount}[/blue]层[gold]残渣[/gold]。",
+
+  "ENDERLILIES-MENTAL_PURIFICATION_POWER.title": "心灵净化",
+  "ENDERLILIES-MENTAL_PURIFICATION_POWER.description": "本回合造成的所有攻击伤害提升一定百分比。",
+  "ENDERLILIES-MENTAL_PURIFICATION_POWER.smartDescription": "本回合造成的所有攻击伤害提升 [blue]{Amount}%[/blue]。",
+
+  "ENDERLILIES-CIEL_ARMOR_POWER.title": "席尔装甲",
+  "ENDERLILIES-CIEL_ARMOR_POWER.description": "每回合开始时获得[gold]格挡[/gold]。",
+  "ENDERLILIES-CIEL_ARMOR_POWER.smartDescription": "每回合开始时获得 [blue]{Amount}[/blue] 点[gold]格挡[/gold]。",
+
+  "ENDERLILIES-BLACK_KNIGHT_SUMMONED_POWER.title": "黑骑士（守护）",
+  "ENDERLILIES-BLACK_KNIGHT_SUMMONED_POWER.description": "每回合开始时，你获得等量层数的[gold]活力[/gold]。",
+  "ENDERLILIES-BLACK_KNIGHT_SUMMONED_POWER.smartDescription": "每回合开始时，你获得 [blue]{Amount}[/blue] 层[gold]活力[/gold]。",
+
+  "ENDERLILIES-CIEL_GUARDIAN_SUMMONED_POWER.title": "席尔守卫（守护）",
+  "ENDERLILIES-CIEL_GUARDIAN_SUMMONED_POWER.description": "每回合开始时，你获得等量层数的[gold]席尔装甲[/gold]。",
+  "ENDERLILIES-CIEL_GUARDIAN_SUMMONED_POWER.smartDescription": "每回合开始时，你获得 [blue]{Amount}[/blue] 层[gold]席尔装甲[/gold]。"
+}
