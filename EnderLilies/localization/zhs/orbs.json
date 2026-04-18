@@ -1,0 +1,9 @@
+{
+  "ENDERLILIES-BLACK_KNIGHT_ORB.title": "黑骑士",
+  "ENDERLILIES-BLACK_KNIGHT_ORB.description": "每回合开始：给予你[gold]活力[/gold]。\n奥义：对所有敌人造成伤害。",
+  "ENDERLILIES-BLACK_KNIGHT_ORB.smartDescription": "每回合开始：给予你 [blue]{Passive}[/blue] 层[gold]活力[/gold]。\n奥义：对所有敌人造成 [blue]{Evoke}[/blue] 点伤害。",
+
+  "ENDERLILIES-CIEL_GUARDIAN_ORB.title": "席尔守卫",
+  "ENDERLILIES-CIEL_GUARDIAN_ORB.description": "每回合开始：给予你[gold]席尔装甲[/gold]。\n奥义：对随机敌人造成伤害 3 次。",
+  "ENDERLILIES-CIEL_GUARDIAN_ORB.smartDescription": "每回合开始：给予你 [blue]{Passive}[/blue] 层[gold]席尔装甲[/gold]。\n奥义：对随机敌人造成 [blue]{Evoke}[/blue] 点伤害 3 次。"
+}

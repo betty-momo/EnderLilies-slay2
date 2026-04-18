@@ -41,6 +41,12 @@ public class LilyCharacter : PlaceholderCharacterModel
     public override string CustomVisualPath => "res://EnderLilies/scenes/lily_visuals.tscn";
     public override string CustomCharacterSelectBg => "res://EnderLilies/scenes/lily_select_bg.tscn";
     public override string CustomCharacterSelectIconPath => "res://EnderLilies/images/ui/char_select_icon.png";
+
+    // 商店与火堆场景（解决原本 fallback 到铁甲战士的 bug）
+    // 这两个 tscn 的根节点必须分别继承自 NMerchantCharacter / NRestSiteCharacter，
+    // 详见 res://EnderLilies/scenes/README_merchant_restsite.md
+    public override string CustomMerchantAnimPath => "res://EnderLilies/scenes/lily_merchant.tscn";
+    public override string CustomRestSiteAnimPath => "res://EnderLilies/scenes/lily_rest_site.tscn";
     
     // 核心:重写动画生成器，彻底解决 idle_loop 找不到的问题
     public override CreatureAnimator GenerateAnimator(MegaSprite controller)

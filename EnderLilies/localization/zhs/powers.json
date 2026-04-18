@@ -51,13 +51,5 @@
 
   "ENDERLILIES-CIEL_ARMOR_POWER.title": "席尔装甲",
   "ENDERLILIES-CIEL_ARMOR_POWER.description": "每回合开始时获得[gold]格挡[/gold]。",
-  "ENDERLILIES-CIEL_ARMOR_POWER.smartDescription": "每回合开始时获得 [blue]{Amount}[/blue] 点[gold]格挡[/gold]。",
-
-  "ENDERLILIES-BLACK_KNIGHT_SUMMONED_POWER.title": "黑骑士（守护）",
-  "ENDERLILIES-BLACK_KNIGHT_SUMMONED_POWER.description": "每回合开始时，你获得等量层数的[gold]活力[/gold]。",
-  "ENDERLILIES-BLACK_KNIGHT_SUMMONED_POWER.smartDescription": "每回合开始时，你获得 [blue]{Amount}[/blue] 层[gold]活力[/gold]。",
-
-  "ENDERLILIES-CIEL_GUARDIAN_SUMMONED_POWER.title": "席尔守卫（守护）",
-  "ENDERLILIES-CIEL_GUARDIAN_SUMMONED_POWER.description": "每回合开始时，你获得等量层数的[gold]席尔装甲[/gold]。",
-  "ENDERLILIES-CIEL_GUARDIAN_SUMMONED_POWER.smartDescription": "每回合开始时，你获得 [blue]{Amount}[/blue] 层[gold]席尔装甲[/gold]。"
+  "ENDERLILIES-CIEL_ARMOR_POWER.smartDescription": "每回合开始时获得 [blue]{Amount}[/blue] 点[gold]格挡[/gold]。"
 }

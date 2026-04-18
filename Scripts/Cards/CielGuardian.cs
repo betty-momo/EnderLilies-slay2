@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using EnderLilies.Scripts.Orbs;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -31,13 +32,8 @@ public class CielGuardian : LilyCard
 
     public override async Task OnSummonEffect(PlayerChoiceContext ctx)
     {
-        var creature = base.Owner?.Creature;
-        if (creature == null) return;
-
-        int amount = base.DynamicVars["CielArmorPower"].IntValue;
-        if (amount <= 0) return;
-
-        await PowerCmd.Apply<CielGuardianSummonedPower>(creature, amount, creature, this);
+        if (base.Owner == null) return;
+        await OrbCmd.Channel<CielGuardianOrb>(ctx, base.Owner);
     }
 
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
