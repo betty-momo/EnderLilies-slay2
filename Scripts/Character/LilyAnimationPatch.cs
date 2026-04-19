@@ -1,6 +1,7 @@
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using EnderLilies.Scripts.Character;
 using EnderLilies.Scripts.Utils; 
 
 namespace EnderLilies.Scripts.Patches;
@@ -43,6 +44,9 @@ public static class LilyReadyPatch
             {
                 // 开局立刻穿上皮肤，并播放待机循环！
                 SpineHelper.PlayLilyAnim(__instance.Entity, "locomotion/idle", true);
+
+                // 挂侵蚀度 Controller：负责皮肤 tier 切换 + 花床管理
+                LilyVisualsController.AttachIfNeeded(__instance);
             }
         }
     }

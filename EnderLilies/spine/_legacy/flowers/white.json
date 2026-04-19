@@ -1,0 +1,1543 @@
+{
+"skeleton": { "hash": "hMhONGJ41VXnfGOpTdqHHgknsqE", "spine": "3.8.75" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "Flower_01", "parent": "root", "length": 13.8, "rotation": 89.14, "x": -0.84, "y": 0.78 },
+	{ "name": "Flower_03", "parent": "root", "length": 28.17, "rotation": 148.12, "x": -8.17, "y": 2.69 },
+	{ "name": "Flower_02", "parent": "root", "length": 25.97, "rotation": 25.65, "x": 6.06, "y": 1.06 },
+	{ "name": "Flower_04", "parent": "root", "length": 20.74, "rotation": 74.05, "x": 6.77, "y": 2.95 },
+	{ "name": "Flower_05", "parent": "root", "length": 22.34, "rotation": 106.62, "x": -0.47, "y": 5.18 },
+	{ "name": "Flower_06", "parent": "root", "length": 30.14, "rotation": 114.93, "x": -8.4, "y": 4.87 },
+	{ "name": "Flower_07", "parent": "root", "length": 30.1, "rotation": 60.75, "x": 12, "y": 5.49 },
+	{ "name": "Flower_08", "parent": "root", "length": 38.07, "rotation": 120.59, "x": -12.82, "y": 9.56 },
+	{ "name": "Flower_09", "parent": "root", "length": 37.46, "rotation": 151.38, "x": -8.58, "y": 4.32 },
+	{ "name": "Flower_10", "parent": "root", "length": 42.88, "rotation": 70.99, "x": 7.81, "y": 4.61 },
+	{ "name": "Flower_11", "parent": "root", "length": 40.49, "rotation": 52.69, "x": 8.49, "y": 6.45 },
+	{ "name": "Flower_12", "parent": "root", "length": 48.28, "rotation": 93.11, "x": 2.29, "y": 5.87 },
+	{ "name": "Flower_20", "parent": "root", "length": 46.95, "rotation": 110.94, "x": -10.81, "y": 4.22 },
+	{ "name": "Flower_13", "parent": "root", "length": 43.62, "rotation": 114.86, "x": -4.6, "y": 3.54 },
+	{ "name": "Flower_14", "parent": "root", "length": 43.77, "rotation": 131.5, "x": -10.62, "y": 7.13 },
+	{ "name": "Flower_15", "parent": "root", "length": 47.43, "rotation": 56.34, "x": 15.57, "y": 2.18 },
+	{ "name": "Flower_16", "parent": "root", "length": 44.62, "rotation": 28.57, "x": 10.23, "y": 4.22 },
+	{ "name": "Flower_17", "parent": "root", "length": 50.03, "rotation": 67.06, "x": 8.78, "y": 1.89 },
+	{ "name": "Flower_18", "parent": "root", "length": 50.23, "rotation": 85.13, "x": 6.45, "y": 6.16 },
+	{ "name": "Flower_19", "parent": "root", "length": 49.91, "rotation": 106.25, "x": 2.67, "y": 4.9 },
+	{ "name": "Leaf_R", "parent": "root", "length": 44.44, "rotation": 168.27, "x": -5.77, "y": 3.44 },
+	{ "name": "Leaf_L", "parent": "root", "length": 46.08, "rotation": 10.43, "x": 12.58, "y": 2.19 },
+	{ "name": "Leaf_F", "parent": "root", "length": 12.19, "rotation": -90, "x": -6.85, "y": 3.57 },
+	{ "name": "Pistil", "parent": "root", "length": 16.86, "rotation": 90, "x": 0.79, "y": 18.64 }
+],
+"slots": [
+	{ "name": "Leaf_R", "bone": "Leaf_R", "attachment": "Leaf_R" },
+	{ "name": "Leaf_L", "bone": "Leaf_L", "attachment": "Leaf_L" },
+	{ "name": "Leaf_F", "bone": "Leaf_F", "attachment": "Leaf_F" },
+	{ "name": "Flower_20", "bone": "Flower_20", "attachment": "Flower_20" },
+	{ "name": "Flower_19", "bone": "Flower_19", "attachment": "Flower_19" },
+	{ "name": "Flower_18", "bone": "Flower_18", "attachment": "Flower_18" },
+	{ "name": "Flower_17", "bone": "Flower_17", "attachment": "Flower_17" },
+	{ "name": "Flower_16", "bone": "Flower_16", "attachment": "Flower_16" },
+	{ "name": "Flower_15", "bone": "Flower_15", "attachment": "Flower_15" },
+	{ "name": "Flower_14", "bone": "Flower_14", "attachment": "Flower_14" },
+	{ "name": "Flower_13", "bone": "Flower_13", "attachment": "Flower_13" },
+	{ "name": "Flower_12", "bone": "Flower_12", "attachment": "Flower_12" },
+	{ "name": "Flower_10", "bone": "Flower_10", "attachment": "Flower_10" },
+	{ "name": "Flower_11", "bone": "Flower_11", "attachment": "Flower_11" },
+	{ "name": "Flower_09", "bone": "Flower_09", "attachment": "Flower_09" },
+	{ "name": "Pistil", "bone": "Pistil", "attachment": "Pistil" },
+	{ "name": "Flower_08", "bone": "Flower_08", "attachment": "Flower_08" },
+	{ "name": "Flower_07", "bone": "Flower_07", "attachment": "Flower_07" },
+	{ "name": "Flower_06", "bone": "Flower_06", "attachment": "Flower_06" },
+	{ "name": "Flower_05", "bone": "Flower_05", "attachment": "Flower_05" },
+	{ "name": "Flower_04", "bone": "Flower_04", "attachment": "Flower_04" },
+	{ "name": "Flower_03", "bone": "Flower_03", "attachment": "Flower_03" },
+	{ "name": "Flower_02", "bone": "Flower_02", "attachment": "Flower_02" },
+	{ "name": "Flower_01", "bone": "Flower_01", "attachment": "Flower_01" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Flower_20": {
+				"Flower_20": { "x": 27.23, "y": -0.35, "rotation": -110.94, "width": 32, "height": 61 }
+			},
+			"Leaf_F": {
+				"Leaf_F": { "x": 4.79, "y": 3.13, "rotation": 90, "width": 43, "height": 23 }
+			},
+			"Flower_02": {
+				"Flower_02": { "x": 17.46, "y": 3.5, "rotation": -25.65, "width": 43, "height": 33 }
+			},
+			"Flower_03": {
+				"Flower_03": { "x": 16.51, "y": -2.79, "rotation": -148.12, "width": 39, "height": 33 }
+			},
+			"Flower_04": {
+				"Flower_04": { "x": 15.57, "y": 1.31, "rotation": -74.05, "width": 24, "height": 42 }
+			},
+			"Flower_05": {
+				"Flower_05": { "x": 13.48, "y": -0.64, "rotation": -106.62, "width": 27, "height": 36 }
+			},
+			"Flower_06": {
+				"Flower_06": { "x": 16.6, "y": 0.35, "rotation": -114.93, "width": 25, "height": 45 }
+			},
+			"Leaf_L": {
+				"Leaf_L": { "x": 23.87, "y": -1.25, "rotation": -10.43, "width": 67, "height": 26 }
+			},
+			"Flower_08": {
+				"Flower_08": { "x": 14.57, "y": -5.25, "rotation": -120.59, "width": 43, "height": 47 }
+			},
+			"Flower_09": {
+				"Flower_09": { "x": 22.73, "y": -0.66, "rotation": -151.38, "width": 52, "height": 35 }
+			},
+			"Leaf_R": {
+				"Leaf_R": { "x": 21.98, "y": -0.38, "rotation": -168.27, "width": 72, "height": 28 }
+			},
+			"Flower_07": {
+				"Flower_07": { "x": 18.26, "y": 0.74, "rotation": -60.75, "width": 27, "height": 45 }
+			},
+			"Pistil": {
+				"Pistil": { "x": 10.64, "y": -0.49, "rotation": -90, "width": 37, "height": 36 }
+			},
+			"Flower_10": {
+				"Flower_10": { "x": 24.98, "y": 0.18, "rotation": -70.99, "width": 30, "height": 58 }
+			},
+			"Flower_11": {
+				"Flower_11": { "x": 22.03, "y": 1.33, "rotation": -52.69, "width": 36, "height": 49 }
+			},
+			"Flower_12": {
+				"Flower_12": { "x": 25.43, "y": -0.38, "rotation": -93.11, "width": 27, "height": 62 }
+			},
+			"Flower_13": {
+				"Flower_13": { "x": 26.21, "y": 0.11, "rotation": -114.86, "width": 33, "height": 58 }
+			},
+			"Flower_14": {
+				"Flower_14": { "x": 23.23, "y": -0.38, "rotation": -131.5, "width": 43, "height": 49 }
+			},
+			"Flower_15": {
+				"Flower_15": { "x": 25.16, "y": 0.28, "rotation": -56.34, "width": 39, "height": 54 }
+			},
+			"Flower_16": {
+				"Flower_16": { "x": 21.82, "y": 1.28, "rotation": -28.57, "width": 54, "height": 35 }
+			},
+			"Flower_17": {
+				"Flower_17": { "x": 29.05, "y": 0.35, "rotation": -67.06, "width": 36, "height": 67 }
+			},
+			"Flower_18": {
+				"Flower_18": { "x": 26.68, "y": 0.44, "rotation": -85.13, "width": 31, "height": 71 }
+			},
+			"Flower_19": {
+				"Flower_19": { "x": 27.59, "y": -1.39, "rotation": -106.25, "width": 33, "height": 69 }
+			},
+			"Flower_01": {
+				"Flower_01": { "x": 7.51, "y": -0.01, "rotation": -89.14, "width": 37, "height": 24 }
+			}
+		}
+	}
+],
+"animations": {
+	"close_idle": {
+		"bones": {
+			"Flower_01": {
+				"rotate": [
+					{}
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 2.65 }
+				]
+			},
+			"Flower_03": {
+				"rotate": [
+					{ "angle": -47.28 }
+				],
+				"translate": [
+					{ "x": -1.12, "y": -1.31 }
+				],
+				"scale": [
+					{ "x": 1.126 }
+				]
+			},
+			"Flower_02": {
+				"rotate": [
+					{ "angle": 49.95 }
+				],
+				"translate": [
+					{ "x": 4.38, "y": 0.01 }
+				],
+				"scale": [
+					{ "x": 1.043, "y": 0.922 }
+				]
+			},
+			"Flower_04": {
+				"rotate": [
+					{ "angle": 24.08 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 1.484, "y": 1.106 }
+				]
+			},
+			"Flower_05": {
+				"rotate": [
+					{ "angle": -12.89 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 1.594 }
+				]
+			},
+			"Flower_06": {
+				"rotate": [
+					{ "angle": -29.86 }
+				],
+				"translate": [
+					{ "x": -0.89, "y": 0.22 }
+				],
+				"scale": [
+					{ "x": 1.455 }
+				]
+			},
+			"Flower_07": {
+				"rotate": [
+					{ "angle": 34.36 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 1.271 }
+				]
+			},
+			"Flower_08": {
+				"rotate": [
+					{ "angle": -39.75 }
+				],
+				"translate": [
+					{ "x": 0.05, "y": 2.34 }
+				],
+				"scale": [
+					{ "x": 1.043 }
+				]
+			},
+			"Flower_09": {
+				"rotate": [
+					{ "angle": -58.43 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.911 }
+				]
+			},
+			"Flower_10": {
+				"rotate": [
+					{ "angle": 24.84 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.971 }
+				]
+			},
+			"Flower_11": {
+				"rotate": [
+					{ "angle": 36.48 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{}
+				]
+			},
+			"Flower_12": {
+				"rotate": [
+					{}
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.991, "y": 0.984 }
+				]
+			},
+			"Flower_20": {
+				"rotate": [
+					{ "angle": -31.63 }
+				],
+				"translate": [
+					{ "x": 1.8, "y": -0.34 }
+				],
+				"scale": [
+					{ "x": 0.935 }
+				]
+			},
+			"Flower_13": {
+				"rotate": [
+					{ "angle": -30.33 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 1.023 }
+				]
+			},
+			"Flower_14": {
+				"rotate": [
+					{ "angle": -50.16 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.965, "y": 0.965 }
+				]
+			},
+			"Flower_15": {
+				"rotate": [
+					{ "angle": 46.15 }
+				],
+				"translate": [
+					{ "x": -2.32, "y": 1.19 }
+				],
+				"scale": [
+					{ "x": 0.951 }
+				]
+			},
+			"Flower_16": {
+				"rotate": [
+					{ "angle": 62.19 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.936, "y": 0.936 }
+				]
+			},
+			"Flower_17": {
+				"rotate": [
+					{ "angle": 27.82 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.878, "y": 0.935 }
+				]
+			},
+			"Flower_18": {
+				"rotate": [
+					{ "angle": 10.17 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.9, "y": 0.916 }
+				]
+			},
+			"Flower_19": {
+				"rotate": [
+					{ "angle": -13.66 }
+				],
+				"translate": [
+					{}
+				],
+				"scale": [
+					{ "x": 0.917, "y": 0.917 }
+				]
+			},
+			"Leaf_R": {
+				"rotate": [
+					{ "angle": -68.79 }
+				],
+				"translate": [
+					{ "x": -0.12, "y": 6.33 }
+				],
+				"scale": [
+					{ "x": 0.685 }
+				]
+			},
+			"Leaf_L": {
+				"rotate": [
+					{ "angle": 81.08 }
+				],
+				"translate": [
+					{ "x": -2.77, "y": 1.3 }
+				],
+				"scale": [
+					{ "x": 0.851 }
+				]
+			},
+			"Leaf_F": {
+				"rotate": [
+					{ "angle": -18.75 }
+				],
+				"translate": [
+					{ "x": 2.85, "y": -2.9 }
+				],
+				"scale": [
+					{ "x": -1.214, "y": 0.645 }
+				]
+			},
+			"Pistil": {
+				"scale": [
+					{ "y": 0.54 }
+				]
+			},
+			"root": {
+				"scale": [
+					{ "x": 0.75, "y": 0.75 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "Leaf_F", "offset": 21 }
+				]
+			}
+		]
+	},
+	"close_to_open": {
+		"bones": {
+			"Flower_06": {
+				"rotate": [
+					{ "angle": -29.86, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": -0.89, "y": 0.22, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.455, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_11": {
+				"rotate": [
+					{ "angle": 36.48, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				]
+			},
+			"Leaf_R": {
+				"rotate": [
+					{ "angle": -68.79, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": -0.12, "y": 6.33, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.685, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_02": {
+				"rotate": [
+					{ "angle": 49.95, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": 4.38, "y": 0.01, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.043, "y": 0.922, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_20": {
+				"rotate": [
+					{ "angle": -31.63, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": 1.8, "y": -0.34, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.935, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Leaf_F": {
+				"rotate": [
+					{ "angle": -18.75, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 0.6667, "angle": -8.48, "curve": 0.326, "c2": 0.43, "c3": 0.712, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": 2.85, "y": -2.9, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 0.6333, "x": 2.63, "y": -2.86, "curve": "stepped" },
+					{
+						"time": 0.6667,
+						"x": 1.6,
+						"y": -2.35,
+						"curve": 0.326,
+						"c2": 0.43,
+						"c3": 0.712,
+						"c4": 0.98
+					},
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": -1.214, "y": 0.645 },
+					{ "time": 0.6333, "x": -0.528, "y": 0.84, "curve": "stepped" },
+					{
+						"time": 0.6667,
+						"x": 0.293,
+						"y": 0.854,
+						"curve": 0.326,
+						"c2": 0.43,
+						"c3": 0.712,
+						"c4": 0.98
+					},
+					{ "time": 1 }
+				]
+			},
+			"Flower_16": {
+				"rotate": [
+					{ "angle": 62.19, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.936, "y": 0.936, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_19": {
+				"rotate": [
+					{ "angle": -13.66, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.917, "y": 0.917, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_09": {
+				"rotate": [
+					{ "angle": -58.43, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.911, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_07": {
+				"rotate": [
+					{ "angle": 34.36, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.271, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_13": {
+				"rotate": [
+					{ "angle": -30.33, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.023, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_17": {
+				"rotate": [
+					{ "angle": 27.82, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.878, "y": 0.935, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_10": {
+				"rotate": [
+					{ "angle": 24.84, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.971, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_08": {
+				"rotate": [
+					{ "angle": -39.75, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": 0.05, "y": 2.34, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.043, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Leaf_L": {
+				"rotate": [
+					{ "angle": 81.08, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": -2.77, "y": 1.3, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.851, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_04": {
+				"rotate": [
+					{ "angle": 24.08, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.484, "y": 1.106, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_03": {
+				"rotate": [
+					{ "angle": -47.28, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": -1.12, "y": -1.31, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.126, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_01": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 2.65, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_05": {
+				"rotate": [
+					{ "angle": -12.89, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 1.594, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Pistil": {
+				"scale": [
+					{ "y": 0.54, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_15": {
+				"rotate": [
+					{ "angle": 46.15, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "x": -2.32, "y": 1.19, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.951, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_12": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.991, "y": 0.984, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_14": {
+				"rotate": [
+					{ "angle": -50.16, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.965, "y": 0.965, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"Flower_18": {
+				"rotate": [
+					{ "angle": 10.17, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "x": 0.9, "y": 0.916, "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1 }
+				]
+			},
+			"root": {
+				"scale": [
+					{ "x": 0.75, "y": 0.75 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"offsets": [
+					{ "slot": "Leaf_F", "offset": 21 }
+				]
+			},
+			{
+				"time": 0.6667,
+				"offsets": [
+					{ "slot": "Leaf_F", "offset": 21 }
+				]
+			}
+		]
+	},
+	"open_idle": {
+		"bones": {
+			"Flower_10": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_08": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Leaf_L": {
+				"rotate": [
+					{ "curve": 0.243, "c2": 0.33, "c3": 0.589, "c4": 0.67 },
+					{ "time": 1.5, "angle": 2.17, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -1.39, "curve": 0.349, "c2": 0.63, "c3": 0.691 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_04": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_03": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_01": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_05": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Pistil": {
+				"rotate": [
+					{},
+					{ "time": 1.5, "angle": 6.22, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -8.85 },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 3, "y": 1.208, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 6 }
+				]
+			},
+			"Flower_15": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_12": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_14": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_06": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_11": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Leaf_R": {
+				"rotate": [
+					{ "curve": 0.243, "c2": 0.33, "c3": 0.589, "c4": 0.67 },
+					{ "time": 1.5, "angle": 2.17, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -1.39, "curve": 0.349, "c2": 0.63, "c3": 0.691 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_02": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_20": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Leaf_F": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 3, "x": 1.085, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 6 }
+				]
+			},
+			"Flower_16": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_19": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_09": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_07": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_13": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_17": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"Flower_18": {
+				"rotate": [
+					{ "curve": 0.179, "c2": 0.46, "c3": 0.66 },
+					{ "time": 1.5, "angle": 4.64, "curve": 0.45, "c2": 0.04, "c3": 0.6 },
+					{ "time": 4.5, "angle": -5.58, "curve": 0.434, "c2": 0.04, "c3": 0.723, "c4": 0.52 },
+					{ "time": 6 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 6 }
+				]
+			},
+			"root": {
+				"scale": [
+					{ "x": 0.75, "y": 0.75 }
+				]
+			}
+		}
+	},
+	"open_to_close": {
+		"bones": {
+			"Flower_06": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -29.86 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": -0.89, "y": 0.22 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.455 }
+				]
+			},
+			"Flower_11": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 36.48 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				]
+			},
+			"Leaf_R": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -68.79 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": -0.12, "y": 6.33 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.685 }
+				]
+			},
+			"Flower_02": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 49.95 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 4.38, "y": 0.01 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.043, "y": 0.922 }
+				]
+			},
+			"Flower_20": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -31.63 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.8, "y": -0.34 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.935 }
+				]
+			},
+			"Leaf_F": {
+				"rotate": [
+					{ "curve": 0.256, "c2": 0.14, "c3": 0.607, "c4": 0.53 },
+					{ "time": 0.3333, "angle": -8.48, "curve": 0.322, "c2": 0.43, "c3": 0.712, "c4": 0.98 },
+					{ "time": 1, "angle": -18.75 }
+				],
+				"translate": [
+					{ "curve": 0.252, "c2": 0.13, "c3": 0.606, "c4": 0.54 },
+					{ "time": 0.3333, "x": 1.6, "y": -2.35, "curve": "stepped" },
+					{
+						"time": 0.3667,
+						"x": 2.63,
+						"y": -2.86,
+						"curve": 0.333,
+						"c2": 0.46,
+						"c3": 0.712,
+						"c4": 0.98
+					},
+					{ "time": 1, "x": 2.85, "y": -2.9 }
+				],
+				"scale": [
+					{ "curve": 0.252, "c2": 0.13, "c3": 0.606, "c4": 0.54 },
+					{ "time": 0.3333, "x": 0.293, "y": 0.854, "curve": "stepped" },
+					{
+						"time": 0.3667,
+						"x": -0.528,
+						"y": 0.84,
+						"curve": 0.333,
+						"c2": 0.46,
+						"c3": 0.712,
+						"c4": 0.98
+					},
+					{ "time": 1, "x": -1.214, "y": 0.645 }
+				]
+			},
+			"Flower_16": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 62.19 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.936, "y": 0.936 }
+				]
+			},
+			"Flower_19": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -13.66 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.917, "y": 0.917 }
+				]
+			},
+			"Flower_09": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -58.43 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.911 }
+				]
+			},
+			"Flower_07": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 34.36 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.271 }
+				]
+			},
+			"Flower_13": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -30.33 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.023 }
+				]
+			},
+			"Flower_17": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 27.82 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.878, "y": 0.935 }
+				]
+			},
+			"Flower_10": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 24.84 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.971 }
+				]
+			},
+			"Flower_08": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -39.75 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.05, "y": 2.34 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.043 }
+				]
+			},
+			"Leaf_L": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 81.08 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": -2.77, "y": 1.3 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.851 }
+				]
+			},
+			"Flower_04": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 24.08 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.484, "y": 1.106 }
+				]
+			},
+			"Flower_03": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -47.28 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": -1.12, "y": -1.31 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.126 }
+				]
+			},
+			"Flower_01": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 2.65 }
+				]
+			},
+			"Flower_05": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -12.89 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 1.594 }
+				]
+			},
+			"Pistil": {
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "y": 0.54 }
+				]
+			},
+			"Flower_15": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 46.15 }
+				],
+				"translate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": -2.32, "y": 1.19 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.951 }
+				]
+			},
+			"Flower_12": {
+				"rotate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.991, "y": 0.984 }
+				]
+			},
+			"Flower_14": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": -50.16 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.965, "y": 0.965 }
+				]
+			},
+			"Flower_18": {
+				"rotate": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "angle": 10.17 }
+				],
+				"translate": [
+					{ "curve": "stepped" },
+					{ "time": 1 }
+				],
+				"scale": [
+					{ "curve": 0.223, "c2": 0.13, "c3": 0.693, "c4": 0.98 },
+					{ "time": 1, "x": 0.9, "y": 0.916 }
+				]
+			},
+			"root": {
+				"scale": [
+					{ "x": 0.75, "y": 0.75 }
+				]
+			}
+		},
+		"drawOrder": [
+			{
+				"time": 0.3333,
+				"offsets": [
+					{ "slot": "Leaf_F", "offset": 21 }
+				]
+			},
+			{
+				"time": 1,
+				"offsets": [
+					{ "slot": "Leaf_F", "offset": 21 }
+				]
+			}
+		]
+	}
+}
+}

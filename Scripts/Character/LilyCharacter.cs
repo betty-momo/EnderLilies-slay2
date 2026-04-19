@@ -42,6 +42,14 @@ public class LilyCharacter : PlaceholderCharacterModel
     public override string CustomCharacterSelectBg => "res://EnderLilies/scenes/lily_select_bg.tscn";
     public override string CustomCharacterSelectIconPath => "res://EnderLilies/images/ui/char_select_icon.png";
 
+    // 能量表盘（HUD 右下角的能量球。对应 BaseLib 教程 CustomEnergyCounterPath）。
+    // 不 override 时 BaseLib 的 PlaceholderCharacterModel 会 fallback 到占位场景，
+    // 显示不正常 ("人物能量没有成功")。
+    public override string CustomEnergyCounterPath => "res://EnderLilies/scenes/lily_energy_counter.tscn";
+
+    // 能量图标轮廓颜色（Label 描边，可让数字更醒目）
+    public override Color EnergyLabelOutlineColor => new(0.3f, 0.2f, 0.5f);
+
     // 商店与火堆场景（解决原本 fallback 到铁甲战士的 bug）
     // 这两个 tscn 的根节点必须分别继承自 NMerchantCharacter / NRestSiteCharacter，
     // 详见 res://EnderLilies/scenes/README_merchant_restsite.md

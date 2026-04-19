@@ -1,0 +1,5 @@
+{
+  "OPTION_PURIFY.name": "净化",
+  "OPTION_PURIFY.description": "消耗 [orange]10 点侵蚀[/orange]，移除莉莉身上的污痕。",
+  "OPTION_PURIFY.descriptionDisabled": "[red]侵蚀不足 10 点，无法净化。[/red]"
+}

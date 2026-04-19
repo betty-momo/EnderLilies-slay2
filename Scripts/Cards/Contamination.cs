@@ -20,7 +20,6 @@ namespace EnderLilies.Scripts.Cards;
 public class Contamination : LilyCard
 {
     public override bool HasSpiritTag => false;
-
     // 保留（Retain）+ 消耗（Exhaust）
     public override IEnumerable<CardKeyword> CanonicalKeywords => new[] { CardKeyword.Retain, CardKeyword.Exhaust };
 

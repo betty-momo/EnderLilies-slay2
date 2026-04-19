@@ -36,6 +36,9 @@ public static class UltimateManager
             try { l(old, _gauge); }
             catch { /* ignore */ }
         }
+        // 注：此前写 user://EnderLilies.cfg 会跨 run 保留，
+        // 现在改为 static 字段天然跨战斗（同 run 不清零），
+        // 新 run 由 RunStartResetPatch 清零。
     }
 
     public static void AddListener(Action<int, int> l)

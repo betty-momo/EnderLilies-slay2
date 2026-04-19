@@ -1,0 +1,120 @@
+[gd_scene load_steps=3 format=3 uid="uid://dw4brfut5mli5"]
+
+[ext_resource type="Texture2D" uid="uid://cwweav2q302t3" path="res://EnderLilies/images/orbs/frame.png" id="1_frame"]
+[ext_resource type="Texture2D" uid="uid://cos6wa041ndtf" path="res://EnderLilies/images/gauge/gauge_0.png" id="2_gauge"]
+
+[node name="LilyCombatOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UltimateGauge" type="TextureRect" parent="."]
+layout_mode = 1
+offset_left = -211.0
+offset_top = 516.0
+offset_right = 334.0
+offset_bottom = 1036.0
+mouse_filter = 2
+texture = ExtResource("2_gauge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ErosionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -463.0
+offset_top = 16.0
+offset_right = -133.0
+offset_bottom = 66.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.5, 0.31, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "侵蚀: 0/60"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OrbSlotsContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+offset_left = 401.0
+offset_top = 106.0
+offset_right = 901.0
+offset_bottom = 226.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="OrbSlot1" type="TextureRect" parent="OrbSlotsContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="OrbSlotsContainer/OrbSlot1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OrbSlot2" type="TextureRect" parent="OrbSlotsContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="OrbSlotsContainer/OrbSlot2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OrbSlot3" type="TextureRect" parent="OrbSlotsContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="OrbSlotsContainer/OrbSlot3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

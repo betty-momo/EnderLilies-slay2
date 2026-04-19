@@ -17,7 +17,7 @@ namespace EnderLilies.Scripts.Orbs;
 /// 奥义（Evoke）：对单一随机敌人造成 EvokeVal 点伤害 3 次。
 /// 数值与一代大致对应：Passive=2 / Evoke=8。
 /// </summary>
-public class CielGuardianOrb : CustomOrbModel
+public class CielGuardianOrb : AbstractGuardianOrb
 {
     public override decimal PassiveVal => ModifyOrbValue(2m);
     public override decimal EvokeVal => ModifyOrbValue(8m);
@@ -25,9 +25,19 @@ public class CielGuardianOrb : CustomOrbModel
     public override Color DarkenedColor => new Color("0e3a4a");
 
     /// <summary>
-    /// 可选 Spine 场景。存在时自动启用动画版本；不存在时 fallback 静态图。
+    /// Spine 场景（骨架，tres 由 <see cref="ModSpineDataPath"/> 动态注入）。
+    /// 用户转换完 ciel.skel + atlas + png 并创建对应 tres 后自动启用动画版本。
     /// </summary>
     public override string? ModSpriteScenePath => "res://EnderLilies/scenes/orbs/ciel_guardian_orb_visuals.tscn";
+
+    /// <inheritdoc/>
+    public override string? ModSpineDataPath => "res://EnderLilies/spine/guardians/ciel_spine_data.tres";
+
+    /// <inheritdoc/>
+    public override string DefaultSpineAnim => "e5020_Old_Sister/idle";
+
+    /// <inheritdoc/>
+    public override string? ModSpineSkin => "e5020_Old_Sister";
 
     public override async Task AfterTurnStartOrbTrigger(PlayerChoiceContext choiceContext)
     {

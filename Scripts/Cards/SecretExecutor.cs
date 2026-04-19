@@ -5,6 +5,7 @@ using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -36,19 +37,21 @@ public class SecretExecutor : LilyCard
     {
         if (cardPlay.Target == null) return;
 
-        int damage = base.DynamicVars.Damage.IntValue;
-
         // 1. 伤害
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
+        AttackCommand cmd = await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
             .FromCard(this)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        // 2. 给目标施加等量污秽
-        if (cardPlay.Target.IsAlive && damage > 0)
+        // 2. 给目标施加 **实际打出** 伤害等量的污秽
+        // 一代 `new CorruptionPower(m, this.damage)` 的 this.damage 是 calculateCardDamage 后
+        // 的动态值（含力量/易伤/Erosion Additive 等 hook 加成）。二代的等价是 DamageResult.TotalDamage
+        // （被格挡 + 实际扣血）加上 OverkillDamage（超出血量的部分）—— 代表"命中前的期望伤害"。
+        int filthLayers = cmd.Results.Sum(r => r.TotalDamage + r.OverkillDamage);
+        if (cardPlay.Target.IsAlive && filthLayers > 0)
         {
-            await PowerCmd.Apply<FilthPower>(cardPlay.Target, damage, base.Owner.Creature, this);
+            await PowerCmd.Apply<FilthPower>(cardPlay.Target, filthLayers, base.Owner.Creature, this);
         }
 
         // 3. 随机强化手牌中一张其他魂灵牌

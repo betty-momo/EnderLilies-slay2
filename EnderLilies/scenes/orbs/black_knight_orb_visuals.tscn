@@ -1,0 +1,19 @@
+[gd_scene load_steps=1 format=3 uid="uid://bk1orb7lilya0"]
+
+; ============================================================================
+; BlackKnightOrb 可视模板
+; ============================================================================
+; 结构极简，只含一个命名为 "Visuals" 的空 SpineSprite。
+; 数据（skeleton_data_res）由 OrbAssetPathPatch.CreateSprite Prefix 在运行时
+; 按 BlackKnightOrb.ModSpineDataPath 动态 Load tres 并赋值，避免 tscn 层面
+; 引用可能还未转换的资源导致加载报错。
+;
+; 用户转换 blackknight.skel + atlas + png 并创建对应 SpineSkeletonDataResource
+; tres 后（路径固定 res://EnderLilies/spine/guardians/blackknight_spine_data.tres），
+; 不改代码不改 tscn，黑骑士自动启用 Spine 动画版本。
+; ============================================================================
+
+[node name="BlackKnightOrb" type="Node2D"]
+
+[node name="Visuals" type="SpineSprite" parent="."]
+unique_name_in_owner = true

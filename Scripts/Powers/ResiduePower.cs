@@ -19,6 +19,10 @@ public class ResiduePower : CustomPowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    // 复用一代的 Residue 大图（tooltip / 详情用）。小图标（HUD 上那枚 atlas 小标签）
+    // 需要 .tres atlas 资源，暂不做，走二代 missing_power.png fallback。
+    public override string CustomBigIconPath => "res://EnderLilies/images/powers/residue.png";
+
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
     {
         if (side != base.Owner.Side) return;

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://di4e4rnkaseom"]
+
+[ext_resource type="SpineSkeletonDataResource" uid="uid://m2wsruda0qha" path="res://EnderLilies/spine/lily_spine_data.tres" id="2_spine"]
+
+[node name="LilyMerchant" type="Node2D"]
+scale = Vector2(1.5, 1.5)
+
+[node name="SpineSprite" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("2_spine")
+preview_skin = "p0001_Lily"
+preview_animation = "EVENTS/sit_loop"
+preview_frame = true
+preview_time = 0.0
+scale = Vector2(2, 2)

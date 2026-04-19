@@ -17,18 +17,32 @@ namespace EnderLilies.Scripts.Orbs;
 /// 奥义（Evoke，如容量溢出或手动触发）：对所有敌人造成 EvokeVal 点伤害。
 /// 数值与一代一致：Passive=2 / Evoke=18。
 /// </summary>
-public class BlackKnightOrb : CustomOrbModel
+public class BlackKnightOrb : AbstractGuardianOrb
 {
     public override decimal PassiveVal => ModifyOrbValue(2m);
     public override decimal EvokeVal => ModifyOrbValue(18m);
 
     public override Color DarkenedColor => new Color("4a0e0e");
 
+    // 满奥义时 Frame 变深红（对应一代 `Color.RED.cpy()` 染色）
+    public override Color UltimateAccentColor => new Color(1f, 0.25f, 0.25f, 1f);
+
     /// <summary>
-    /// 可选 Spine 场景：若用户把黑骑士 Spine 数据转换后放到这里，自动启用动画版本。
-    /// 文件不存在时 fallback 到 Frame + 头像。
+    /// Spine 场景（骨架，tres 由 <see cref="ModSpineDataPath"/> 动态注入）。
+    /// 用户转换完 blackknight.skel + atlas + png 并创建对应 tres 后自动启用动画版本。
     /// </summary>
     public override string? ModSpriteScenePath => "res://EnderLilies/scenes/orbs/black_knight_orb_visuals.tscn";
+
+    /// <inheritdoc/>
+    public override string? ModSpineDataPath => "res://EnderLilies/spine/guardians/blackknight_spine_data.tres";
+
+    /// <inheritdoc/>
+    public override string DefaultSpineAnim => "s5000_Unknown/idle";
+
+    /// <inheritdoc/>
+    // 一代 BlackKnightOrb: base="s5000_Unknown" + cloak="_common" 合成 combined_knight。
+    // 二代用 ModSpineSkins 数组让 OrbAssetPathPatch 合并两个 skin。
+    public override string[]? ModSpineSkins => new[] { "s5000_Unknown", "_common" };
 
     public override async Task AfterTurnStartOrbTrigger(PlayerChoiceContext choiceContext)
     {

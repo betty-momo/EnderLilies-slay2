@@ -27,17 +27,6 @@ public static class UltimateChargeOnCardPlayedPatch
         !string.IsNullOrEmpty(entry) && entry.Contains("LILY", System.StringComparison.OrdinalIgnoreCase);
 }
 
-/// <summary>
-/// 战斗开始时重置奥义槽（对应一代 <c>Lily</c> 构造器里 <c>UltimateManager.resetGauge()</c>）。
-/// 挂在 <see cref="CombatManager.BeginSetUp"/> 的对应场景入口。
-/// 这里用 <see cref="CombatManager"/> 的 <c>CombatSetUp</c> event 订阅会跨战斗累加订阅者，
-/// 因此改为 Harmony postfix 更稳妥。
-/// </summary>
-[HarmonyPatch(typeof(CombatManager), nameof(CombatManager.SetUpCombat))]
-public static class UltimateResetOnCombatSetUpPatch
-{
-    public static void Postfix()
-    {
-        UltimateManager.ResetGauge();
-    }
-}
+// 注：奥义槽跨战斗保留（static 字段，一个进程内天然保留）。
+// 只在触发奥义时 ConsumeGauge()，不再战斗开始重置。
+// 新 run 清零见 RunStartResetPatch。

@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://but7g7k6ehkbi"
+path="res://.godot/imported/red.atlas-f7322624e0a8a134d73ffecb0bd73ed1.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/flowers/red.atlas"
+dest_files=["res://.godot/imported/red.atlas-f7322624e0a8a134d73ffecb0bd73ed1.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

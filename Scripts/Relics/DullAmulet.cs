@@ -10,11 +10,13 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Entities.Relics;      
+using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Rooms;          
 using EnderLilies.Scripts.Cards;
 using EnderLilies.Scripts.Managers;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.RestSite;
 using EnderLilis.Scripts.Character;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -147,6 +149,23 @@ public class DullAmulet : CustomRelicModel
         {
             MegaCrit.Sts2.Core.Logging.Log.Error($"[DullAmulet] 运行时异常: {e.Message}");
         }
+    }
+
+    /// <summary>
+    /// 火堆"净化"选项：对应一代 <c>PurifyOption</c>。<b>总是加入</b>该选项（即使
+    /// 侵蚀 &lt; 10 也能看见），通过 <see cref="RestSiteOption.IsEnabled"/> 灰掉不可用状态，
+    /// 与一代 <c>new PurifyOption(active)</c> 行为一致。
+    ///
+    /// 挂在 DullAmulet 是因为它是莉莉的起始且唯一基础遗物，此 hook 只会对持有者触发。
+    /// </summary>
+    public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
+    {
+        if (player != base.Owner) return false;
+        bool usable = ErosionManager.Erosion >= 10;
+        var opt = new PurifyRestSiteOption(player) { IsEnabled = usable };
+        options.Add(opt);
+        Godot.GD.Print($"[EnderLilies] DullAmulet added PurifyRestSiteOption (erosion={ErosionManager.Erosion}, enabled={usable})");
+        return true;
     }
 
     /// <summary>
