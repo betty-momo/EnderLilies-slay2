@@ -47,8 +47,15 @@ public class We : LilyCard
         int erosionGain = filth / 5;
         if (erosionGain > 0)
         {
-            ErosionManager.AddErosion(erosionGain);
+            ErosionManager.AddErosion(base.Owner, erosionGain);
             await PowerCmd.Apply<ErosionPower>(creature, erosionGain, creature, this);
+
+            // 叠加时 AfterApplied 不触发，需手动同步力量
+            var erosionPower = creature.GetPower<ErosionPower>();
+            if (erosionPower != null)
+            {
+                await erosionPower.SyncStrength();
+            }
         }
 
         // 3. 给目标 (filth * multiplier) 污秽

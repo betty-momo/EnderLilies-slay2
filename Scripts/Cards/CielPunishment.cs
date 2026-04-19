@@ -46,12 +46,13 @@ public class CielPunishment : LilyCard
                 var picked = base.Owner.RunState.Rng.CombatCardSelection.NextItem(spirits);
                 if (picked != null)
                 {
-                    // 不消耗残渣层数的强化（直接调用 ApplyResidue 逻辑）
-                    await picked.ApplyResidue(residueAmount, choiceContext);
+                    // 不消耗残渣的"原始强化"（一代直接改 baseDamage/baseBlock/baseMagicNumber，
+                    // 不调 applyResidue → residueBonus 仍为 0 → 卡牌打出时仍能触发获得残渣）
+                    picked.RawReinforce(residueAmount);
 
                     // 选定自动打出的目标：攻击牌则取一个随机敌人
                     var target = picked.TargetType == TargetType.AnyEnemy
-                        ? base.Owner.RunState.Rng.CombatTargets.NextItem(base.CombatState.HittableEnemies)
+                        ? base.Owner.RunState.Rng.CombatTargets.NextItem(base.CombatState!.HittableEnemies)
                         : null;
 
                     await CardCmd.AutoPlay(choiceContext, picked, target);
@@ -62,7 +63,7 @@ public class CielPunishment : LilyCard
         // 2. 若残渣 < 2 → 生成一张 Ciel 庇护到手牌（同步升级）
         if (residueAmount < 2)
         {
-            var protection = base.CombatState.CreateCard<CielProtection>(base.Owner);
+            var protection = base.CombatState!.CreateCard<CielProtection>(base.Owner!);
             if (base.IsUpgraded)
             {
                 CardCmd.Upgrade(protection);

@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://b7tlm08e3m4eo"
+path="res://.godot/imported/p0004_Lily.atlas-18cd24f03a51b6965b68dc0832c90ff9.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/lily_erosion/p0004_Lily.atlas"
+dest_files=["res://.godot/imported/p0004_Lily.atlas-18cd24f03a51b6965b68dc0832c90ff9.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

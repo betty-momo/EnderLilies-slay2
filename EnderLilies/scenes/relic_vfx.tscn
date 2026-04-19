@@ -125,6 +125,7 @@ _data = {
 }
 
 [node name="relic_vfx" type="Node2D"]
+position = Vector2(2, 80)
 
 [node name="Icon" type="Sprite2D" parent="."]
 position = Vector2(3, -174)

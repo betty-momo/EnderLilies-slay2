@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using EnderLilies.Scripts.Commands;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,10 +15,9 @@ namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
 /// 黑色魔女伊莱恩：3 费 / 稀有 / 攻击 / 指定敌人 — [gold]魂灵[/gold]。
-/// 抽牌堆顶如果是[gold]魂灵[/gold]牌则移入手牌 → 对目标造成 Damage 伤害 → 获得 1 层[gold]残渣[/gold] → 继续循环。
+/// 预见 2 → 抽牌堆顶如果是[gold]魂灵[/gold]牌则移入手牌 → 对目标造成 Damage 伤害 → 获得 1 层[gold]残渣[/gold] → 继续循环。
 /// 直到抽牌堆顶不是魂灵卡或抽牌堆为空。
 /// 升级：变为 2 费。
-/// （一代还有 Scry N；二代无 Scry API，暂时省略。Phase D 再补。）
 /// </summary>
 [Pool(typeof(LilyCardPool))]
 public class BlackWitchElaine : LilyCard
@@ -26,7 +26,8 @@ public class BlackWitchElaine : LilyCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new DamageVar(1m, ValueProp.Move)
+        new DamageVar(1m, ValueProp.Move),
+        new DynamicVar("Scry", 2m)
     };
 
     public BlackWitchElaine() : base(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
@@ -40,7 +41,11 @@ public class BlackWitchElaine : LilyCard
         var creature = base.Owner.Creature;
         var player = base.Owner;
 
-        // 安全上限：最多循环 50 次，防止死循环
+        // 1. 预见 N（一代 baseMagicNumber=2，可被残渣增强）
+        int scryAmount = base.DynamicVars["Scry"].IntValue;
+        await ScryCmd.Scry(choiceContext, player, scryAmount);
+
+        // 2. 伊莱恩循环：安全上限 50 次
         for (int i = 0; i < 50; i++)
         {
             if (!cardPlay.Target.IsAlive) break;
@@ -65,6 +70,15 @@ public class BlackWitchElaine : LilyCard
             // 3. 获得 1 点残渣
             await PowerCmd.Apply<ResiduePower>(creature, 1m, creature, this);
         }
+    }
+
+    // 残渣同时增强 Damage 和 Scry（一代 applyResidue 会 +baseDamage +baseMagicNumber）
+    protected override void OnApplyResidue(int amount)
+    {
+        if (DynamicVars.TryGetValue("Damage", out var d))
+            d.BaseValue += amount;
+        if (DynamicVars.TryGetValue("Scry", out var s))
+            s.BaseValue += amount;
     }
 
     protected override void OnUpgrade()

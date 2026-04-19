@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://cmn2wi2o7yqw"
+path="res://.godot/imported/white.skel-c7f06fa6644c496bafc286224b21a4a3.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/flowers/white.skel"
+dest_files=["res://.godot/imported/white.skel-c7f06fa6644c496bafc286224b21a4a3.spskel"]
+
+[params]
+

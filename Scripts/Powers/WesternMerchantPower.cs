@@ -32,10 +32,10 @@ public class WesternMerchantPower : CustomPowerModel
 
         for (int i = 0; i < 3; i++)
         {
-            IReadOnlyList<Creature> hittable = base.Owner.CombatState.HittableEnemies;
+            IReadOnlyList<Creature> hittable = base.Owner.CombatState!.HittableEnemies;
             if (hittable == null || hittable.Count == 0) break;
 
-            Creature pick = rng.NextItem(hittable);
+            Creature? pick = rng.NextItem(hittable);
             if (pick == null) continue;
 
             Flash();

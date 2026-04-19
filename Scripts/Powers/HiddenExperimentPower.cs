@@ -34,7 +34,7 @@ public class HiddenExperimentPower : CustomPowerModel
         Flash();
         await CreatureCmd.Damage(
             choiceContext,
-            base.Owner.CombatState.HittableEnemies,
+            base.Owner.CombatState!.HittableEnemies,
             finalDmg,
             ValueProp.Unblockable | ValueProp.Unpowered,
             base.Owner,

@@ -28,8 +28,7 @@ public static class RightClickSummonPatch
         var card = __instance?.CardNode?.Model;
         if (card is not LilyCard lily || !lily.CanBeSummoned) return true;
 
-        // 命中魂灵卡：吞掉事件，走召唤流程
-        SpiritSummonManager.TryInvokeSummonAsync(__instance, lily);
+        if (!SpiritSummonManager.TryRequestSummon(__instance!, lily)) return true;
         return false;
     }
 }

@@ -37,7 +37,7 @@ public class GuardiansEcho : LilyCard
 
         for (int i = 0; i < 2; i++)
         {
-            var candidates = base.CombatState.HittableEnemies.Where(e => e != null && e.IsAlive).ToList();
+            var candidates = base.CombatState!.HittableEnemies.Where(e => e != null && e.IsAlive).ToList();
             if (candidates.Count == 0) break;
 
             var target = rng.NextItem(candidates);

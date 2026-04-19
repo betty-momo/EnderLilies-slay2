@@ -45,7 +45,7 @@ public class FlowerWitchPower : CustomPowerModel
 
         await CreatureCmd.Damage(
             context,
-            base.Owner.CombatState.HittableEnemies,
+            base.Owner.CombatState!.HittableEnemies,
             _damagePerTrigger,
             ValueProp.Unpowered,
             base.Owner,

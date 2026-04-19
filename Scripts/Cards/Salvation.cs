@@ -34,7 +34,7 @@ public class Salvation : LilyCard
         int total = 0;
 
         // 1. 清除每个敌人的污秽层数并累加
-        foreach (var enemy in base.CombatState.HittableEnemies.ToList())
+        foreach (var enemy in base.CombatState!.HittableEnemies.ToList())
         {
             if (enemy == null || !enemy.IsAlive) continue;
             var power = enemy.GetPower<FilthPower>();
@@ -47,7 +47,7 @@ public class Salvation : LilyCard
         if (total <= 0) return;
 
         // 2. 对所有敌人造成 total 点伤害（Unpowered 近似 Thorns，忽略力量加成）
-        foreach (var enemy in base.CombatState.HittableEnemies.ToList())
+        foreach (var enemy in base.CombatState!.HittableEnemies.ToList())
         {
             if (enemy == null || !enemy.IsAlive) continue;
             await CreatureCmd.Damage(
@@ -66,8 +66,15 @@ public class Salvation : LilyCard
         int erosionGain = total / 5;
         if (erosionGain > 0)
         {
-            ErosionManager.AddErosion(erosionGain);
+            ErosionManager.AddErosion(base.Owner, erosionGain);
             await PowerCmd.Apply<ErosionPower>(base.Owner.Creature, erosionGain, base.Owner.Creature, this);
+
+            // 叠加时 AfterApplied 不触发，需手动同步力量
+            var erosionPower = base.Owner.Creature.GetPower<ErosionPower>();
+            if (erosionPower != null)
+            {
+                await erosionPower.SyncStrength();
+            }
         }
     }
 

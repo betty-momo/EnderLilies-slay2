@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://cp0a5w572767t"
+path="res://.godot/imported/blackknight.skel-5c1c339ab0ffba88a956db41f00a880a.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/blackknight.skel"
+dest_files=["res://.godot/imported/blackknight.skel-5c1c339ab0ffba88a956db41f00a880a.spskel"]
+
+[params]
+

@@ -1,15 +1,15 @@
 {
   "ENDERLILIES-LILY_STRIKE.title": "打击",
-  "ENDERLILIES-LILY_STRIKE.description": "造成 {Damage:diff()} 点伤害。",
+  "ENDERLILIES-LILY_STRIKE.description": "造成{Damage:diff()}点伤害。",
 
   "ENDERLILIES-LILY_DEFEND.title": "防御",
-  "ENDERLILIES-LILY_DEFEND.description": "获得 {Block:diff()} 点格挡。",
+  "ENDERLILIES-LILY_DEFEND.description": "获得{Block:diff()}点格挡。",
 
   "ENDERLILIES-ARIA.title": "咏叹调",
-  "ENDERLILIES-ARIA.description": "获得 {Block:diff()} 点[gold]格挡[/gold]。\n给予目标 {WeakPower:diff()} 层[gold]虚弱[/gold]。",
+  "ENDERLILIES-ARIA.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n给予目标{WeakPower:diff()}层[gold]虚弱[/gold]。",
 
   "ENDERLILIES-FINAL_STRIKE.title": "终焉一击",
-  "ENDERLILIES-FINAL_STRIKE.description": "[gold]魂灵[/gold]。\n本回合每打出一张[gold]攻击[/gold]牌，此牌耗能 [blue]-1[/blue]。\n造成 {Damage:diff()} 点伤害。",
+  "ENDERLILIES-FINAL_STRIKE.description": "[gold]魂灵[/gold]。\n本回合每打出一张[gold]攻击[/gold]牌，此牌耗能 [blue]-1[/blue]。\n造成{Damage:diff()}点伤害。",
 
   "ENDERLILIES-EGO.title": "本我",
   "ENDERLILIES-EGO.description": "[gold]残渣[/gold]的强化效果改为[blue]手动选择[/blue]。",
@@ -102,14 +102,14 @@
   "ENDERLILIES-SOUL_EVOCATION.description": "获得 {SoulEvocationPower:diff()} 层[gold]唤魂[/gold]。",
 
   "ENDERLILIES-BLACK_KNIGHT.title": "黑骑士",
-  "ENDERLILIES-BLACK_KNIGHT.description": "对目标造成 {Damage:diff()} 点伤害，重复 {Hits} 次。",
+  "ENDERLILIES-BLACK_KNIGHT.description": "对目标造成 {Damage:diff()}点伤害，重复{Hits}次。\n右键召唤",
 
-  "ENDERLILIES-CIEL_GUARDIAN.title": "席尔守卫",
-  "ENDERLILIES-CIEL_GUARDIAN.description": "获得 {CielArmorPower:diff()} 层[gold]席尔装甲[/gold]。",
+  "ENDERLILIES-CIEL_GUARDIAN.title": "西丽德",
+  "ENDERLILIES-CIEL_GUARDIAN.description": "获得{CielArmorPower:diff()}层[gold]多层护甲[/gold]。\n右键召唤",
 
-  "ENDERLILIES-CIEL_PROTECTION.title": "席尔庇护",
-  "ENDERLILIES-CIEL_PROTECTION.description": "每个意图攻击的敌人：获得 {Block:diff()} 点[gold]格挡[/gold]和 1 层[gold]残渣[/gold]。存在非攻击意图敌人时：生成一张[gold]席尔处刑[/gold]到手牌。\n[gold]消耗[/gold]。",
+  "ENDERLILIES-CIEL_PROTECTION.title": "西丽德惩戒",
+  "ENDERLILIES-CIEL_PROTECTION.description": "每个意图攻击的敌人：获得 {Block:diff()}点[gold]格挡[/gold]和1层[gold]残渣[/gold]。存在非攻击意图敌人时：生成一张[gold]席尔处刑[/gold]到手牌。\n[gold]消耗[/gold]。",
 
-  "ENDERLILIES-CIEL_PUNISHMENT.title": "席尔处刑",
-  "ENDERLILIES-CIEL_PUNISHMENT.description": "若有[gold]残渣[/gold]：随机强化手牌中一张[gold]魂灵[/gold]牌（不消耗残渣）并立即打出。若残渣少于 2：生成一张[gold]席尔庇护[/gold]到手牌。\n[gold]消耗[/gold]。"
+  "ENDERLILIES-CIEL_PUNISHMENT.title": "西利亚守护",
+  "ENDERLILIES-CIEL_PUNISHMENT.description": "若有[gold]残渣[/gold]：随机强化手牌中一张[gold]魂灵[/gold]牌（不消耗残渣）并立即打出。若残渣少于2：生成一张[gold]席尔庇护[/gold]到手牌。\n[gold]消耗[/gold]。"
 }

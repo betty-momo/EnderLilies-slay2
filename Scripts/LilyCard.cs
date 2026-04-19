@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BaseLib.Abstracts;
+using EnderLilies.Scripts.Config;
 using EnderLilies.Scripts.Powers;
 using EnderLilies.Scripts.Utils; // 确保你能引用到 SpineHelper
 using Godot;
@@ -14,15 +15,11 @@ namespace EnderLilies.Scripts.Cards;
 
 public abstract class LilyCard : CustomCardModel
 {
-    // 默认回落图，保证即便某张卡的专属 PNG 还未导入，游戏也能正常启动
-    private const string FallbackPortraitPath = "res://EnderLilies/images/cards/LilyStrike.png";
-
     public override string PortraitPath
     {
         get
         {
-            var path = $"res://EnderLilies/images/cards/{GetType().Name}.png";
-            return ResourceLoader.Exists(path) ? path : FallbackPortraitPath;
+            return LilyAssetPaths.CardPortrait(GetType().Name);
         }
     }
 
@@ -57,7 +54,7 @@ public abstract class LilyCard : CustomCardModel
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // 自动播放动画
-        PlayAutoAnimation();
+        PlayAutoAnimation(cardPlay);
 
         // 执行子类的具体效果
         await OnPlayEffect(choiceContext, cardPlay);
@@ -122,19 +119,39 @@ public abstract class LilyCard : CustomCardModel
     }
 
     /// <summary>
-    /// 扫描玩家的 抽/手/弃 三个牌堆，返回所有"可被再次强化"的魂灵卡（尚未被强化过的）。
-    /// 供 ResiduePower（回合开始消耗残渣）、HiddenPower（立即强化一张）等逻辑复用。
+    /// "原始强化"：直接提升所有 DynamicVar 的 BaseValue，不递增 ResidueBonus，不触发唤魂。
+    /// 对应一代 CielPunishmentAction 的行为——直接修改 baseDamage/baseBlock/baseMagicNumber 而不调用 applyResidue()，
+    /// 因此被强化的卡的 residueBonus 仍为 0，打出时仍会触发"获得 1 层残渣"。
     /// </summary>
-    public static List<LilyCard> CollectReinforcibleSpiritCards(Player? player)
+    public void RawReinforce(int amount)
+    {
+        if (amount <= 0) return;
+        foreach (var kv in DynamicVars)
+        {
+            kv.Value.BaseValue += amount;
+        }
+    }
+
+    /// <summary>
+    /// 扫描玩家的牌堆，返回所有魂灵卡。
+    /// <paramref name="handOnly"/> = true 时只看手牌（一代 ResidueSelectAction 行为）；
+    /// false 时扫描 抽/手/弃 三个牌堆（一代 ReinforceRandomSpiritAction 行为）。
+    /// 不过滤 ResidueBonus——一代允许同一张卡被多次强化。
+    /// </summary>
+    public static List<LilyCard> CollectSpiritCards(Player? player, bool handOnly = false)
     {
         var result = new List<LilyCard>();
         if (player == null) return result;
 
-        foreach (var pt in new[] { PileType.Draw, PileType.Hand, PileType.Discard })
+        var piles = handOnly
+            ? new[] { PileType.Hand }
+            : new[] { PileType.Draw, PileType.Hand, PileType.Discard };
+
+        foreach (var pt in piles)
         {
             foreach (var card in pt.GetPile(player).Cards)
             {
-                if (card is LilyCard lily && lily.HasSpiritTag && lily.ResidueBonus == 0)
+                if (card is LilyCard lily && lily.HasSpiritTag)
                 {
                     result.Add(lily);
                 }
@@ -143,7 +160,7 @@ public abstract class LilyCard : CustomCardModel
         return result;
     }
 
-    private void PlayAutoAnimation()
+    private void PlayAutoAnimation(CardPlay cardPlay)
     {
         // 关键修正：直接从卡牌的 Owner 属性获取对应的生物节点 (NCreature)
         var creature = base.Owner?.Creature;
@@ -157,6 +174,7 @@ public abstract class LilyCard : CustomCardModel
             _ => "locomotion/idle"
         };
 
-        SpineHelper.PlayLilyAnim(creature, animName, false);
+        var target = Type == CardType.Attack ? cardPlay.Target : null;
+        SpineHelper.PlayLilyAnim(creature, animName, false, target);
     }
 }

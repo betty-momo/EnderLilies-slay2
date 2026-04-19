@@ -33,7 +33,7 @@ public class Corrosion : LilyCard
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // 遍历所有可受击敌人；对每个，伤害 = 其污秽层数（Thorns-like：忽略力量加成）
-        foreach (var enemy in base.CombatState.HittableEnemies.ToList())
+        foreach (var enemy in base.CombatState!.HittableEnemies.ToList())
         {
             if (enemy == null || !enemy.IsAlive) continue;
             int filth = enemy.GetPower<FilthPower>()?.Amount ?? 0;

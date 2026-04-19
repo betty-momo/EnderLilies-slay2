@@ -1,0 +1,16 @@
+[gd_scene load_steps=1 format=3 uid="uid://cg2orb7lilya0"]
+
+; ============================================================================
+; CielGuardianOrb 可视模板
+; ============================================================================
+; 结构极简，只含一个命名为 "Visuals" 的空 SpineSprite。
+; 数据由 OrbAssetPathPatch.CreateSprite Prefix 运行时按 CielGuardianOrb.ModSpineDataPath
+; 动态 Load res://EnderLilies/spine/guardians/ciel_spine_data.tres 并赋值。
+;
+; 用户转换 ciel.skel + atlas + png 并创建对应 tres 后，席尔守护自动启用 Spine 动画。
+; ============================================================================
+
+[node name="CielGuardianOrb" type="Node2D"]
+
+[node name="Visuals" type="SpineSprite" parent="."]
+unique_name_in_owner = true

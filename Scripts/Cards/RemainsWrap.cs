@@ -35,7 +35,7 @@ public class RemainsWrap : LilyCard
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
 
         // 2. 往抽牌堆随机插入一张污染
-        var contam = base.CombatState.CreateCard<Contamination>(base.Owner);
+        var contam = base.CombatState!.CreateCard<Contamination>(base.Owner!);
         await CardPileCmd.AddGeneratedCardToCombat(contam, PileType.Draw, addedByPlayer: true, CardPilePosition.Random);
     }
 

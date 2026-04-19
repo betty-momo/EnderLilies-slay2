@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://b6cad8spvwwlg"
+path="res://.godot/imported/p0003_Lily.skel-469d81482b432364d5f30a11c51323a2.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/lily_erosion/p0003_Lily.skel"
+dest_files=["res://.godot/imported/p0003_Lily.skel-469d81482b432364d5f30a11c51323a2.spskel"]
+
+[params]
+

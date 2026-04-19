@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://sklcv63la1u5"
+path="res://.godot/imported/ciel.skel-49d4c7be1963d08eaea88e4a18443348.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/ciel.skel"
+dest_files=["res://.godot/imported/ciel.skel-49d4c7be1963d08eaea88e4a18443348.spskel"]
+
+[params]
+

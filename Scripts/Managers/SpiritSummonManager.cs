@@ -1,13 +1,9 @@
-using System.Threading.Tasks;
 using EnderLilies.Scripts.Cards;
+using EnderLilies.Scripts.GameActions;
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Multiplayer;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
+using MegaCrit.Sts2.Core.Runs;
 
 namespace EnderLilies.Scripts.Managers;
 
@@ -22,42 +18,26 @@ namespace EnderLilies.Scripts.Managers;
 /// </summary>
 public static class SpiritSummonManager
 {
-    public static void TryInvokeSummonAsync(NHandCardHolder holder, LilyCard card)
+    public static bool TryRequestSummon(NHandCardHolder holder, LilyCard card)
     {
-        TaskHelper.RunSafely(SummonAsync(holder, card));
-    }
-
-    private static async Task SummonAsync(NHandCardHolder holder, LilyCard card)
-    {
-        if (card == null || !card.CanBeSummoned) return;
-        if (!CombatManager.Instance.IsInProgress || !CombatManager.Instance.IsPlayPhase) return;
+        if (card == null || !card.CanBeSummoned) return false;
+        if (!CombatManager.Instance.IsInProgress || !CombatManager.Instance.IsPlayPhase) return false;
 
         var player = card.Owner;
-        if (player == null) return;
+        if (player == null) return false;
+        if (!LocalContext.IsMe(player)) return false;
+        if (!LocalContext.NetId.HasValue) return false;
 
         // 只有卡"能被正常打出"（能量足够、无禁用 Power）时才允许召唤
         if (!card.CanPlay())
         {
             holder?.Flash();
-            return;
+            return true;
         }
-
-        int cost = card.EnergyCost.GetWithModifiers(CostModifiers.All);
-        var ctx = new HookPlayerChoiceContext(player, LocalContext.NetId.Value, GameActionType.CombatPlayPhaseOnly);
 
         // 视觉反馈
         holder?.Flash();
-
-        // 扣除能量（与打牌等价）
-        if (cost > 0)
-        {
-            await PlayerCmd.LoseEnergy(cost, player);
-        }
-
-        // 触发该卡的召唤效果（通常是施加一个常驻 Power）
-        await card.OnSummonEffect(ctx);
-
-        // 消耗这张卡
-        await CardCmd.Exhaust(ctx, card);
+        RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new LilySummonGuardianAction(card));
+        return true;
     }
 }

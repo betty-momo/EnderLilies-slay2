@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 
 namespace EnderLilies.Scripts.Managers;
 
@@ -20,43 +23,89 @@ public static class ErosionManager
 {
     public const int MaxErosion = 60;
 
-    private static int _erosion;
+    private static readonly Dictionary<ulong, int> _erosionByPlayer = new();
+    private static readonly Dictionary<ulong, List<Action<int, int>>> _listenersByPlayer = new();
     private static readonly List<Action<int, int>> _listeners = new();
 
-    public static int Erosion => _erosion;
+    public static int Erosion => LocalContext.NetId.HasValue ? GetErosion(LocalContext.NetId.Value) : 0;
 
-    public static bool IsMax => _erosion >= MaxErosion;
+    public static bool IsMax => Erosion >= MaxErosion;
+
+    public static int GetErosion(Player? player) => player == null ? 0 : GetErosion(player.NetId);
+
+    public static int GetErosion(ulong netId) => _erosionByPlayer.TryGetValue(netId, out var value) ? value : 0;
 
     public static void AddErosion(int amount)
     {
+        if (!LocalContext.NetId.HasValue) return;
+        AddErosion(LocalContext.NetId.Value, amount);
+    }
+
+    public static void AddErosion(Player? player, int amount)
+    {
+        if (player == null) return;
+        AddErosion(player.NetId, amount);
+    }
+
+    public static void AddErosion(ulong netId, int amount)
+    {
         if (amount <= 0) return;
-        SetErosion(_erosion + amount);
+        SetErosion(netId, GetErosion(netId) + amount);
     }
 
     public static void ReduceErosion(int amount)
     {
+        if (!LocalContext.NetId.HasValue) return;
+        ReduceErosion(LocalContext.NetId.Value, amount);
+    }
+
+    public static void ReduceErosion(Player? player, int amount)
+    {
+        if (player == null) return;
+        ReduceErosion(player.NetId, amount);
+    }
+
+    public static void ReduceErosion(ulong netId, int amount)
+    {
         if (amount <= 0) return;
-        SetErosion(_erosion - amount);
+        SetErosion(netId, GetErosion(netId) - amount);
     }
 
     public static void SetErosion(int value)
     {
-        int clamped = Math.Clamp(value, 0, MaxErosion);
-        if (clamped == _erosion) return;
+        if (!LocalContext.NetId.HasValue) return;
+        SetErosion(LocalContext.NetId.Value, value);
+    }
 
-        int old = _erosion;
-        _erosion = clamped;
-        NotifyListeners(old, _erosion);
+    public static void SetErosion(Player? player, int value)
+    {
+        if (player == null) return;
+        SetErosion(player.NetId, value);
+    }
+
+    public static void SetErosion(ulong netId, int value)
+    {
+        int clamped = Math.Clamp(value, 0, MaxErosion);
+        int current = GetErosion(netId);
+        if (clamped == current) return;
+
+        _erosionByPlayer[netId] = clamped;
+        NotifyListeners(netId, current, clamped);
+        // 注：此前写 user://EnderLilies.cfg 会跨 run 保留，
+        // 现在改为 static 字段天然跨战斗（同 run 不清零），
+        // 新 run 由 RunStartResetPatch 清零。
     }
 
     public static void ResetErosion()
     {
-        int old = _erosion;
-        _erosion = 0;
-        if (old != 0)
+        foreach (var kv in _erosionByPlayer.ToArray())
         {
-            NotifyListeners(old, 0);
+            if (kv.Value != 0)
+            {
+                NotifyListeners(kv.Key, kv.Value, 0);
+            }
         }
+        _erosionByPlayer.Clear();
     }
 
     /// <summary>
@@ -64,17 +113,65 @@ public static class ErosionManager
     /// </summary>
     public static void AddListener(Action<int, int> listener)
     {
+        if (LocalContext.NetId.HasValue)
+        {
+            AddListener(LocalContext.NetId.Value, listener);
+            return;
+        }
         if (!_listeners.Contains(listener)) _listeners.Add(listener);
     }
 
-    public static void RemoveListener(Action<int, int> listener) => _listeners.Remove(listener);
-
-    private static void NotifyListeners(int oldValue, int newValue)
+    public static void AddListener(Player? player, Action<int, int> listener)
     {
-        foreach (var l in _listeners.ToArray())
+        if (player == null) return;
+        AddListener(player.NetId, listener);
+    }
+
+    public static void AddListener(ulong netId, Action<int, int> listener)
+    {
+        if (!_listenersByPlayer.TryGetValue(netId, out var listeners))
         {
-            try { l(oldValue, newValue); }
-            catch { /* 防御性：一个监听器坏了不影响其它 */ }
+            listeners = new List<Action<int, int>>();
+            _listenersByPlayer[netId] = listeners;
+        }
+        if (!listeners.Contains(listener)) listeners.Add(listener);
+    }
+
+    public static void RemoveListener(Action<int, int> listener)
+    {
+        _listeners.Remove(listener);
+        foreach (var listeners in _listenersByPlayer.Values)
+        {
+            listeners.Remove(listener);
+        }
+    }
+
+    public static void RemoveListener(Player? player, Action<int, int> listener)
+    {
+        if (player == null) return;
+        if (_listenersByPlayer.TryGetValue(player.NetId, out var listeners))
+        {
+            listeners.Remove(listener);
+        }
+    }
+
+    private static void NotifyListeners(ulong netId, int oldValue, int newValue)
+    {
+        if (_listenersByPlayer.TryGetValue(netId, out var playerListeners))
+        {
+            foreach (var l in playerListeners.ToArray())
+            {
+                try { l(oldValue, newValue); }
+                catch { /* 防御性：一个监听器坏了不影响其它 */ }
+            }
+        }
+        if (LocalContext.NetId == netId)
+        {
+            foreach (var l in _listeners.ToArray())
+            {
+                try { l(oldValue, newValue); }
+                catch { /* 防御性：一个监听器坏了不影响其它 */ }
+            }
         }
     }
 
@@ -84,7 +181,9 @@ public static class ErosionManager
     /// </summary>
     public static async Task ApplyErosionAtCombatStart(Creature playerCreature)
     {
-        if (_erosion <= 0 || playerCreature == null) return;
-        await PowerCmd.Apply<ErosionPower>(playerCreature, _erosion, playerCreature, null, silent: false);
+        if (playerCreature == null) return;
+        int erosion = GetErosion(playerCreature.Player);
+        if (erosion <= 0) return;
+        await PowerCmd.Apply<ErosionPower>(playerCreature, erosion, playerCreature, null, silent: false);
     }
 }

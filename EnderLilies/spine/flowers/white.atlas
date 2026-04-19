@@ -1,0 +1,174 @@
+
+white.png
+size: 512,128
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+Flower_01
+  rotate: false
+  xy: 41, 3
+  size: 31, 18
+  orig: 37, 24
+  offset: 3, 3
+  index: -1
+Flower_02
+  rotate: false
+  xy: 319, 3
+  size: 37, 27
+  orig: 43, 33
+  offset: 3, 3
+  index: -1
+Flower_03
+  rotate: false
+  xy: 358, 3
+  size: 33, 27
+  orig: 39, 33
+  offset: 3, 3
+  index: -1
+Flower_04
+  rotate: false
+  xy: 398, 11
+  size: 18, 36
+  orig: 24, 42
+  offset: 3, 3
+  index: -1
+Flower_05
+  rotate: false
+  xy: 418, 17
+  size: 21, 30
+  orig: 27, 36
+  offset: 3, 3
+  index: -1
+Flower_06
+  rotate: false
+  xy: 398, 49
+  size: 19, 39
+  orig: 25, 45
+  offset: 3, 3
+  index: -1
+Flower_07
+  rotate: false
+  xy: 375, 32
+  size: 21, 39
+  orig: 27, 45
+  offset: 3, 3
+  index: -1
+Flower_08
+  rotate: false
+  xy: 164, 47
+  size: 37, 41
+  orig: 43, 47
+  offset: 3, 3
+  index: -1
+Flower_09
+  rotate: false
+  xy: 208, 2
+  size: 46, 29
+  orig: 52, 35
+  offset: 3, 3
+  index: -1
+Flower_10
+  rotate: false
+  xy: 292, 36
+  size: 24, 52
+  orig: 30, 58
+  offset: 3, 3
+  index: -1
+Flower_11
+  rotate: false
+  xy: 260, 45
+  size: 30, 43
+  orig: 36, 49
+  offset: 3, 3
+  index: -1
+Flower_12
+  rotate: false
+  xy: 319, 32
+  size: 21, 56
+  orig: 27, 62
+  offset: 3, 3
+  index: -1
+Flower_13
+  rotate: false
+  xy: 231, 36
+  size: 27, 52
+  orig: 33, 58
+  offset: 3, 3
+  index: -1
+Flower_14
+  rotate: false
+  xy: 90, 45
+  size: 37, 43
+  orig: 43, 49
+  offset: 3, 3
+  index: -1
+Flower_15
+  rotate: false
+  xy: 129, 40
+  size: 33, 48
+  orig: 39, 54
+  offset: 3, 3
+  index: -1
+Flower_16
+  rotate: false
+  xy: 158, 2
+  size: 48, 29
+  orig: 54, 35
+  offset: 3, 3
+  index: -1
+Flower_17
+  rotate: false
+  xy: 2, 27
+  size: 30, 61
+  orig: 36, 67
+  offset: 3, 3
+  index: -1
+Flower_18
+  rotate: false
+  xy: 63, 23
+  size: 25, 65
+  orig: 31, 71
+  offset: 3, 3
+  index: -1
+Flower_19
+  rotate: false
+  xy: 34, 25
+  size: 27, 63
+  orig: 33, 69
+  offset: 3, 3
+  index: -1
+Flower_20
+  rotate: false
+  xy: 203, 33
+  size: 26, 55
+  orig: 32, 61
+  offset: 3, 3
+  index: -1
+Leaf_F
+  rotate: false
+  xy: 2, 6
+  size: 37, 17
+  orig: 43, 23
+  offset: 3, 3
+  index: -1
+Leaf_L
+  rotate: false
+  xy: 256, 14
+  size: 61, 20
+  orig: 67, 26
+  offset: 3, 3
+  index: -1
+Leaf_R
+  rotate: false
+  xy: 90, 16
+  size: 66, 22
+  orig: 72, 28
+  offset: 3, 3
+  index: -1
+Pistil
+  rotate: false
+  xy: 342, 32
+  size: 31, 30
+  orig: 37, 36
+  offset: 3, 3
+  index: -1

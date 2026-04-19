@@ -49,10 +49,10 @@ public class FoulPhantom : LilyCard
         await PowerCmd.Apply<ResiduePower>(creature, draws, creature, this);
 
         // 3. 获得 1 点能量
-        await PlayerCmd.GainEnergy(base.DynamicVars.Energy.IntValue, base.Owner);
+        await PlayerCmd.GainEnergy(base.DynamicVars.Energy.IntValue, base.Owner!);
 
         // 4. 抽 N 张
-        await CardPileCmd.Draw(choiceContext, draws, base.Owner);
+        await CardPileCmd.Draw(choiceContext, draws, base.Owner!);
     }
 
     protected override void OnUpgrade()

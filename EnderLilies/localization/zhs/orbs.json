@@ -1,9 +1,9 @@
 {
-  "ENDERLILIES-BLACK_KNIGHT_ORB.title": "黑骑士",
-  "ENDERLILIES-BLACK_KNIGHT_ORB.description": "每回合开始：给予你[gold]活力[/gold]。\n奥义：对所有敌人造成伤害。",
-  "ENDERLILIES-BLACK_KNIGHT_ORB.smartDescription": "每回合开始：给予你 [blue]{Passive}[/blue] 层[gold]活力[/gold]。\n奥义：对所有敌人造成 [blue]{Evoke}[/blue] 点伤害。",
+  "BLACK_KNIGHT_ORB.title": "黑骑士",
+  "BLACK_KNIGHT_ORB.description": "[gold]被动：[/gold]每回合获得[gold]活力[/gold]。\n[gold]奥义：[/gold]奥义满时点击，对全体敌人造成伤害。",
+  "BLACK_KNIGHT_ORB.smartDescription": "[gold]被动：[/gold]每回合获得[blue]{Passive}[/blue]点[gold]活力[/gold]。\n[gold]奥义：[/gold]奥义满时点击，对全体敌人造成[blue]{Evoke}[/blue]点伤害。",
 
-  "ENDERLILIES-CIEL_GUARDIAN_ORB.title": "席尔守卫",
-  "ENDERLILIES-CIEL_GUARDIAN_ORB.description": "每回合开始：给予你[gold]席尔装甲[/gold]。\n奥义：对随机敌人造成伤害 3 次。",
-  "ENDERLILIES-CIEL_GUARDIAN_ORB.smartDescription": "每回合开始：给予你 [blue]{Passive}[/blue] 层[gold]席尔装甲[/gold]。\n奥义：对随机敌人造成 [blue]{Evoke}[/blue] 点伤害 3 次。"
+  "CIEL_GUARDIAN_ORB.title": "西丽德",
+  "CIEL_GUARDIAN_ORB.description": "[gold]被动：[/gold]每回合获得[gold]多层护甲[/gold]。\n[gold]奥义：[/gold]奥义满时点击，造成伤害3次。",
+  "CIEL_GUARDIAN_ORB.smartDescription": "[gold]被动：[/gold]每回合获得[blue]{Passive}[/blue]层[gold]多层护甲[/gold]。\n[gold]奥义：[/gold]奥义满时点击，造成[blue]{Evoke}[/blue]点伤害3次。"
 }

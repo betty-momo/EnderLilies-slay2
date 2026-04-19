@@ -33,10 +33,20 @@ public class MentalPurification : LilyCard
         int percent = base.DynamicVars["Percent"].IntValue;
         var creature = base.Owner.Creature;
 
+        // 先记录旧的百分比（若已有）
         var existing = creature.GetPower<MentalPurificationPower>();
-        int target = existing != null ? Math.Max(existing.Amount, percent) : percent;
+        int oldPercent = existing?.Percent ?? 0;
+        int bestPercent = Math.Max(oldPercent, percent);
 
-        await PowerCmd.SetAmount<MentalPurificationPower>(creature, target, creature, this);
+        // 施加 1 回合（Counter 叠加：打两次 = 2 回合持续）
+        await PowerCmd.Apply<MentalPurificationPower>(creature, 1, creature, this);
+
+        // 设置增伤百分比（取 max 避免被较小值覆盖）
+        var power = creature.GetPower<MentalPurificationPower>();
+        if (power != null)
+        {
+            power.Percent = bestPercent;
+        }
     }
 
     protected override void OnUpgrade()

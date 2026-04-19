@@ -10,11 +10,13 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Entities.Relics;      
+using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Rooms;          
 using EnderLilies.Scripts.Cards;
 using EnderLilies.Scripts.Managers;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.RestSite;
 using EnderLilis.Scripts.Character;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -67,6 +69,7 @@ public class DullAmulet : CustomRelicModel
     {
         try 
         {
+            if (cardPlay.Card.Owner != base.Owner) return;
             if (!this.IsFirstCard) return;
             var playerEnt = cardPlay.Card.Owner?.Creature;
             if (playerEnt == null) return;
@@ -130,7 +133,7 @@ public class DullAmulet : CustomRelicModel
             {
                 await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
                     .FromCard(cardPlay.Card) 
-                    .TargetingAllOpponents(playerEnt.CombatState)
+                    .TargetingAllOpponents(playerEnt.CombatState!)
                     .WithHitFx("vfx/vfx_attack_slash")
                     .Execute(context);
             }
@@ -150,6 +153,23 @@ public class DullAmulet : CustomRelicModel
     }
 
     /// <summary>
+    /// 火堆"净化"选项：对应一代 <c>PurifyOption</c>。<b>总是加入</b>该选项（即使
+    /// 侵蚀 &lt; 10 也能看见），通过 <see cref="RestSiteOption.IsEnabled"/> 灰掉不可用状态，
+    /// 与一代 <c>new PurifyOption(active)</c> 行为一致。
+    ///
+    /// 挂在 DullAmulet 是因为它是莉莉的起始且唯一基础遗物，此 hook 只会对持有者触发。
+    /// </summary>
+    public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
+    {
+        if (player != base.Owner) return false;
+        bool usable = ErosionManager.GetErosion(base.Owner) >= 10;
+        var opt = new PurifyRestSiteOption(player) { IsEnabled = usable };
+        options.Add(opt);
+        Godot.GD.Print($"[EnderLilies] DullAmulet added PurifyRestSiteOption (erosion={ErosionManager.GetErosion(base.Owner)}, enabled={usable})");
+        return true;
+    }
+
+    /// <summary>
     /// 战斗开始时：根据全局侵蚀度施加 ErosionPower，并按 erosion/10 向弃牌堆注入对应数量的[gold]污染[/gold]。
     /// 这是侵蚀系统与战斗的唯一联动点；由于 DullAmulet 是莉莉的起始（且唯一）基础遗物，
     /// 将这段逻辑挂在这里可避免引入额外的隐藏 Relic / Harmony Patch。
@@ -158,26 +178,52 @@ public class DullAmulet : CustomRelicModel
     {
         try
         {
-            int erosion = ErosionManager.Erosion;
-            if (erosion <= 0) return;
+            int erosion = ErosionManager.GetErosion(base.Owner);
+            Godot.GD.Print($"[DullAmulet.BeforeCombatStart] 入口 erosion={erosion}");
+            if (erosion <= 0)
+            {
+                Godot.GD.Print("[DullAmulet.BeforeCombatStart] erosion=0，跳过");
+                return;
+            }
 
             var creature = base.Owner?.Creature;
-            if (creature == null) return;
+            if (creature == null)
+            {
+                Godot.GD.PrintErr("[DullAmulet.BeforeCombatStart] base.Owner.Creature 为 null，跳过");
+                return;
+            }
 
             // 1. 施加对应层数的 ErosionPower
             await PowerCmd.Apply<ErosionPower>(creature, erosion, creature, null);
+            Godot.GD.Print($"[DullAmulet.BeforeCombatStart] 已挂 ErosionPower x{erosion}");
 
             // 2. 每 10 点侵蚀，往弃牌堆注入一张 Contamination
             int cardCount = erosion / 10;
+            Godot.GD.Print($"[DullAmulet.BeforeCombatStart] 开始塞污染 x{cardCount}");
             for (int i = 0; i < cardCount; i++)
             {
-                var contam = creature.CombatState.CreateCard<Contamination>(base.Owner);
-                await CardPileCmd.AddGeneratedCardToCombat(contam, PileType.Discard, addedByPlayer: true);
+                try
+                {
+                    // 这里最可能抛 NRE：Contamination autoAdd 必须为 true，否则 ModelDb 里没模板
+                    var contam = creature.CombatState!.CreateCard<Contamination>(base.Owner!);
+                    if (contam == null)
+                    {
+                        Godot.GD.PrintErr($"[DullAmulet.BeforeCombatStart] CreateCard<Contamination> 返回 null! (第{i + 1}张)");
+                        continue;
+                    }
+                    await CardPileCmd.AddGeneratedCardToCombat(contam, PileType.Discard, addedByPlayer: true);
+                    Godot.GD.Print($"[DullAmulet.BeforeCombatStart] 已向弃牌堆插入 Contamination 第{i + 1}张");
+                }
+                catch (Exception inner)
+                {
+                    Godot.GD.PrintErr($"[DullAmulet.BeforeCombatStart] 塞污染第{i + 1}张异常: {inner.GetType().Name}: {inner.Message}");
+                }
             }
         }
         catch (Exception e)
         {
             MegaCrit.Sts2.Core.Logging.Log.Error($"[DullAmulet.BeforeCombatStart] 侵蚀初始化异常: {e.Message}");
+            Godot.GD.PrintErr($"[DullAmulet.BeforeCombatStart] 顶层异常: {e.GetType().Name}: {e.Message}\n{e.StackTrace}");
         }
     }
 }

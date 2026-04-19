@@ -1,25 +1,54 @@
+using System.Threading.Tasks;
 using BaseLib.Abstracts;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace EnderLilies.Scripts.Powers;
 
 /// <summary>
-/// 侵蚀：战斗开始时根据 ErosionManager 的全局侵蚀度施加。每 10 点侵蚀给与主人 +1 点攻击加成
-/// （等效于一代每 10 层侵蚀赠送 1 力量）。允许负值：我们只在正向使用。
+/// 侵蚀：战斗开始时根据 ErosionManager 的全局侵蚀度施加。
+/// 每 10 点侵蚀给予主人 +1 点力量（通过施加 StrengthPower），与一代行为一致。
 /// </summary>
 public class ErosionPower : CustomPowerModel
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    private int _strengthGiven;
+
+    // 初次施加时同步力量
+    public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        // 只在本人作为攻击者、且是带力量加成的攻击时，追加伤害
-        if (base.Owner != dealer) return 0m;
-        if (!props.IsPoweredAttack()) return 0m;
-        return base.Amount / 10;
+        await SyncStrength();
+    }
+
+    // 被移除时收回已给予的力量
+    public override async Task AfterRemoved(Creature oldOwner)
+    {
+        if (_strengthGiven != 0 && oldOwner != null)
+        {
+            await PowerCmd.Apply<StrengthPower>(oldOwner, -_strengthGiven, oldOwner, null);
+            _strengthGiven = 0;
+        }
+    }
+
+    /// <summary>
+    /// 同步 StrengthPower 到 Amount / 10。
+    /// 初次施加时由 AfterApplied 自动调用；
+    /// 后续叠加（如 Contamination.AfterCardDrawn）需外部显式调用。
+    /// </summary>
+    public async Task SyncStrength()
+    {
+        int expected = base.Amount / 10;
+        int diff = expected - _strengthGiven;
+        if (diff != 0)
+        {
+            await PowerCmd.Apply<StrengthPower>(base.Owner, diff, base.Owner, null);
+            _strengthGiven = expected;
+            Godot.GD.Print($"[ErosionPower.SyncStrength] 力量 {_strengthGiven - diff} → {_strengthGiven} (erosion={base.Amount})");
+        }
     }
 }

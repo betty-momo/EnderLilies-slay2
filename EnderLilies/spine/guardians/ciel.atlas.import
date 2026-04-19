@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://ffgbjpf7e237"
+path="res://.godot/imported/ciel.atlas-d4e2252b8aa0632ebe27932cdc951165.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/ciel.atlas"
+dest_files=["res://.godot/imported/ciel.atlas-d4e2252b8aa0632ebe27932cdc951165.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

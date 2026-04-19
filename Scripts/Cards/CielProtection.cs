@@ -39,7 +39,7 @@ public class CielProtection : LilyCard
         var creature = base.Owner.Creature;
         bool hasNonAttack = false;
 
-        foreach (var enemy in base.CombatState.HittableEnemies.ToList())
+        foreach (var enemy in base.CombatState!.HittableEnemies.ToList())
         {
             if (enemy == null || !enemy.IsAlive) continue;
 
