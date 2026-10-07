@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbtgxnmr3e4fy"]
+
+[ext_resource type="Texture2D" path="res://EnderLilies/images/ui/char_select_icon.png" id="1_y3ivd"]
+
+[node name="LilyCharacterFallback" type="Node2D"]
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -250)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("1_y3ivd")
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -123.0
+offset_top = -522.0
+offset_right = 126.0
+offset_bottom = 4.0
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-33, -506)
+scale = Vector2(3, 3)
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(14, -246)

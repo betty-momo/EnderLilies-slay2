@@ -1,0 +1,54 @@
+{
+  "ENDERLILIES_KEYWORD_SPIRIT.title": "Spirit",
+  "ENDERLILIES_KEYWORD_SPIRIT.description": "Lily's Guardian cards. After you play a [gold]Spirit[/gold] card that has not been reinforced by [gold]Residue[/gold], gain [blue]1[/blue] [gold]Residue[/gold].",
+
+  "ENDERLILIES_KEYWORD_RESIDUE.title": "Residue",
+  "ENDERLILIES_KEYWORD_RESIDUE.description": "After drawing cards next turn, spend all [gold]Residue[/gold] to reinforce [gold]Spirit[/gold] cards in your hand.",
+
+  "ENDERLILIES_KEYWORD_EROSION.title": "Erosion",
+  "ENDERLILIES_KEYWORD_EROSION.description": "Persists during the run. Max [blue]60[/blue]. At the start of combat, gain Strength based on your [gold]Erosion[/gold], and add [blue]1[/blue] [gold]Contamination[/gold] to your discard pile for every [blue]10[/blue] Erosion.",
+
+  "ENDERLILIES_KEYWORD_FILTH.title": "Filth",
+  "ENDERLILIES_KEYWORD_FILTH.description": "For every [blue]10[/blue] [gold]Filth[/gold], attack damage dealt is reduced by [red]1[/red], and attack damage taken is increased by [red]10%[/red]. If Filth is greater than or equal to current HP, die at end of turn.",
+
+  "ENDERLILIES_KEYWORD_GUARDIAN.title": "Guardian",
+  "ENDERLILIES_KEYWORD_GUARDIAN.description": "When played, summons a Guardian to the ultimate gauge. Guardians provide passive effects each turn, and can be clicked to unleash their ultimate when the gauge is full.",
+
+  "ENDERLILIES_KEYWORD_SCRY.title": "Scry",
+  "ENDERLILIES_KEYWORD_SCRY.description": "Look at the top cards of your draw pile. Choose any number to discard; the rest remain on top.",
+
+  "ENDERLILIES_KEYWORD_UNPLAYABLE.title": "Unplayable",
+  "ENDERLILIES_KEYWORD_UNPLAYABLE.description": "Cannot be played from your hand.",
+
+  "ENDERLILIES_GUARDIAN_PASSIVE.title": "Passive",
+  "ENDERLILIES_GUARDIAN_ULTIMATE.title": "Ultimate",
+
+  "ENDERLILIES_GUARDIAN_BLACK_KNIGHT_PASSIVE.description": "At the start of your turn, gain [blue]{Passive}[/blue] [gold]Vigor[/gold].",
+  "ENDERLILIES_GUARDIAN_BLACK_KNIGHT_ULTIMATE.description": "Deal [blue]{Evoke}[/blue] damage to all enemies.",
+
+  "ENDERLILIES_GUARDIAN_CIEL_PASSIVE.description": "At the start of your turn, gain [blue]{Passive}[/blue] [gold]Plated Armor[/gold].",
+  "ENDERLILIES_GUARDIAN_CIEL_ULTIMATE.description": "Deal [blue]{Evoke}[/blue] damage to a random enemy [blue]3[/blue] times.",
+
+  "ENDERLILIES_GUARDIAN_HOENIR_PASSIVE.description": "At the start of your turn, add 1 [gold]Flying Blade[/gold] to your hand.",
+  "ENDERLILIES_GUARDIAN_HOENIR_PASSIVE_UPGRADED.description": "At the start of your turn, add 1 upgraded [gold]Flying Blade[/gold] to your hand.",
+  "ENDERLILIES_GUARDIAN_HOENIR_ULTIMATE.description": "Put all cards in your hand into your draw pile, then add that many [gold]Flying Blade++[/gold] to your hand.",
+
+  "ENDERLILIES_GUARDIAN_GERROD_PASSIVE.description": "At the start of your turn, apply [blue]{Passive}[/blue] [gold]Vulnerable[/gold] to a random enemy.",
+  "ENDERLILIES_GUARDIAN_GERROD_ULTIMATE.description": "Gain [gold]Soaring[/gold] for 1 turn, deal [blue]{Evoke}[/blue] damage to all enemies, and apply [blue]{Passive}[/blue] [gold]Vulnerable[/gold].",
+
+  "ENDERLILIES_GUARDIAN_FADEN_PASSIVE.description": "At the start of your turn, designate a random enemy. For every [blue]5[/blue] [gold]Filth[/gold] on that enemy, gain [blue]{Passive}[/blue] [gold]Residue[/gold].",
+  "ENDERLILIES_GUARDIAN_FADEN_ULTIMATE.description": "Immediately choose [blue]{Evoke}[/blue] [gold]Spirit[/gold] cards in your hand and reinforce them using your current [gold]Residue[/gold].",
+
+  "ENDERLILIES_GUARDIAN_MAD_KNIGHT_WOLF_PASSIVE.description": "At the start of your turn, Mad Knight Wolf gains [blue]{MaxHp}[/blue] [gold]Max HP[/gold] and deals damage to an enemy equal to its current HP.",
+  "ENDERLILIES_GUARDIAN_MAD_KNIGHT_WOLF_ULTIMATE.description": "Fix Mad Knight Wolf's current HP. The next combat's summon starts with that HP.",
+
+  "ENDERLILIES_GUARDIAN_SIEGRID_PASSIVE.description": "At the start of your turn, add 1 upgraded random non-starter, non-generated [gold]Attack[/gold] to your hand.",
+  "ENDERLILIES_GUARDIAN_SIEGRID_PASSIVE_UPGRADED.description": "At the start of your turn, add 1 upgraded random non-starter, non-generated [gold]Attack[/gold] to your hand. It costs 1 less this turn.",
+  "ENDERLILIES_GUARDIAN_SIEGRID_ULTIMATE.description": "Deal damage to all enemies equal to [blue]{Multiplier}[/blue] times the number of cards Siegrid generated this combat.",
+
+  "ENDERLILIES_GUARDIAN_ELAINE_PASSIVE.description": "The top card of your draw pile is visible to you. At the start of your turn, [gold]Scry[/gold] [blue]{Passive}[/blue].",
+  "ENDERLILIES_GUARDIAN_ELAINE_ULTIMATE.description": "Trigger an effect based on the top card of your draw pile. Attack: deal [blue]{Evoke}[/blue] damage to all enemies and apply [blue]{Weak}[/blue] [gold]Weak[/gold]. Skill: gain [blue]{Block}[/blue] [gold]Block[/gold]. Power: gain [blue]{StrengthDexterity}[/blue] [gold]Strength[/gold] and [blue]{StrengthDexterity}[/blue] [gold]Dexterity[/gold].",
+
+  "ENDERLILIES_GUARDIAN_JULIUS_PASSIVE.description": "Each turn, the first [gold]Attack[/gold] you play deals its damage to all enemies.",
+  "ENDERLILIES_GUARDIAN_JULIUS_ULTIMATE.description": "Deal [blue]{Evoke}[/blue] damage to all enemies, ignoring [gold]Block[/gold]."
+}

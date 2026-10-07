@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://cvxs0rwpslyo7"
+path="res://.godot/imported/s5080_Alchemist.atlas-fbc7a4045ab2f55dea289ebe1c8fa3aa.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s5080_Alchemist.atlas"
+dest_files=["res://.godot/imported/s5080_Alchemist.atlas-fbc7a4045ab2f55dea289ebe1c8fa3aa.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

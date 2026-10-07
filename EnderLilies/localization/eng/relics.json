@@ -1,0 +1,11 @@
+{
+  "ENDER_LILIES_RELIC_DULL_AMULET.title": "Blighted Amulet",
+  "ENDER_LILIES_RELIC_DULL_AMULET.description": "Whenever you deal unblocked damage, apply [blue]1[/blue] [gold]Filth[/gold] to the damaged target.\nAt the end of your turn, gain [blue]2[/blue] [gold]Residue[/gold] for each unspent Energy.",
+  "ENDER_LILIES_RELIC_DULL_AMULET.flavor": "[sine]\"Even after thousands of years... the Blight of the heart still clings to the amulet, burying the light of purification.\"[/sine]",
+  "ENDER_LILIES_RELIC_FULL_AMULET.title": "Purified Amulet",
+  "ENDER_LILIES_RELIC_FULL_AMULET.description": "Proof that Erosion has been fully purified.",
+  "ENDER_LILIES_RELIC_FULL_AMULET.flavor": "[sine][white]\"The Blight has scattered, and the light of purification shines once more - proof of the journey walked by the White Priestess and her Guardians.\"[/white][/sine]",
+  "ENDER_LILIES_RELIC_PURE_AMULET.title": "Pure Amulet",
+  "ENDER_LILIES_RELIC_PURE_AMULET.description": "Whenever you successfully block an enemy attack, apply [blue]{BlockFilth}[/blue] [gold]Filth[/gold] to that enemy.\nWhenever you deal unblocked damage, apply [blue]{DamageFilth}[/blue] [gold]Filth[/gold] to the damaged target.\nEvery [blue]{ResidueInterval}[/blue] turns, your [gold]Residue[/gold] is not spent at the start of your turn.",
+  "ENDER_LILIES_RELIC_PURE_AMULET.flavor": "[sine][white]\"Purification and time finally overcame the Blight... but it will not disappear. Now, it serves you.\"[/white][/sine]"
+}

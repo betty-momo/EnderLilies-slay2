@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://crkfncgeu2fes"
+path="res://.godot/imported/blackwitch_elaine.skel-777c5a4ed4f7d3bd0aa8a61b650a087a.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/blackwitch_elaine.skel"
+dest_files=["res://.godot/imported/blackwitch_elaine.skel-777c5a4ed4f7d3bd0aa8a61b650a087a.spskel"]
+
+[params]
+

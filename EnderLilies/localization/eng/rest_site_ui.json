@@ -1,0 +1,12 @@
+{
+  "OPTION_PURIFY.name": "Purify",
+  "OPTION_PURIFY.description": "Spend [orange]all current Erosion[/orange] and gain an effect based on the highest Erosion tier reached.\nCurrent Erosion: [blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\nCurrent Effect: {Effect}",
+  "OPTION_PURIFY.descriptionDisabled": "[red]Requires at least 10 Erosion to purify.[/red]\nCurrent Erosion: [blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\nCurrent Effect: {Effect}",
+  "OPTION_PURIFY.currentEffect.none": "None.",
+  "OPTION_PURIFY.currentEffect.heal": "Heal [blue]{Heal}[/blue] HP.",
+  "OPTION_PURIFY.currentEffect.upgrade": "Upgrade a card.",
+  "OPTION_PURIFY.currentEffect.remove": "Remove a card.",
+  "OPTION_PURIFY.currentEffect.transformUpgrade": "Transform a card, then upgrade it.",
+  "OPTION_PURIFY.currentEffect.randomRelic": "Obtain a random Uncommon relic.",
+  "OPTION_PURIFY.currentEffect.fullAmulet": "Purify the Pure Amulet."
+}

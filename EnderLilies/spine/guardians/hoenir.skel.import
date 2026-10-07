@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://b4sae2x7k1pft"
+path="res://.godot/imported/hoenir.skel-8590c7e7bda6012f41e4ac212704367c.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/hoenir.skel"
+dest_files=["res://.godot/imported/hoenir.skel-8590c7e7bda6012f41e4ac212704367c.spskel"]
+
+[params]
+

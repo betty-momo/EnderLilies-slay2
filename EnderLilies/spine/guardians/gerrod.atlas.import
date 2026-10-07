@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://b4svupsqqsvqs"
+path="res://.godot/imported/gerrod.atlas-dd54e4e6a8e2d07d46ae203709235099.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/gerrod.atlas"
+dest_files=["res://.godot/imported/gerrod.atlas-dd54e4e6a8e2d07d46ae203709235099.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

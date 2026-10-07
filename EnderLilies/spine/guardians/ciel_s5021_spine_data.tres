@@ -1,0 +1,8 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3]
+
+[ext_resource type="SpineAtlasResource" path="res://.godot/imported/ciel_s5021.atlas-02eddcd9a6683ff9c26f78e12cb2700b.spatlas" id="1"]
+[ext_resource type="SpineSkeletonFileResource" path="res://.godot/imported/ciel_s5021.skel-fd82a9d4aa3aadc8e7debbee5c913e22.spskel" id="2"]
+
+[resource]
+atlas_res = ExtResource("1")
+skeleton_file_res = ExtResource("2")

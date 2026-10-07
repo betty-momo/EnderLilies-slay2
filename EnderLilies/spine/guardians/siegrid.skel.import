@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://sklcv63la1u5"
+path="res://.godot/imported/siegrid.skel-a82c7629ebab0ec57e6c2f3ac8daa724.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/siegrid.skel"
+dest_files=["res://.godot/imported/siegrid.skel-a82c7629ebab0ec57e6c2f3ac8daa724.spskel"]
+
+[params]
+

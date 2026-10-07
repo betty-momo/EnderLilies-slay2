@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkultimatevfx"]
+
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/black_knight_ultimate.png" id="1_bkult"]
+
+[node name="BlackKnightUltimateVfx" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.25, 0.2, 0.9)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("1_bkult")

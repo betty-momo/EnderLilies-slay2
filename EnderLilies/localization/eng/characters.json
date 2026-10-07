@@ -1,0 +1,21 @@
+{
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.title": "Lily",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.titleObject": "Lily",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.description": "A surviving White Priestess from the [purple]Land's End[/purple].\n On her journey to purify the Blighted, she arrives at the Spire and summons [purple]Guardians[/purple] to fight for her.",
+
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounSubject": "she",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounObject": "her",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounPossessive": "hers",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.possessiveAdjective": "her",
+
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.banter.alive.endTurnPing": "[sine]...Please wait...[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.banter.dead.endTurnPing": "[sine]...[/sine]",
+
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.aromaPrinciple": "[sine][white]...Purify...[/white][/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.goldMonologue": "[sine]Can these fragments... awaken a memory?[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.eventDeathPrevention": "It is not... over yet...",
+
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.cardsModifierTitle": "Lily Cards",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.cardsModifierDescription": "White Priestess cards will appear in rewards.",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.unlockText": "Win once with [pink]any character[/pink] to unlock Lily."
+}

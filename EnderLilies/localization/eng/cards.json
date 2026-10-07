@@ -1,0 +1,268 @@
+{
+  "ENDER_LILIES_CARD_LILY_STRIKE.title": "Strike",
+  "ENDER_LILIES_CARD_LILY_STRIKE.description": "Deal {Damage:diff()} damage.",
+
+  "ENDER_LILIES_CARD_LILY_DEFEND.title": "Defend",
+  "ENDER_LILIES_CARD_LILY_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+  "ENDER_LILIES_CARD_ARIA.title": "Aria",
+  "ENDER_LILIES_CARD_ARIA.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold] to the target.",
+
+  "ENDER_LILIES_CARD_FINAL_STRIKE.title": "Final Strike",
+  "ENDER_LILIES_CARD_FINAL_STRIKE.description": "[gold]Spirit[/gold].\nWhenever you play an [gold]Attack[/gold] this turn, this card costs 1 less.\nDeal {Damage:diff()} damage.",
+
+  "ENDER_LILIES_CARD_ELEGY.title": "Elegy",
+  "ENDER_LILIES_CARD_ELEGY.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {FilthPower:diff()} [gold]Filth[/gold] to the target.",
+
+  "ENDER_LILIES_CARD_LINK.title": "Link",
+  "ENDER_LILIES_CARD_LINK.description": "Deal {Damage:diff()} damage.\nIf the target has [gold]Weak[/gold], gain {Energy:diff()} Energy and draw {Cards:diff()} cards.",
+
+  "ENDER_LILIES_CARD_MANEUVER.title": "Maneuver",
+  "ENDER_LILIES_CARD_MANEUVER.description": "Apply {WeakPower:diff()} [gold]Weak[/gold] to the target.\nThis turn, whenever you deal [gold]unblocked[/gold] damage to it, gain [gold]Block[/gold] equal to half that damage.{IfUpgraded:show:|\n[gold]Exhaust[/gold].}",
+
+  "ENDER_LILIES_CARD_HIDDEN_POWER.title": "Hidden Power",
+  "ENDER_LILIES_CARD_HIDDEN_POWER.description": "Gain {Amount:diff()} [gold]Residue[/gold].\nReinforce a random [gold]Spirit[/gold] card in your deck.",
+
+  "ENDER_LILIES_CARD_THINGS_ONCE_LOST.title": "Things Once Lost",
+  "ENDER_LILIES_CARD_THINGS_ONCE_LOST.description": "Lose all [gold]Residue[/gold]. Heal that much HP.",
+
+  "ENDER_LILIES_CARD_FOUL_PHANTOM.title": "Foul Phantom",
+  "ENDER_LILIES_CARD_FOUL_PHANTOM.description": "Gain {FilthPower:diff()} [gold]Filth[/gold].\nGain {Cards:diff()} [gold]Residue[/gold].\nGain {Energy:energyIcons()} and draw {Cards:diff()} cards.",
+
+  "ENDER_LILIES_CARD_HEADLESS_KNIGHT.title": "Headless Knight",
+  "ENDER_LILIES_CARD_HEADLESS_KNIGHT.description": "Deal {Damage:diff()} damage to all enemies.\nFor each enemy that intends to [gold]Attack[/gold], gain {Block:diff()} [gold]Block[/gold].",
+
+  "ENDER_LILIES_CARD_FADEN.title": "Faden",
+  "ENDER_LILIES_CARD_FADEN.description": "[gold]Guardian[/gold].\nSummon Faden.",
+
+  "ENDER_LILIES_CARD_FALLEN_ARCHER.title": "Fallen Archer",
+  "ENDER_LILIES_CARD_FALLEN_ARCHER.description": "[gold]Spirit[/gold].\nDeal {Damage:diff()} damage to all enemies {Repeat:diff()} times.",
+
+  "ENDER_LILIES_CARD_HIDDEN_EXPERIMENT.title": "Hidden Experiment",
+  "ENDER_LILIES_CARD_HIDDEN_EXPERIMENT.description": "[gold]Spirit[/gold].\nWhenever you are [gold]Attacked[/gold] by an enemy, deal {Damage:diff()} damage to the attacker.",
+
+  "ENDER_LILIES_CARD_WESTERN_MERCHANT.title": "Western Merchant",
+  "ENDER_LILIES_CARD_WESTERN_MERCHANT.description": "[gold]Spirit[/gold].\nAt end of turn, deal {Damage:diff()} damage to a random enemy 3 times, choosing a random target each time.",
+
+  "ENDER_LILIES_CARD_CONTAMINATION.title": "Contamination",
+  "ENDER_LILIES_CARD_CONTAMINATION.description": "When this enters your hand, gain 1 [gold]Erosion[/gold].\nAt end of turn, if this is still in your hand, gain {SelfFilth:diff()} [gold]Filth[/gold].\nWhen played, apply {FilthPower:diff()} [gold]Filth[/gold] to all enemies.",
+
+  "ENDER_LILIES_CARD_CORROSION.title": "Corrosion",
+  "ENDER_LILIES_CARD_CORROSION.description": "Deal damage to all enemies equal to their [gold]Filth[/gold].",
+
+  "ENDER_LILIES_CARD_REMAINS_WRAP.title": "Remains Wrap",
+  "ENDER_LILIES_CARD_REMAINS_WRAP.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd 1 [gold]Contamination[/gold] to your draw pile.",
+
+  "ENDER_LILIES_CARD_FALSE_DAWN.title": "False Dawn",
+  "ENDER_LILIES_CARD_FALSE_DAWN.description": "This turn, when you would take attack damage, gain that much [gold]Filth[/gold] instead.",
+
+  "ENDER_LILIES_CARD_RAIN_OF_DEATH.title": "Rain of Death",
+  "ENDER_LILIES_CARD_RAIN_OF_DEATH.description": "At the start of each turn, all creatures gain [gold]Filth[/gold] equal to 10% of their [gold]max HP[/gold], up to [blue]50[/blue] (minimum 1).",
+
+  "ENDER_LILIES_CARD_DRAGON_BREATH.title": "Dragon Breath",
+  "ENDER_LILIES_CARD_DRAGON_BREATH.description": "Apply [gold]Filth[/gold] to {IfUpgraded:show:all enemies|the target} equal to the [gold]unblocked[/gold] damage you dealt this turn.",
+
+  "ENDER_LILIES_CARD_WE.title": "We",
+  "ENDER_LILIES_CARD_WE.description": "If you have [gold]Filth[/gold]: Remove all [gold]Filth[/gold] from yourself. Gain [gold]Erosion[/gold] equal to 1/5 of the amount removed. Apply [gold]Filth[/gold] to the target equal to the amount removed x {Multiplier:diff()}.",
+
+  "ENDER_LILIES_CARD_WITCH_BUBBLE.title": "Witch's Bubble",
+  "ENDER_LILIES_CARD_WITCH_BUBBLE.description": "Gain {IntangiblePower:diff()} [gold]Intangible[/gold].\nGain {DexterityPower:diff()} [gold]Dexterity[/gold].",
+
+  "ENDER_LILIES_CARD_WITCH_WISDOM.title": "Witch's Wisdom",
+  "ENDER_LILIES_CARD_WITCH_WISDOM.description": "[gold]Scry[/gold] {Cards:diff()}.\nDraw {Draw:diff()} cards.",
+
+  "ENDER_LILIES_CARD_BLACK_WITCH_ELAINE.title": "Dark Witch Elaine",
+  "ENDER_LILIES_CARD_BLACK_WITCH_ELAINE.description": "[gold]Guardian[/gold].\nSummon Elaine to the [gold]ultimate gauge[/gold].\nElaine [gold]Scries[/gold] {Scry:diff()} each turn.",
+
+  "ENDER_LILIES_CARD_PRIESTESS_FORM.title": "Priestess Form",
+  "ENDER_LILIES_CARD_PRIESTESS_FORM.description": "Whenever you play a [gold]Spirit[/gold] card, immediately reinforce it {PriestessFormPower:diff()} times.\nWhenever you play a non-[gold]Spirit[/gold] card, upgrade it for this combat and {IfUpgraded:show:upgrade all cards in your hand|upgrade a random card in your hand}.",
+
+  "ENDER_LILIES_CARD_FLOWER_WITCH.title": "Floral Sorceress",
+  "ENDER_LILIES_CARD_FLOWER_WITCH.description": "[gold]Spirit[/gold].\nThis turn, whenever you play an [gold]Attack[/gold], deal {Damage:diff()} damage to all enemies and gain {Residue:diff()} [gold]Residue[/gold].",
+
+  "ENDER_LILIES_CARD_FLOWER_DANCE.title": "Dance Amid Flowers",
+  "ENDER_LILIES_CARD_FLOWER_DANCE.description": "[gold]Spirit[/gold].\nDeal {CurrentDamage:diff()} damage. This turn, whenever you play an [gold]Attack[/gold], this damage increases by {Damage:diff()}.\nGain [gold]Block[/gold] equal to half the unblocked damage dealt.",
+
+  "ENDER_LILIES_CARD_MAD_KNIGHT_WOLF.title": "Mad Knight Wolf",
+  "ENDER_LILIES_CARD_MAD_KNIGHT_WOLF.description": "[gold]Guardian[/gold].\nSummon Mad Knight Wolf.",
+
+  "ENDER_LILIES_CARD_SALVATION.title": "Salvation",
+  "ENDER_LILIES_CARD_SALVATION.description": "Remove all [gold]Filth[/gold] from all enemies.\nDeal damage to all enemies equal to the total amount removed and gain that much [gold]Block[/gold].\nGain [gold]Erosion[/gold] equal to 1/5 of the amount removed.",
+
+  "ENDER_LILIES_CARD_FILTH_EXTRACTION.title": "Filth Extraction",
+  "ENDER_LILIES_CARD_FILTH_EXTRACTION.description": "Gain {Energy:energyIcons()} for each [blue]5[/blue] [gold]Filth[/gold] the target has.\nTriggers up to {IfUpgraded:show:[blue]3[/blue]|[blue]2[/blue]} times.",
+
+  "ENDER_LILIES_CARD_BLIGHTED_BRAND.title": "Blighted Brand",
+  "ENDER_LILIES_CARD_BLIGHTED_BRAND.description": "Spend {Residue:diff()} [gold]Residue[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold] and {VulnerablePower:diff()} [gold]Vulnerable[/gold] to all enemies.",
+
+  "ENDER_LILIES_CARD_SECRET_EXECUTOR.title": "Secret Executor",
+  "ENDER_LILIES_CARD_SECRET_EXECUTOR.description": "[gold]Spirit[/gold].\nDeal {Damage:diff()} damage.\nReinforce a random other [gold]Spirit[/gold] card in your hand.",
+
+  "ENDER_LILIES_CARD_MEMORY_APPEARANCE.title": "Memory's Visage",
+  "ENDER_LILIES_CARD_MEMORY_APPEARANCE.description": "Discard your hand.\nChoose cards from your discard pile equal to the number discarded + 1 and add them to your hand.",
+  "ENDER_LILIES_CARD_MEMORY_APPEARANCE.selectionScreenPrompt": "Choose cards to return to your hand.",
+
+  "ENDER_LILIES_CARD_ANNIHILATION_STRIKE.title": "Annihilation Strike",
+  "ENDER_LILIES_CARD_ANNIHILATION_STRIKE.description": "Deal {Damage:diff()} damage to a random enemy {Repeat:diff()} times.\nEach enemy hit gains {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+
+  "ENDER_LILIES_CARD_SOUL_EVOCATION.title": "Soul Evocation",
+  "ENDER_LILIES_CARD_SOUL_EVOCATION.description": "Gain [gold]Soul Evocation[/gold]: Whenever a [gold]Spirit[/gold] card is reinforced by [gold]Residue[/gold], draw {SoulEvocationPower:diff()} cards.",
+
+  "ENDER_LILIES_CARD_BLACK_KNIGHT.title": "Black Knight",
+  "ENDER_LILIES_CARD_BLACK_KNIGHT.description": "[gold]Guardian[/gold].\nSummon the Black Knight.",
+
+  "ENDER_LILIES_CARD_CIEL_GUARDIAN.title": "Ciel",
+  "ENDER_LILIES_CARD_CIEL_GUARDIAN.description": "[gold]Guardian[/gold].\nSummon Ciel.",
+
+  "ENDER_LILIES_CARD_CIEL_PROTECTION.title": "Ciel's Protection",
+  "ENDER_LILIES_CARD_CIEL_PROTECTION.description": "{IfUpgraded:show:[gold]Retain[/gold].\n|}For each enemy that intends to [gold]Attack[/gold], deal {Damage:diff()} damage and gain 1 [gold]Residue[/gold]. If any enemy does not intend to [gold]Attack[/gold], add a [gold]Ciel's Punishment[/gold] to your hand.\n[gold]Exhaust[/gold].",
+
+  "ENDER_LILIES_CARD_CIEL_PUNISHMENT.title": "Ciel's Punishment",
+  "ENDER_LILIES_CARD_CIEL_PUNISHMENT.description": "Deal {Damage:diff()} damage.\nImmediately use [gold]Residue[/gold] to reinforce a random [gold]Spirit[/gold] card in your hand and play it. If you had less than 2 [gold]Residue[/gold] when played, add a [gold]Ciel's Protection{IfUpgraded:show:+}[/gold] to your hand.",
+
+  "ENDER_LILIES_CARD_RESTING_PLACE.title": "Resting Place",
+  "ENDER_LILIES_CARD_RESTING_PLACE.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf you have no [gold]Filth[/gold], gain {ExtraBlock:diff()} additional [gold]Block[/gold].",
+
+  "ENDER_LILIES_CARD_EROSION_ARMOR.title": "Erosion Armor",
+  "ENDER_LILIES_CARD_EROSION_ARMOR.description": "Gain {Block:diff()} [gold]Block[/gold].\nFor every {Divider:diff()} current [gold]Erosion[/gold], gain 1 additional [gold]Block[/gold].",
+
+  "ENDER_LILIES_CARD_ABYSSAL_TOUCH.title": "Abyssal Touch",
+  "ENDER_LILIES_CARD_ABYSSAL_TOUCH.description": "[gold]Spirit[/gold].\nDeal {Damage:diff()} damage. For every {FilthStep:diff()} [gold]Filth[/gold] the target has, deal {BonusDamage:diff()} additional damage.",
+
+  "ENDER_LILIES_CARD_ENCROACHING_SHADOW.title": "Encroaching Shadow",
+  "ENDER_LILIES_CARD_ENCROACHING_SHADOW.description": "At the start of each turn, apply {EncroachingShadowPower:diff()} [gold]Filth[/gold] to a random enemy.",
+
+  "ENDER_LILIES_CARD_HOENIR.title": "Abyssal Guard Hoenir",
+  "ENDER_LILIES_CARD_HOENIR.description": "[gold]Guardian[/gold].\nSummon Hoenir.",
+  "ENDER_LILIES_CARD_GERROD.title": "Gerrod, the Elder Warrior",
+  "ENDER_LILIES_CARD_GERROD.description": "[gold]Guardian[/gold].\nSummon Gerrod.\n[gold]Exhaust[/gold].",
+  "ENDER_LILIES_CARD_SIEGRID.title": "Siegrid",
+  "ENDER_LILIES_CARD_SIEGRID.description": "[gold]Guardian[/gold].\nSummon Siegrid.",
+  "ENDER_LILIES_CARD_HOENIR_KNIFE.title": "Flying Blade",
+  "ENDER_LILIES_CARD_HOENIR_KNIFE.description": "Deal {Damage:diff()} damage {Repeat:diff()} times.",
+  "ENDER_LILIES_CARD_HOENIR_KNIFE_PLUS.title": "Flying Blade++",
+  "ENDER_LILIES_CARD_HOENIR_KNIFE_PLUS.description": "Deal {Damage:diff()} damage {Repeat:diff()} times.\nDraw {Cards:diff()} cards.",
+
+  "ENDER_LILIES_CARD_SHADOW_TRACKER.title": "Shadow Tracker",
+  "ENDER_LILIES_CARD_SHADOW_TRACKER.description": "Gain {Residue:diff()} [gold]Residue[/gold].\nDeal {Damage:diff()} damage.\nIf this kills an enemy, permanently increase this card's [gold]Residue[/gold] gain by {ResidueGrowth:diff()} and damage by {DamageGrowth:diff()} for the rest of the run.",
+
+  "ENDER_LILIES_CARD_ENDER_TRUTH.title": "Ender's Truth",
+  "ENDER_LILIES_CARD_ENDER_TRUTH.description": "[gold]Spirit[/gold].\nFor this combat, your [gold]Spirit[/gold] cards cost {EnderTruthPower:diff()} less.\nGain {FilthPower:diff()} [gold]Filth[/gold].",
+
+  "ENDER_LILIES_CARD_SOUL_PRISON.title": "Soul Prison",
+  "ENDER_LILIES_CARD_SOUL_PRISON.description": "[gold]Spirit[/gold].\nEnemies with [gold]Filth[/gold] deal {SoulPrisonPower:diff()}% less attack damage to you.\nAt the end of your turn, all enemies gain {Filth:diff()} [gold]Filth[/gold].",
+
+  "ENDER_LILIES_CARD_RUIN_DECLARATION.title": "Ruin Declaration",
+  "ENDER_LILIES_CARD_RUIN_DECLARATION.description": "The next Attack you play this turn deals double damage.",
+
+  "ENDER_LILIES_CARD_FINAL_JUDGMENT.title": "Final Judgment",
+  "ENDER_LILIES_CARD_FINAL_JUDGMENT.description": "[gold]Spirit[/gold].\nDeal {Damage:diff()} damage. If the target has [gold]Filth[/gold], attack 1 additional time for every {FilthStep:diff()} [gold]Filth[/gold], up to {MaxHits:diff()} hits.",
+
+  "ENDER_LILIES_CARD_GUARDIAN_AWAKENING.title": "Guardian Awakening",
+  "ENDER_LILIES_CARD_GUARDIAN_AWAKENING.description": "At the start of each turn, draw 1 card for each [gold]Guardian[/gold] orb{IfUpgraded:show:. If you have a [gold]Guardian[/gold] orb, gain 1 additional Energy}.",
+
+  "ENDER_LILIES_CARD_CHAIN_OF_SORCERY.title": "Chain of Sorcery",
+  "ENDER_LILIES_CARD_CHAIN_OF_SORCERY.description": "Choose 1 [gold]Spirit[/gold] card from your draw pile or discard pile and add it to your hand. It gains [gold]Retain[/gold].",
+  "ENDER_LILIES_CARD_CHAIN_OF_SORCERY.selectionScreenPrompt": "Choose a Spirit card to add to your hand.",
+
+  "ENDER_LILIES_CARD_GUARDIAN_MEMORY.title": "Guardian Memory",
+  "ENDER_LILIES_CARD_GUARDIAN_MEMORY.description": "Choose 1 card from your exhaust pile and add it to your hand. It costs {CostReduction:diff()} less this combat.",
+  "ENDER_LILIES_CARD_GUARDIAN_MEMORY.selectionScreenPrompt": "Choose a card to return to your hand.",
+
+  "ENDER_LILIES_CARD_LAST_GUARDIAN.title": "Overlimit",
+  "ENDER_LILIES_CARD_LAST_GUARDIAN.description": "Release the leftmost [gold]Guardian[/gold] in your [gold]Guardian[/gold] slots and trigger its ultimate once.\nPut that [gold]Guardian[/gold] into your draw pile.",
+
+  "ENDER_LILIES_CARD_BLACK_TORRENT.title": "Black Torrent",
+  "ENDER_LILIES_CARD_BLACK_TORRENT.description": "Whenever you apply [gold]Filth[/gold] to an enemy, apply {BlackTorrentPower:diff()} additional [gold]Filth[/gold].",
+
+  "ENDER_LILIES_CARD_GUARDIAN_OATH.title": "Oath",
+  "ENDER_LILIES_CARD_GUARDIAN_OATH.description": "For this combat, your [gold]Guardian[/gold] cards no longer [gold]Exhaust[/gold].",
+
+  "ENDER_LILIES_CARD_WHITE_PRIESTESS_LEGACY.title": "White Priestess Legacy",
+  "ENDER_LILIES_CARD_WHITE_PRIESTESS_LEGACY.description": "Whenever you apply a total of {Threshold:diff()} [gold]Filth[/gold] to enemies, draw {WhitePriestessLegacyPower:diff()} cards.\nWhenever a [gold]Spirit[/gold] card is reinforced by [gold]Residue[/gold], its cost becomes 0 until it is played.",
+
+  "ENDER_LILIES_CARD_RESONANCE.title": "Resonance",
+  "ENDER_LILIES_CARD_RESONANCE.description": "Draw {Cards:diff()} card. If it is a [gold]Spirit[/gold] card, it costs {CostReduction:diff()} less until the next time it is played.",
+
+  "ENDER_LILIES_CARD_MEMORY_BLADE.title": "Memory Blade",
+  "ENDER_LILIES_CARD_MEMORY_BLADE.description": "Deal damage equal to the total [gold]Residue[/gold] generated this combat, minimum {CalculationBase:diff()}.{InCombat:\n(Deals {CalculatedDamage:diff()} damage.)|}",
+
+  "ENDER_LILIES_CARD_RESPITE_SIGNAL.title": "Respite Signal",
+  "ENDER_LILIES_CARD_RESPITE_SIGNAL.description": "Whenever the target teammate deals unblocked damage, apply {Filth:diff()} [gold]Filth[/gold] to the target.",
+
+  "ENDER_LILIES_CARD_TWIN_LOADOUT.title": "Lily & Lily",
+  "ENDER_LILIES_CARD_TWIN_LOADOUT.description": "Add all of your positive [gold]Powers[/gold] to all players.",
+
+  "ENDER_LILIES_CARD_COVER.title": "Cover",
+  "ENDER_LILIES_CARD_COVER.description": "Draw {Cards:diff()} cards.\nDiscard all [gold]Attack[/gold] cards in your hand. For each card discarded, gain {Block:diff()} [gold]Block[/gold].",
+
+  "ENDER_LILIES_CARD_PERFECT_GUARD.title": "Perfect Guard",
+  "ENDER_LILIES_CARD_PERFECT_GUARD.description": "During the enemy turn, if an enemy's [gold]Attack[/gold] exactly exhausts your [gold]Block[/gold] and you lose no HP, fill your [gold]Ultimate gauge[/gold] and gain {MaxHp:diff()} [gold]Max HP[/gold].",
+
+  "ENDER_LILIES_CARD_EXECUTION_ECHO.title": "Execution Echo",
+  "ENDER_LILIES_CARD_EXECUTION_ECHO.description": "Deal {Damage:diff()} damage.\nIf this kills the target, deal the damage dealt by this killing hit to a random enemy.",
+
+  "ENDER_LILIES_CARD_CONTAMINATION_BURST.title": "Contamination Burst",
+  "ENDER_LILIES_CARD_CONTAMINATION_BURST.description": "Transform any number of non-[gold]Contamination[/gold] cards in your hand into [gold]Contamination[/gold] and discard them.\nFor each card transformed, deal {Damage:diff()} damage to the target and apply {FilthPower:diff()} [gold]Filth[/gold].",
+  "ENDER_LILIES_CARD_CONTAMINATION_BURST.selectionScreenPrompt": "Choose cards to transform into Contamination.",
+
+  "ENDER_LILIES_CARD_SOUL_SEEKING_SLASH.title": "Soul-Seeking Slash",
+  "ENDER_LILIES_CARD_SOUL_SEEKING_SLASH.description": "Deal {Damage:diff()} damage.\nDiscard up to {Discard:diff()} cards. For each card discarded this way, [gold]Scry[/gold] {ScryPerCard:diff()}.\nImmediately reinforce [gold]Spirit[/gold] cards you Scry.",
+
+  "ENDER_LILIES_CARD_GUARDIAN_CHIEF.title": "Guardian Chief",
+  "ENDER_LILIES_CARD_GUARDIAN_CHIEF.description": "[gold]Spirit[/gold].\nAutomatically plays at end of turn.\nDeal {Damage:diff()} damage to all enemies {Repeat:diff()} times.",
+
+  "ENDER_LILIES_CARD_DUSKEN_WHISPER.title": "Dusken Whisper",
+  "ENDER_LILIES_CARD_DUSKEN_WHISPER.description": "Apply {FilthPower:diff()} [gold]Filth[/gold] to a random enemy.\nDraw {Cards:diff()} card.",
+
+  "ENDER_LILIES_CARD_GLIMMERING_ECHO.title": "Glimmering Echo",
+  "ENDER_LILIES_CARD_GLIMMERING_ECHO.description": "[gold]Spirit[/gold].\n[gold]Scry[/gold] {Scry:diff()}.\nFor each [gold]Spirit[/gold] card you Scry, gain {Energy:energyIcons()}.",
+
+  "ENDER_LILIES_CARD_ECHOING_WARD.title": "Echoing Ward",
+  "ENDER_LILIES_CARD_ECHOING_WARD.description": "[gold]Spirit[/gold].\nWhenever this card is discarded, gain {Block:diff()} [gold]Block[/gold].",
+
+  "ENDER_LILIES_CARD_JULIUS.title": "Julius",
+  "ENDER_LILIES_CARD_JULIUS.description": "[gold]Guardian[/gold].\nSummon Julius.",
+
+  "ENDER_LILIES_CARD_PERFECT_CURTAIN_CALL.title": "Perfect Curtain Call",
+  "ENDER_LILIES_CARD_PERFECT_CURTAIN_CALL.description": "Can only be played if this is the only card in your hand.\nDeal {Damage:diff()} damage to all enemies.\nDraw {Cards:diff()} cards.",
+
+  "ENDER_LILIES_CARD_DIRGE.title": "Dirge",
+  "ENDER_LILIES_CARD_DIRGE.description": "Whenever an enemy dies, gain [gold]Block[/gold] equal to its Max HP.{IfUpgraded:show:\nApply [blue]1[/blue] [gold]Weak[/gold] to all enemies.}",
+
+  "ENDER_LILIES_CARD_FINAL_REFRAIN.title": "Final Refrain",
+  "ENDER_LILIES_CARD_FINAL_REFRAIN.description": "Discard your hand.\nDraw X+{Draw:diff()} cards, then choose X{IfUpgraded:show:+1|} cards to play.\nYou cannot play other cards this turn.",
+  "ENDER_LILIES_CARD_FINAL_REFRAIN.selectionScreenPrompt": "Choose cards to play.",
+
+  "ENDER_LILIES_CARD_BELATED_EDGE.title": "Belated Edge",
+  "ENDER_LILIES_CARD_BELATED_EDGE.description": "[gold]Retain[/gold].\nDeal {Damage:diff()} damage. If this card was in your hand at the end of your previous turn, deal {EmpoweredDamage:diff()} damage instead.",
+
+  "ENDER_LILIES_CARD_WISH_CONFLUENCE.title": "Wish Confluence",
+  "ENDER_LILIES_CARD_WISH_CONFLUENCE.description": "Deal {Damage:diff()} damage X times.\nCharge your [gold]Ultimate gauge[/gold] by X additional points.",
+
+  "ENDER_LILIES_CARD_UNCLEAN_RETURN.title": "Unclean Return",
+  "ENDER_LILIES_CARD_UNCLEAN_RETURN.description": "Deal {Damage:diff()} damage.\nDiscard any number of [gold]Contamination[/gold] cards from your hand. For each [gold]Contamination[/gold] discarded, gain {Energy:energyIcons()} and draw {Cards:diff()} card.",
+  "ENDER_LILIES_CARD_UNCLEAN_RETURN.selectionScreenPrompt": "Choose Contamination cards to discard.",
+
+  "ENDER_LILIES_CARD_NO_LONGER_PURE.title": "No Longer Pure",
+  "ENDER_LILIES_CARD_NO_LONGER_PURE.description": "If you have [gold]Filth[/gold], this costs 0.\nDeal {Damage:diff()} damage.\nGain {FilthPower:diff()} [gold]Filth[/gold].\n[gold]Exhaust[/gold].",
+
+  "ENDER_LILIES_CARD_BORROWED_TECHNIQUE.title": "Borrowed Technique",
+  "ENDER_LILIES_CARD_BORROWED_TECHNIQUE.description": "The first non-[gold]Status[/gold] card generated into your hand each turn gains [gold]Retain[/gold]. If it is still in your hand at the end of the turn it was generated, it costs 0 until played.",
+
+  "ENDER_LILIES_CARD_SOUL_RESIDENCE.title": "Soul Residence",
+  "ENDER_LILIES_CARD_SOUL_RESIDENCE.description": "After you play the first [gold]Spirit[/gold] card reinforced by [gold]Residue[/gold] each turn, return it to your hand.",
+
+  "ENDER_LILIES_CARD_LAST_PURE_WHITE.title": "The Last Pure White",
+  "ENDER_LILIES_CARD_LAST_PURE_WHITE.description": "Deal {Damage:diff()} damage. If you have less than {ErosionThreshold:diff()} [gold]Erosion[/gold], deal 3 times that damage instead and gain {ErosionGain:diff()} [gold]Erosion[/gold].\n[gold]Exhaust[/gold].",
+
+  "ENDER_LILIES_CARD_FILTH_HOMECOMING.title": "Filth Homecoming",
+  "ENDER_LILIES_CARD_FILTH_HOMECOMING.description": "Transfer all [gold]Filth[/gold] from other enemies to the target.\nDeal {Damage:diff()} damage.",
+
+  "ENDER_LILIES_CARD_LINKED_WILLS.title": "Wills Entwined",
+  "ENDER_LILIES_CARD_LINKED_WILLS.description": "Whenever a [gold]Guardian[/gold] uses its [gold]Ultimate[/gold], each other [gold]Guardian[/gold] triggers its Passive once.\nThis effect cannot trigger itself.",
+
+  "ENDER_LILIES_CARD_INTERWOVEN_HYMN.title": "Interwoven Hymn",
+  "ENDER_LILIES_CARD_INTERWOVEN_HYMN.description": "After you play your first [gold]Attack[/gold] each turn, your next [gold]Skill[/gold] this turn costs 1 less.\nAfter you play your first [gold]Skill[/gold] each turn, your next [gold]Attack[/gold] this turn costs 1 less."
+}
+

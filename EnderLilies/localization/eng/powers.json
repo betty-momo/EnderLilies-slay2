@@ -1,0 +1,110 @@
+{
+  "ENDER_LILIES_POWER_RESIDUE_POWER.title": "Residue",
+  "ENDER_LILIES_POWER_RESIDUE_POWER.description": "After drawing cards next turn, spend all [gold]Residue[/gold] to reinforce [gold]Spirit[/gold] cards.",
+  "ENDER_LILIES_POWER_RESIDUE_POWER.smartDescription": "After drawing cards next turn, spend [blue]{Amount}[/blue] [gold]Residue[/gold] to reinforce [gold]Spirit[/gold] cards.",
+
+  "ENDER_LILIES_POWER_SOUL_EVOCATION_POWER.title": "Soul Evocation",
+  "ENDER_LILIES_POWER_SOUL_EVOCATION_POWER.description": "Whenever a [gold]Spirit[/gold] card is reinforced by [blue]Residue[/blue], draw cards.",
+  "ENDER_LILIES_POWER_SOUL_EVOCATION_POWER.smartDescription": "Whenever a [gold]Spirit[/gold] card is reinforced by [blue]Residue[/blue], draw [blue]{Amount}[/blue] cards.",
+
+  "ENDER_LILIES_POWER_EROSION_POWER.title": "Erosion",
+  "ENDER_LILIES_POWER_EROSION_POWER.description": "For every [blue]10[/blue] Erosion, attacks you play deal [blue]+1[/blue] damage.",
+  "ENDER_LILIES_POWER_EROSION_POWER.smartDescription": "Current Erosion: [blue]{Amount}[/blue]. Attacks you play deal [blue]{AttackDamageBonus}[/blue] additional damage.",
+
+  "ENDER_LILIES_POWER_MANEUVER_POWER.title": "Maneuver",
+  "ENDER_LILIES_POWER_MANEUVER_POWER.description": "This turn, whenever this creature takes unblocked damage from the player, the player gains [gold]Block[/gold] equal to half that damage.",
+
+  "ENDER_LILIES_POWER_FILTH_POWER.title": "Filth",
+  "ENDER_LILIES_POWER_FILTH_POWER.description": "For every [blue]10[/blue] stacks, attack damage dealt is reduced by [blue]1[/blue], and attack damage taken is increased by [blue]10%[/blue].\nIf stacks are greater than or equal to current HP, die at end of turn.",
+  "ENDER_LILIES_POWER_FILTH_POWER.smartDescription": "Current stacks: [blue]{Amount}[/blue]. Attack damage dealt is reduced by [blue]{OutgoingDamagePenalty}[/blue], and attack damage taken is increased by [blue]{IncomingDamageBonus}%[/blue].\nIf stacks are greater than or equal to current HP, die at end of turn.",
+
+  "ENDER_LILIES_POWER_HIDDEN_EXPERIMENT_POWER.title": "Hidden Experiment",
+  "ENDER_LILIES_POWER_HIDDEN_EXPERIMENT_POWER.description": "Whenever you are [gold]Attacked[/gold] by an enemy, deal damage to the attacker.",
+  "ENDER_LILIES_POWER_HIDDEN_EXPERIMENT_POWER.smartDescription": "Whenever you are [gold]Attacked[/gold] by an enemy, deal [blue]{Amount}[/blue] damage to the attacker.",
+
+  "ENDER_LILIES_POWER_WESTERN_MERCHANT_POWER.title": "Western Merchant",
+  "ENDER_LILIES_POWER_WESTERN_MERCHANT_POWER.description": "At end of turn, deal damage to a random enemy 3 times, choosing a random target each time.",
+  "ENDER_LILIES_POWER_WESTERN_MERCHANT_POWER.smartDescription": "At end of turn, deal [blue]{Amount}[/blue] damage to a random enemy 3 times, choosing a random target each time.",
+
+  "ENDER_LILIES_POWER_FALSE_DAWN_POWER.title": "False Dawn",
+  "ENDER_LILIES_POWER_FALSE_DAWN_POWER.description": "This turn, when you would take attack damage, gain that much [gold]Filth[/gold] instead.",
+
+  "ENDER_LILIES_POWER_RAIN_OF_DEATH_POWER.title": "Rain of Death",
+  "ENDER_LILIES_POWER_RAIN_OF_DEATH_POWER.description": "At the start of each turn, all players and enemies gain [gold]Filth[/gold] equal to 10% of their [gold]max HP[/gold], up to [blue]50[/blue] (minimum 1).",
+
+  "ENDER_LILIES_POWER_PRIESTESS_FORM_POWER.title": "Priestess Form",
+  "ENDER_LILIES_POWER_PRIESTESS_FORM_POWER.description": "After you play a [gold]Spirit[/gold] card, reinforce it. After you play a non-[gold]Spirit[/gold] card, upgrade it and upgrade cards in your hand.",
+  "ENDER_LILIES_POWER_PRIESTESS_FORM_POWER.smartDescription": "After you play a [gold]Spirit[/gold] card, reinforce it [blue]{Amount}[/blue] times. After you play a non-[gold]Spirit[/gold] card, upgrade it and upgrade cards in your hand based on stacks ([blue]1[/blue]: 1 random card; [blue]2[/blue]+: all cards).",
+
+  "ENDER_LILIES_POWER_FLOWER_WITCH_POWER.title": "Floral Sorceress",
+  "ENDER_LILIES_POWER_FLOWER_WITCH_POWER.description": "This turn, whenever you play an [gold]Attack[/gold], deal damage to all enemies and gain [gold]Residue[/gold].",
+  "ENDER_LILIES_POWER_FLOWER_WITCH_POWER.smartDescription": "This turn, whenever you play an [gold]Attack[/gold], deal damage to all enemies and gain [blue]{Amount}[/blue] [gold]Residue[/gold].",
+
+  "ENDER_LILIES_POWER_ENCROACHING_SHADOW_POWER.title": "Encroaching Shadow",
+  "ENDER_LILIES_POWER_ENCROACHING_SHADOW_POWER.description": "At the start of each turn, apply [gold]Filth[/gold] to a random enemy.",
+  "ENDER_LILIES_POWER_ENCROACHING_SHADOW_POWER.smartDescription": "At the start of each turn, apply [blue]{Amount}[/blue] [gold]Filth[/gold] to a random enemy.",
+
+  "ENDER_LILIES_POWER_ENDER_TRUTH_POWER.title": "Ender's Truth",
+  "ENDER_LILIES_POWER_ENDER_TRUTH_POWER.description": "For this combat, your [gold]Spirit[/gold] cards cost less.",
+  "ENDER_LILIES_POWER_ENDER_TRUTH_POWER.smartDescription": "For this combat, your [gold]Spirit[/gold] cards cost [blue]{Amount}[/blue] less.",
+
+  "ENDER_LILIES_POWER_SOUL_PRISON_POWER.title": "Soul Prison",
+  "ENDER_LILIES_POWER_SOUL_PRISON_POWER.description": "Enemies with [gold]Filth[/gold] deal less attack damage to you. At the end of your turn, all enemies gain [gold]Filth[/gold].",
+  "ENDER_LILIES_POWER_SOUL_PRISON_POWER.smartDescription": "Enemies with [gold]Filth[/gold] deal [blue]{Amount}%[/blue] less attack damage to you. At the end of your turn, all enemies gain [blue]{FilthPerTurn}[/blue] [gold]Filth[/gold].",
+
+  "ENDER_LILIES_POWER_RUIN_DECLARATION_POWER.title": "Ruin Declaration",
+  "ENDER_LILIES_POWER_RUIN_DECLARATION_POWER.description": "The next Attack you play this turn deals double damage.",
+
+  "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.title": "Guardian Awakening",
+  "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.description": "At the start of each turn, draw 1 card for each [gold]Guardian[/gold] orb.",
+  "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.smartDescription": "At the start of each turn, draw 1 card for each [gold]Guardian[/gold] orb. Gain 1 additional Energy.",
+
+  "ENDER_LILIES_POWER_BLACK_TORRENT_POWER.title": "Black Torrent",
+  "ENDER_LILIES_POWER_BLACK_TORRENT_POWER.description": "Whenever you apply [gold]Filth[/gold] to an enemy, apply additional [gold]Filth[/gold].",
+  "ENDER_LILIES_POWER_BLACK_TORRENT_POWER.smartDescription": "Whenever you apply [gold]Filth[/gold] to an enemy, apply [blue]{Amount}[/blue] additional [gold]Filth[/gold].",
+
+  "ENDER_LILIES_POWER_GUARDIAN_OATH_POWER.title": "Oath",
+  "ENDER_LILIES_POWER_GUARDIAN_OATH_POWER.description": "For this combat, your [gold]Guardian[/gold] cards no longer [gold]Exhaust[/gold].",
+  "ENDER_LILIES_POWER_GUARDIAN_OATH_POWER.smartDescription": "For this combat, your [gold]Guardian[/gold] cards no longer [gold]Exhaust[/gold].",
+
+  "ENDER_LILIES_POWER_LINKED_WILLS_POWER.title": "Wills Entwined",
+  "ENDER_LILIES_POWER_LINKED_WILLS_POWER.description": "Whenever a [gold]Guardian[/gold] uses its [gold]Ultimate[/gold], each other [gold]Guardian[/gold] triggers its Passive once. This effect cannot trigger itself.",
+  "ENDER_LILIES_POWER_LINKED_WILLS_POWER.smartDescription": "Whenever a [gold]Guardian[/gold] uses its [gold]Ultimate[/gold], each other [gold]Guardian[/gold] triggers its Passive [blue]{Amount}[/blue] times. This effect cannot trigger itself.",
+
+  "ENDER_LILIES_POWER_WHITE_PRIESTESS_LEGACY_POWER.title": "White Priestess Legacy",
+  "ENDER_LILIES_POWER_WHITE_PRIESTESS_LEGACY_POWER.description": "Whenever you apply a total of [blue]20[/blue] [gold]Filth[/gold] to enemies, draw cards. Whenever a [gold]Spirit[/gold] card is reinforced by [gold]Residue[/gold], its cost becomes 0 until it is played.",
+  "ENDER_LILIES_POWER_WHITE_PRIESTESS_LEGACY_POWER.smartDescription": "Whenever you apply a total of [blue]20[/blue] [gold]Filth[/gold] to enemies, draw [blue]{Amount}[/blue] cards. Whenever a [gold]Spirit[/gold] card is reinforced by [gold]Residue[/gold], its cost becomes 0 until it is played.",
+
+  "ENDER_LILIES_POWER_RESPITE_SIGNAL_POWER.title": "Respite Signal",
+  "ENDER_LILIES_POWER_RESPITE_SIGNAL_POWER.description": "Whenever you deal unblocked damage, apply [gold]Filth[/gold] to the damaged target.",
+  "ENDER_LILIES_POWER_RESPITE_SIGNAL_POWER.smartDescription": "Whenever you deal unblocked damage, apply [blue]{Amount}[/blue] [gold]Filth[/gold] to the damaged target.",
+
+  "ENDER_LILIES_POWER_PERFECT_GUARD_POWER.title": "Perfect Guard",
+  "ENDER_LILIES_POWER_PERFECT_GUARD_POWER.description": "During the enemy turn, if an enemy's [gold]Attack[/gold] exactly exhausts your [gold]Block[/gold] and you lose no HP, fill your [gold]Ultimate gauge[/gold] and gain [gold]Max HP[/gold].",
+  "ENDER_LILIES_POWER_PERFECT_GUARD_POWER.smartDescription": "During the enemy turn, if an enemy's [gold]Attack[/gold] exactly exhausts your [gold]Block[/gold] and you lose no HP, fill your [gold]Ultimate gauge[/gold] and gain [blue]{Amount}[/blue] [gold]Max HP[/gold].",
+
+  "ENDER_LILIES_POWER_GERROD_SOAR_TIMER_POWER.title": "Gerrod Soar Timer",
+  "ENDER_LILIES_POWER_GERROD_SOAR_TIMER_POWER.description": "Removes Soaring after one turn.",
+
+  "ENDER_LILIES_POWER_FLOWER_DANCE_MULTIPLIER_POWER.title": "Dance Amid Flowers Multiplier",
+  "ENDER_LILIES_POWER_FLOWER_DANCE_MULTIPLIER_POWER.description": "Tracks Dance Amid Flowers' temporary damage multiplier.",
+
+  "ENDER_LILIES_POWER_MAD_KNIGHT_WOLF_GUARD_POWER.title": "Die for You",
+  "ENDER_LILIES_POWER_MAD_KNIGHT_WOLF_GUARD_POWER.description": "Mad Knight Wolf absorbs unblocked attack damage you would take.",
+
+  "ENDER_LILIES_POWER_DIRGE_POWER.title": "Dirge",
+  "ENDER_LILIES_POWER_DIRGE_POWER.description": "Whenever an enemy dies, gain [gold]Block[/gold] equal to its Max HP.",
+  "ENDER_LILIES_POWER_DIRGE_POWER.smartDescription": "Whenever an enemy dies, gain [gold]Block[/gold] equal to [blue]{Amount}[/blue] times its Max HP.",
+
+  "ENDER_LILIES_POWER_FINAL_REFRAIN_POWER.title": "Final Refrain",
+  "ENDER_LILIES_POWER_FINAL_REFRAIN_POWER.description": "This turn, you can only play cards chosen by Final Refrain.",
+
+  "ENDER_LILIES_POWER_BORROWED_TECHNIQUE_POWER.title": "Borrowed Technique",
+  "ENDER_LILIES_POWER_BORROWED_TECHNIQUE_POWER.description": "The first non-[gold]Status[/gold] card generated into your hand each turn gains [gold]Retain[/gold]. If it is still in your hand at the end of the turn it was generated, it costs 0 until played.",
+
+  "ENDER_LILIES_POWER_SOUL_RESIDENCE_POWER.title": "Soul Residence",
+  "ENDER_LILIES_POWER_SOUL_RESIDENCE_POWER.description": "After you play the first [gold]Spirit[/gold] card reinforced by [gold]Residue[/gold] each turn, return it to your hand.",
+
+  "ENDER_LILIES_POWER_INTERWOVEN_HYMN_POWER.title": "Interwoven Hymn",
+  "ENDER_LILIES_POWER_INTERWOVEN_HYMN_POWER.description": "After you play your first [gold]Attack[/gold] each turn, your next [gold]Skill[/gold] this turn costs 1 less. After you play your first [gold]Skill[/gold] each turn, your next [gold]Attack[/gold] this turn costs 1 less."
+}
