@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://57brx4cool4x"
+path="res://.godot/imported/s2102_Crow.skel-638c07e2e7ee3e8978fd7f7a080d1f34.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s2102_Crow.skel"
+dest_files=["res://.godot/imported/s2102_Crow.skel-638c07e2e7ee3e8978fd7f7a080d1f34.spskel"]
+
+[params]
+

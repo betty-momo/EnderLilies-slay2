@@ -1,0 +1,38 @@
+{
+  "ENDER_LILIES_ORB_BLACK_KNIGHT_ORB.title": "Black Knight",
+  "ENDER_LILIES_ORB_BLACK_KNIGHT_ORB.description": "[gold]Passive:[/gold] Gain [gold]Vigor[/gold] each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to deal damage to all enemies.",
+  "ENDER_LILIES_ORB_BLACK_KNIGHT_ORB.smartDescription": "[gold]Passive:[/gold] Gain [blue]{Passive}[/blue] [gold]Vigor[/gold] each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to deal [blue]{Evoke}[/blue] damage to all enemies.",
+
+  "ENDER_LILIES_ORB_CIEL_GUARDIAN_ORB.title": "Ciel",
+  "ENDER_LILIES_ORB_CIEL_GUARDIAN_ORB.description": "[gold]Passive:[/gold] Gain [gold]Plated Armor[/gold] each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to deal damage 3 times.",
+  "ENDER_LILIES_ORB_CIEL_GUARDIAN_ORB.smartDescription": "[gold]Passive:[/gold] Gain [blue]{Passive}[/blue] [gold]Plated Armor[/gold] each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to deal [blue]{Evoke}[/blue] damage 3 times.",
+
+  "ENDER_LILIES_ORB_FADEN_ORB.title": "Faden",
+  "ENDER_LILIES_ORB_FADEN_ORB.description": "[gold]Passive:[/gold] At the start of your turn, designate a random enemy. For every 5 [gold]Filth[/gold] on that enemy, gain [gold]Residue[/gold].\n[gold]Ultimate:[/gold] Choose [gold]Spirit[/gold] cards in your hand and immediately reinforce them using your current [gold]Residue[/gold].",
+  "ENDER_LILIES_ORB_FADEN_ORB.smartDescription": "[gold]Passive:[/gold] At the start of your turn, designate a random enemy. For every [blue]5[/blue] [gold]Filth[/gold] on that enemy, gain [blue]{Passive}[/blue] [gold]Residue[/gold].\n[gold]Ultimate:[/gold] Choose [blue]{Evoke}[/blue] [gold]Spirit[/gold] cards in your hand and immediately reinforce them using your current [gold]Residue[/gold].",
+  "ENDER_LILIES_ORB_FADEN_ORB.selectionScreenPrompt": "Choose Spirit cards to reinforce.",
+
+  "ENDER_LILIES_ORB_HOENIR_ORB.title": "Hoenir",
+  "ENDER_LILIES_ORB_HOENIR_ORB.description": "[gold]Passive:[/gold] Add a [gold]Flying Blade[/gold] to your hand each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to put all cards in your hand into your draw pile, then create that many [gold]Flying Blade++[/gold].",
+  "ENDER_LILIES_ORB_HOENIR_ORB.smartDescription": "[gold]Passive:[/gold] Add a [gold]Flying Blade[/gold] to your hand each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to put all cards in your hand into your draw pile, then create that many [gold]Flying Blade++[/gold].",
+
+  "ENDER_LILIES_ORB_GERROD_ORB.title": "Gerrod",
+  "ENDER_LILIES_ORB_GERROD_ORB.description": "[gold]Passive:[/gold] At the start of your turn, apply [gold]Vulnerable[/gold] to a random enemy.\n[gold]Ultimate:[/gold] Gain [gold]Soaring[/gold] for one turn, deal damage to all enemies, and apply [gold]Vulnerable[/gold].",
+  "ENDER_LILIES_ORB_GERROD_ORB.smartDescription": "[gold]Passive:[/gold] At the start of your turn, apply [blue]{Passive}[/blue] [gold]Vulnerable[/gold] to a random enemy.\n[gold]Ultimate:[/gold] Gain [gold]Soaring[/gold] for one turn, deal [blue]{Evoke}[/blue] damage to all enemies, and apply [blue]{Passive}[/blue] [gold]Vulnerable[/gold].",
+
+  "ENDER_LILIES_ORB_SIEGRID_ORB.title": "Siegrid",
+  "ENDER_LILIES_ORB_SIEGRID_ORB.description": "[gold]Passive:[/gold] At the start of your turn, add a random non-starter, non-generated [gold]Attack[/gold] to your hand. If summoned by an upgraded card, the generated card is upgraded.\n[gold]Ultimate:[/gold] Deal damage to all enemies based on the number of cards Siegrid has generated this combat.",
+  "ENDER_LILIES_ORB_SIEGRID_ORB.smartDescription": "[gold]Passive:[/gold] At the start of your turn, add [blue]{Passive}[/blue] random non-starter, non-generated [gold]Attack[/gold] to your hand. If summoned by an upgraded card, the generated card is upgraded.\n[gold]Ultimate:[/gold] Deal [blue]{Evoke}[/blue] damage to all enemies.",
+
+  "ENDER_LILIES_ORB_BLACK_WITCH_ELAINE_ORB.title": "Dark Witch Elaine",
+  "ENDER_LILIES_ORB_BLACK_WITCH_ELAINE_ORB.description": "[gold]Passive:[/gold] The top card of your draw pile is visible to you, and you [gold]Scry[/gold] each turn.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to trigger an effect based on the top card of your draw pile.",
+  "ENDER_LILIES_ORB_BLACK_WITCH_ELAINE_ORB.smartDescription": "[gold]Passive:[/gold] The top card of your draw pile is visible to you, and you [gold]Scry[/gold] [blue]{Passive}[/blue] each turn.\n[gold]Ultimate:[/gold] Attack: Deal [blue]{Evoke}[/blue] damage to all enemies and apply [blue]{Weak}[/blue] [gold]Weak[/gold]. Skill: Gain [blue]{Block}[/blue] [gold]Block[/gold]. Power: Gain [blue]{StrengthDexterity}[/blue] [gold]Strength[/gold] and [blue]{StrengthDexterity}[/blue] [gold]Dexterity[/gold].",
+
+  "ENDER_LILIES_ORB_MAD_KNIGHT_WOLF_ORB.title": "Mad Knight Wolf",
+  "ENDER_LILIES_ORB_MAD_KNIGHT_WOLF_ORB.description": "[gold]Passive:[/gold] Each turn, gain [gold]Max HP[/gold] and deal damage to an enemy equal to its current HP.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to fix its current HP for the next combat.",
+  "ENDER_LILIES_ORB_MAD_KNIGHT_WOLF_ORB.smartDescription": "[gold]Passive:[/gold] Each turn, gain [blue]{Passive}[/blue] [gold]Max HP[/gold] and deal damage to an enemy equal to its current HP.\n[gold]Ultimate:[/gold] When the ultimate gauge is full, click to fix its current HP for the next combat. Current: [blue]{Evoke}[/blue].",
+
+  "ENDER_LILIES_ORB_JULIUS_ORB.title": "Julius",
+  "ENDER_LILIES_ORB_JULIUS_ORB.description": "[gold]Passive:[/gold] Each turn, the first [gold]Attack[/gold] you play deals its damage to all enemies.\n[gold]Ultimate:[/gold] Deal damage to all enemies, ignoring [gold]Block[/gold].",
+  "ENDER_LILIES_ORB_JULIUS_ORB.smartDescription": "[gold]Passive:[/gold] Each turn, the first [gold]Attack[/gold] you play deals its damage to all enemies.\n[gold]Ultimate:[/gold] Deal [blue]{Evoke}[/blue] damage to all enemies, ignoring [gold]Block[/gold]."
+}

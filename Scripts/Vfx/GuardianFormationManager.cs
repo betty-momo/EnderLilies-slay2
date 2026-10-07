@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EnderLilies.Scripts.Orbs;
 using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -87,6 +88,13 @@ public partial class GuardianFormationManager : Node2D
         }
     }
 
+    private sealed class UltimateSpineState(Node2D spine, Node2D? baseSpine)
+    {
+        public readonly Node2D Spine = spine;
+        public readonly Node2D? BaseSpine = baseSpine;
+        public bool Started;
+    }
+
     // 一代 Lily.java:39-40 的 FORMATION 坐标（相对 Lily 中心）。
     // 一代 y 向上为正，二代 Godot y 向下为正，这里 y 值取反。
     // 一代 Lily 和守护者都是 0.5x 净渲染比例（Lily.java 用 `json.setScale(1.0/2.0)=0.5`，
@@ -132,7 +140,14 @@ public partial class GuardianFormationManager : Node2D
     /// <summary>key = orb 实例，value = SpineSprite 节点。</summary>
     private readonly Dictionary<AbstractGuardianOrb, Node2D> _spawnedSpines = new();
     private readonly Dictionary<AbstractGuardianOrb, bool> _guardianIdleFacing = new();
+    private readonly HashSet<AbstractGuardianOrb> _sequenceHiddenGuardians = new();
     private readonly Dictionary<string, TemporarySpineState> _temporarySpines = new();
+    private readonly Dictionary<AbstractGuardianOrb, UltimateSpineState> _ultimateSpines = new();
+    private readonly List<AbstractGuardianOrb> _orderedGuardians = new();
+    private readonly HashSet<string> _seenGuardianKeys = new();
+    private readonly HashSet<AbstractGuardianOrb> _currentGuardians = new();
+    private readonly List<AbstractGuardianOrb> _removedGuardians = new();
+    private readonly List<(Node2D Spine, int Index)> _drawOrder = new();
 
     /// <summary>
     /// 当前战斗场景里的 manager 实例（每场战斗唯一）。Orb 的 Evoke() 可通过它
@@ -211,6 +226,29 @@ public partial class GuardianFormationManager : Node2D
         return Get(player)?.TryGetGuardianBubbleAnchor(guardian, out globalPosition) == true;
     }
 
+    public static bool TryGetGuardianGroundOrigin(
+        Player? player,
+        AbstractGuardianOrb guardian,
+        out Vector2 globalPosition,
+        out float lilyFlipSign)
+    {
+        globalPosition = Vector2.Zero;
+        lilyFlipSign = -1f;
+        var manager = Get(player);
+        if (manager == null) return false;
+        lilyFlipSign = manager.GetLilyFlipSign();
+        return manager.TryGetGuardianGroundOrigin(guardian, out globalPosition);
+    }
+
+    public static void SetGuardianSequenceHidden(
+        Player? player,
+        AbstractGuardianOrb guardian,
+        bool hidden,
+        double fadeSeconds = 0.08)
+    {
+        Get(player)?.SetGuardianSequenceHidden(guardian, hidden, fadeSeconds);
+    }
+
     public static void ShowWesternMerchant(Player? player)
     {
         Get(player)?.ShowWesternMerchant();
@@ -266,13 +304,10 @@ public partial class GuardianFormationManager : Node2D
         }
 
         PositionTemporarySpine(WesternMerchantTemporarySpine, spine);
-        PlaySimpleSpineAnimation(
-            spine,
+        SpineAnimationPlayer.Get(spine).Play(
             WesternMerchantAttackAnim,
             loop: false,
-            returnToIdle: true,
-            idleAnim: WesternMerchantTemporarySpine.IdleAnim,
-            source: "WesternMerchantAttack");
+            idle: WesternMerchantTemporarySpine.IdleAnim);
     }
 
     private void PlayTemporarySpineAnimation(
@@ -286,13 +321,7 @@ public partial class GuardianFormationManager : Node2D
         if (spine == null || !IsInstanceValid(spine)) return;
 
         PositionTemporarySpine(spec, spine);
-        PlaySimpleSpineAnimation(
-            spine,
-            animation,
-            loop,
-            returnToIdle,
-            spec.IdleAnim,
-            source);
+        SpineAnimationPlayer.Get(spine).Play(animation, loop, returnToIdle ? spec.IdleAnim : null);
     }
 
     public bool TryGetGuardianBubbleAnchor(AbstractGuardianOrb guardian, out Vector2 globalPosition)
@@ -317,6 +346,56 @@ public partial class GuardianFormationManager : Node2D
         return true;
     }
 
+    public bool TryGetGuardianGroundOrigin(AbstractGuardianOrb guardian, out Vector2 globalPosition)
+    {
+        globalPosition = Vector2.Zero;
+        if (_player?.PlayerCombatState == null) return false;
+
+        if (_spawnedSpines.TryGetValue(guardian, out var spine) && IsInstanceValid(spine))
+        {
+            globalPosition = spine.GlobalPosition;
+            return true;
+        }
+
+        var orderedGuardians = GetOrderedUniqueGuardians();
+        int index = orderedGuardians.FindIndex(g => ReferenceEquals(g, guardian));
+        if (index < 0) return false;
+
+        var slot = GetFormationSlot(index);
+        var basePos = (slot.Offset + guardian.FormationOffset) * FormationScale;
+        var finalPos = new Vector2(basePos.X, basePos.Y - guardian.FlyOffsetY * FormationScale);
+        globalPosition = ToGlobal(finalPos);
+        return true;
+    }
+
+    public void SetGuardianSequenceHidden(AbstractGuardianOrb guardian, bool hidden, double fadeSeconds = 0.08)
+    {
+        if (hidden)
+        {
+            _sequenceHiddenGuardians.Add(guardian);
+        }
+        else
+        {
+            _sequenceHiddenGuardians.Remove(guardian);
+        }
+
+        if (!_spawnedSpines.TryGetValue(guardian, out var spine) || !IsInstanceValid(spine)) return;
+
+        float targetAlpha = hidden ? 0f : 1f;
+        if (fadeSeconds <= 0.001)
+        {
+            var mod = spine.Modulate;
+            mod.A = targetAlpha;
+            spine.Modulate = mod;
+            return;
+        }
+
+        var tween = spine.CreateTween();
+        tween.TweenProperty(spine, "modulate:a", targetAlpha, fadeSeconds)
+            .SetTrans(Tween.TransitionType.Quad)
+            .SetEase(hidden ? Tween.EaseType.In : Tween.EaseType.Out);
+    }
+
     /// <summary>
     /// 给指定 guardian 播放攻击动画一次，播完自动队列回 idle。
     /// 对应一代 triggerUltimate() 里的：
@@ -336,24 +415,7 @@ public partial class GuardianFormationManager : Node2D
         if (string.IsNullOrEmpty(animation)) return;
         if (!_spawnedSpines.TryGetValue(guardian, out var spine) || !IsInstanceValid(spine)) return;
 
-        try
-        {
-            var animState = spine.Call("get_animation_state").As<GodotObject>();
-            if (animState == null) return;
-
-            ApplyGuardianAnimationFacing(spine, guardian, animation);
-            // set_animation(name, loop=false, track=0)
-            animState.Call("set_animation", animation, loop, 0);
-            // add_animation(name, delay=0, loop=true, track=0) 让 idle 在 attack 播完后自动接上
-            if (returnToIdle)
-            {
-                animState.Call("add_animation", guardian.DefaultSpineAnim, 0.0f, true, 0);
-            }
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] GuardianFormation: PlayGuardianAnimation failed for {guardian.Id}: {e.Message}");
-        }
+        PlayGuardianOneShot(spine, guardian, animation, loop, returnToIdle);
     }
 
     public void PlayUltimateAnimation(AbstractGuardianOrb guardian)
@@ -375,7 +437,9 @@ public partial class GuardianFormationManager : Node2D
         var ultimateSpine = CreateSpineNode(
             guardian.UltimateSpineDataPath,
             $"GuardianUltimate_{SanitizeName(guardian.Id.ToString())}",
-            guardian.UltimateSpineScale);
+            guardian.UltimateSpineScale,
+            guardian.UltimateSpineSkins,
+            guardian.UltimateSpineSkin);
         if (ultimateSpine == null)
         {
             PlayAttackAnimation(guardian);
@@ -388,35 +452,45 @@ public partial class GuardianFormationManager : Node2D
         ultimateSpine.Position = position + guardian.UltimateSpineOffset * FormationScale;
         ultimateSpine.ZIndex = zIndex + guardian.FormationZIndexOffset + 1;
         ultimateSpine.Scale = new Vector2(flipSign * scale, scale);
-        AddChild(ultimateSpine);
-
         Node2D? baseSpine = null;
         if (guardian.HideFormationSpineDuringUltimate
             && _spawnedSpines.TryGetValue(guardian, out var existing)
             && IsInstanceValid(existing))
         {
             baseSpine = existing;
-            baseSpine.Visible = false;
         }
 
-        var deferredSpine = ultimateSpine;
-        var deferredBaseSpine = baseSpine;
-        Callable.From(() =>
+        if (_ultimateSpines.TryGetValue(guardian, out var previous)) FinishUltimate(guardian, previous);
+        var state = new UltimateSpineState(ultimateSpine, baseSpine);
+        _ultimateSpines[guardian] = state;
+        var playback = SpineAnimationPlayer.Get(ultimateSpine);
+        var watchdog = new Godot.Timer { OneShot = true };
+        ultimateSpine.AddChild(watchdog);
+        watchdog.Timeout += () => FinishUltimate(guardian, state);
+        playback.AnimationStarted += _ =>
         {
-            if (!IsInstanceValid(deferredSpine)) return;
-            ApplySkins(deferredSpine, guardian.Id.ToString(), guardian.UltimateSpineSkins, guardian.UltimateSpineSkin);
-            PlayGuardianOneShot(deferredSpine, guardian, guardian.UltimateSpineAnim!, false, false, "UltimateSpine");
-        }).CallDeferred();
+            if (state.Started) return;
+            state.Started = true;
+            if (state.BaseSpine != null && IsInstanceValid(state.BaseSpine)) state.BaseSpine.Visible = false;
+            // Completion is authoritative. This timer only handles a missing signal or a stalled sprite.
+            double duration = playback.CurrentAnimationDuration ?? guardian.UltimateSpineDuration;
+            watchdog.Start(Math.Max(duration, guardian.UltimateSpineDuration) * 2 + 0.5);
+        };
+        playback.Completed += () => FinishUltimate(guardian, state);
+        playback.Cancelled += () => FinishUltimate(guardian, state);
+        ultimateSpine.TreeExiting += () => FinishUltimate(guardian, state, freeSpine: false);
+        PlayGuardianOneShot(ultimateSpine, guardian, guardian.UltimateSpineAnim!, false, false);
+        AddChild(ultimateSpine);
+        if (!state.Started) watchdog.Start(Math.Max(10, guardian.UltimateSpineDuration));
+    }
 
-        var timer = GetTree()?.CreateTimer(guardian.UltimateSpineDuration);
-        if (timer != null)
-        {
-            timer.Timeout += () =>
-            {
-                if (IsInstanceValid(deferredSpine)) deferredSpine.QueueFree();
-                if (deferredBaseSpine != null && IsInstanceValid(deferredBaseSpine)) deferredBaseSpine.Visible = true;
-            };
-        }
+    private void FinishUltimate(AbstractGuardianOrb guardian, UltimateSpineState state, bool freeSpine = true)
+    {
+        // An old completion/timeout must never reveal the base model underneath a newer ultimate.
+        if (!_ultimateSpines.TryGetValue(guardian, out var current) || !ReferenceEquals(state, current)) return;
+        _ultimateSpines.Remove(guardian);
+        if (state.BaseSpine != null && IsInstanceValid(state.BaseSpine)) state.BaseSpine.Visible = true;
+        if (freeSpine && IsInstanceValid(state.Spine) && !state.Spine.IsQueuedForDeletion()) state.Spine.QueueFree();
     }
 
     public void PlayBlackKnightOwnerAnimation(BlackKnightOwnerAnimationTrigger trigger)
@@ -430,7 +504,7 @@ public partial class GuardianFormationManager : Node2D
 
         bool returnToIdle = trigger != BlackKnightOwnerAnimationTrigger.Death;
         bool loop = trigger == BlackKnightOwnerAnimationTrigger.Death;
-        PlayGuardianOneShot(spine, blackKnight, anim, loop, returnToIdle, $"Owner{trigger}");
+        PlayGuardianOneShot(spine, blackKnight, anim, loop, returnToIdle);
     }
 
     private void PlayGuardianOneShot(
@@ -438,33 +512,9 @@ public partial class GuardianFormationManager : Node2D
         AbstractGuardianOrb guardian,
         string anim,
         bool loop,
-        bool returnToIdle,
-        string source)
+        bool returnToIdle)
     {
-        try
-        {
-            var animState = spine.Call("get_animation_state").As<GodotObject>();
-            if (animState == null) return;
-
-            var skeleton = spine.Call("get_skeleton").As<GodotObject>();
-            var skeletonData = skeleton?.Call("get_data").As<GodotObject>();
-            if (skeletonData != null && !HasAnimation(skeletonData, anim))
-            {
-                GD.PrintErr($"[EnderLilies] GuardianFormation: {source} animation not found for {guardian.Id}: {anim}");
-                return;
-            }
-
-            ApplyGuardianAnimationFacing(spine, guardian, anim);
-            animState.Call("set_animation", anim, loop, 0);
-            if (returnToIdle)
-            {
-                animState.Call("add_animation", guardian.DefaultSpineAnim, 0.0f, true, 0);
-            }
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] GuardianFormation: {source} animation failed for {guardian.Id}: {e.Message}");
-        }
+        SpineAnimationPlayer.Get(spine).Play(anim, loop, returnToIdle ? guardian.DefaultSpineAnim : null);
     }
 
     private void OnCombatStateChanged(CombatState _)
@@ -489,17 +539,28 @@ public partial class GuardianFormationManager : Node2D
 
         // 1. 收集当前应显示的 guardian（去重 + 保序）
         var orderedGuardians = GetOrderedUniqueGuardians();
+        bool drawOrderChanged = false;
 
         // 2. 移除已不存在的 Spine 节点
-        var currentGuardianSet = new HashSet<AbstractGuardianOrb>(orderedGuardians);
-        foreach (var key in _spawnedSpines.Keys.ToList())
+        _currentGuardians.Clear();
+        foreach (var guardian in orderedGuardians) _currentGuardians.Add(guardian);
+        _removedGuardians.Clear();
+        foreach (var entry in _spawnedSpines)
         {
-            if (!currentGuardianSet.Contains(key))
+            if (!_currentGuardians.Contains(entry.Key) || !IsInstanceValid(entry.Value))
             {
-                _spawnedSpines[key].QueueFree();
-                _spawnedSpines.Remove(key);
-                _guardianIdleFacing.Remove(key);
+                _removedGuardians.Add(entry.Key);
             }
+        }
+        foreach (var guardian in _removedGuardians)
+        {
+            if (_ultimateSpines.TryGetValue(guardian, out var ultimate)) FinishUltimate(guardian, ultimate);
+            var spine = _spawnedSpines[guardian];
+            if (IsInstanceValid(spine)) spine.QueueFree();
+            _spawnedSpines.Remove(guardian);
+            _guardianIdleFacing.Remove(guardian);
+            _sequenceHiddenGuardians.Remove(guardian);
+            drawOrderChanged = true;
         }
 
         // 3. 为每个 guardian 确保节点存在并定位
@@ -516,44 +577,41 @@ public partial class GuardianFormationManager : Node2D
                 spine = CreateGuardianSpine(guardian);
                 if (spine != null)
                 {
-                    // 必须先 AddChild，再 CallDeferred 应用 skin + 动画：
-                    // 和 LilyFlower 一样，SpineSprite 在 _enter_tree 之前 get_skeleton /
-                    // get_animation_state 可能返回未就绪对象，skin find 会静默失败、动画
-                    // set_animation 也不生效 → 所有 slot 处于 setup pose 的空 attachment
-                    // 状态 → 画面看起来什么都没有，只有游戏强制重绘（如放弃跑图时 die 动画）
-                    // 才能短暂触发残影。
                     spine.Name = $"{spine.Name}_{i}";
-                    AddChild(spine);
                     _spawnedSpines[guardian] = spine;
                     _guardianIdleFacing[guardian] = true;
-                    ConnectGuardianAnimationFacing(spine, guardian);
-
-                    // 延迟到下一帧再设 skin / 动画 —— 此时 spine-godot 的内部 skeleton
-                    // 已经完全绑定 skeleton_data_res，find_skin / set_animation 都能正常工作。
-                    var deferredSpine = spine;
-                    var deferredGuardian = guardian;
-                    Callable.From(() =>
-                    {
-                        if (!IsInstanceValid(deferredSpine)) return;
-                        ApplyGuardianSkins(deferredSpine, deferredGuardian);
-                        PlayGuardianIdle(deferredSpine, deferredGuardian);
-                    }).CallDeferred();
+                    PlayGuardianIdle(spine, guardian);
+                    AddChild(spine);
+                    drawOrderChanged = true;
                 }
             }
             if (spine != null)
             {
-                spine.Position = finalPos;
-                spine.ZIndex = slot.ZIndex + guardian.FormationZIndexOffset;
+                int zIndex = slot.ZIndex + guardian.FormationZIndexOffset;
+                if (spine.Position != finalPos || spine.ZIndex != zIndex)
+                {
+                    spine.Position = finalPos;
+                    spine.ZIndex = zIndex;
+                    drawOrderChanged = true;
+                }
                 // 每次 rebuild 同步一次朝向（战斗中 Lily 翻转会反映到守护者）
                 var s = guardian.SpineScale * slot.ScaleMultiplier * guardian.FormationScaleMultiplier;
                 bool idleFacing = !_guardianIdleFacing.TryGetValue(guardian, out bool isIdle) || isIdle;
                 float flipSign = GetGuardianFlipSign(guardian, idleFacing);
-                spine.Scale = new Vector2(flipSign * s, s);
+                var scale = new Vector2(flipSign * s, s);
+                if (spine.Scale != scale) spine.Scale = scale;
+                if (_sequenceHiddenGuardians.Contains(guardian) && spine.Modulate.A > 0.01f)
+                {
+                    var mod = spine.Modulate;
+                    mod.A = 0f;
+                    spine.Modulate = mod;
+                }
             }
 
         }
 
-        UpdateGuardianDrawOrder(orderedGuardians);
+        if (drawOrderChanged) UpdateGuardianDrawOrder(orderedGuardians);
+        foreach (var temporary in _temporarySpines.Values) PositionTemporarySpine(temporary.Spec, temporary.Spine);
         SyncWesternMerchantPowerState();
     }
 
@@ -563,25 +621,24 @@ public partial class GuardianFormationManager : Node2D
         // behind Lily. Within that layer, draw higher (farther) slots first and lower
         // (nearer) slots last. This keeps slot 0's initial Black Knight in front of a
         // guardian occupying slot 1 instead of letting summon/insertion order decide.
-        var backToFront = orderedGuardians
-            .Select((guardian, index) => new
-            {
-                Index = index,
-                Spine = _spawnedSpines.TryGetValue(guardian, out var spine) ? spine : null
-            })
-            .Where(entry => entry.Spine != null && IsInstanceValid(entry.Spine))
-            .OrderBy(entry => entry.Spine!.ZIndex)
-            .ThenBy(entry => entry.Spine!.Position.Y)
-            .ThenByDescending(entry => entry.Index)
-            .ToList();
-
-        for (int i = 0; i < backToFront.Count; i++)
+        _drawOrder.Clear();
+        for (int i = 0; i < orderedGuardians.Count; i++)
         {
-            var spine = backToFront[i].Spine!;
-            if (ReferenceEquals(spine.GetParent(), this))
+            if (_spawnedSpines.TryGetValue(orderedGuardians[i], out var spine) && IsInstanceValid(spine))
             {
-                MoveChild(spine, i);
+                _drawOrder.Add((spine, i));
             }
+        }
+        _drawOrder.Sort(static (a, b) =>
+        {
+            int result = a.Spine.ZIndex.CompareTo(b.Spine.ZIndex);
+            if (result == 0) result = a.Spine.Position.Y.CompareTo(b.Spine.Position.Y);
+            return result != 0 ? result : b.Index.CompareTo(a.Index);
+        });
+        for (int i = 0; i < _drawOrder.Count; i++)
+        {
+            var spine = _drawOrder[i].Spine;
+            if (ReferenceEquals(spine.GetParent(), this) && spine.GetIndex() != i) MoveChild(spine, i);
         }
     }
 
@@ -604,15 +661,16 @@ public partial class GuardianFormationManager : Node2D
 
     private List<AbstractGuardianOrb> GetOrderedUniqueGuardians()
     {
-        var guardians = new List<AbstractGuardianOrb>();
-        var seen = new HashSet<string>();
+        var guardians = _orderedGuardians;
+        guardians.Clear();
+        _seenGuardianKeys.Clear();
 
         if (_player?.PlayerCombatState == null) return guardians;
         foreach (var model in _player.PlayerCombatState.OrbQueue.Orbs)
         {
             if (model is not AbstractGuardianOrb guardian) continue;
             var key = guardian.FormationKey;
-            if (!string.IsNullOrEmpty(key) && !seen.Add(key)) continue;
+            if (!string.IsNullOrEmpty(key) && !_seenGuardianKeys.Add(key)) continue;
             guardians.Add(guardian);
         }
 
@@ -651,97 +709,12 @@ public partial class GuardianFormationManager : Node2D
     }
 
     /// <summary>
-    /// 播放守护者 idle 动画，和 SpineHelper 一样做完整的鲁棒性检查：
-    ///   1. 动画存在就直接播
-    ///   2. 不存在 → 尝试 fallback 到 "idle"（去掉命名空间前缀）
-    ///   3. 还不存在 → 枚举所有可用动画名打印日志，方便用户核对 DefaultSpineAnim 常量
-    ///
-    /// 对应一代 CielOrb.java line 31 / BlackKnightOrb.java line 48 的 setAnimation 调用。
+    /// 播放守护者 idle；实际的就绪等待、动画存在检查和 fallback 由 SpineAnimationPlayer 负责。
     /// </summary>
     private void PlayGuardianIdle(Node2D spine, AbstractGuardianOrb guardian)
     {
-        try
-        {
-            var animState = spine.Call("get_animation_state").As<GodotObject>();
-            if (animState == null)
-            {
-                GD.PrintErr($"[EnderLilies] GuardianFormation: get_animation_state returned null for {guardian.Id}");
-                return;
-            }
-            var skeleton = spine.Call("get_skeleton").As<GodotObject>();
-            var skeletonData = skeleton?.Call("get_data").As<GodotObject>();
-
-            string want = guardian.DefaultSpineAnim;
-            string? chosen = null;
-
-            if (skeletonData != null && HasAnimation(skeletonData, want))
-            {
-                chosen = want;
-            }
-            else
-            {
-                // Fallback：DefaultSpineAnim 一般长 "e5020_Old_Sister/idle"，
-                // 取 '/' 后面的 "idle" 再试一次
-                int slash = want.LastIndexOf('/');
-                if (slash >= 0 && slash < want.Length - 1)
-                {
-                    var shortName = want.Substring(slash + 1);
-                    if (skeletonData != null && HasAnimation(skeletonData, shortName))
-                    {
-                        chosen = shortName;
-                        GD.Print($"[EnderLilies] GuardianFormation: anim '{want}' not found for {guardian.Id}, fallback to '{shortName}'.");
-                    }
-                }
-            }
-
-            if (chosen != null)
-            {
-                ApplyGuardianAnimationFacing(spine, guardian, chosen);
-                animState.Call("set_animation", chosen, true, 0);
-                return;
-            }
-
-            // 一个都没找到 → 枚举所有动画名方便用户核对
-            GD.PrintErr($"[EnderLilies] GuardianFormation: idle animation not found for {guardian.Id} (wanted '{want}').");
-            if (skeletonData != null)
-            {
-                try
-                {
-                    var animsVariant = skeletonData.Call("get_animations");
-                    var allAnims = animsVariant.AsGodotArray();
-                    var names = new List<string>();
-                    for (int i = 0; i < allAnims.Count; i++)
-                    {
-                        var a = allAnims[i].As<GodotObject>();
-                        if (a == null) continue;
-                        names.Add(a.Call("get_name").AsString());
-                    }
-                    GD.Print($"[EnderLilies] GuardianFormation: actual anims = [{string.Join(", ", names)}]");
-                }
-                catch (Exception e)
-                {
-                    GD.PrintErr($"[EnderLilies] GuardianFormation: enumerate anims failed: {e.Message}");
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] GuardianFormation: PlayGuardianIdle failed for {guardian.Id}: {e.Message}");
-        }
-    }
-
-    /// <summary>spine-godot: SpineSkeletonData.find_animation(name) 返回 null/SpineAnimation。</summary>
-    private static bool HasAnimation(GodotObject skeletonData, string animName)
-    {
-        try
-        {
-            var anim = skeletonData.Call("find_animation", animName).As<GodotObject>();
-            return anim != null;
-        }
-        catch
-        {
-            return false;
-        }
+        ApplyGuardianAnimationFacing(spine, guardian, guardian.DefaultSpineAnim);
+        SpineAnimationPlayer.Get(spine).Play(guardian.DefaultSpineAnim, loop: true, allowShortName: true);
     }
 
     /// <summary>
@@ -759,21 +732,6 @@ public partial class GuardianFormationManager : Node2D
     private float GetGuardianFlipSign(AbstractGuardianOrb guardian, bool idle)
     {
         return GetLilyFlipSign() * (idle ? guardian.IdleSpineFacingMultiplier : 1f);
-    }
-
-    private void ConnectGuardianAnimationFacing(Node2D spine, AbstractGuardianOrb guardian)
-    {
-        Callable onStarted = Callable.From<GodotObject, GodotObject, GodotObject>((_, _, trackEntry) =>
-        {
-            if (!IsInstanceValid(spine)) return;
-
-            string? animation = GetTrackEntryAnimationName(trackEntry);
-            if (animation != null)
-            {
-                ApplyGuardianAnimationFacing(spine, guardian, animation);
-            }
-        });
-        spine.Connect("animation_started", onStarted);
     }
 
     private void ApplyGuardianAnimationFacing(Node2D spine, AbstractGuardianOrb guardian, string animation)
@@ -802,19 +760,6 @@ public partial class GuardianFormationManager : Node2D
             && string.Equals(animation, idle[(slash + 1)..], StringComparison.Ordinal);
     }
 
-    private static string? GetTrackEntryAnimationName(GodotObject? trackEntry)
-    {
-        try
-        {
-            var animation = trackEntry?.Call("get_animation").As<GodotObject>();
-            return animation?.Call("get_name").AsString();
-        }
-        catch
-        {
-            return null;
-        }
-    }
-
     private Node2D? CreateGuardianSpine(AbstractGuardianOrb guardian)
     {
         var dataPath = guardian.ModSpineDataPath;
@@ -825,6 +770,7 @@ public partial class GuardianFormationManager : Node2D
         }
         var data = ResourceLoader.Load<Resource>(dataPath);
         if (data == null) return null;
+        SpineHelper.ConfigureAnimationMix(data);
 
         Node2D sprite;
         try
@@ -846,6 +792,8 @@ public partial class GuardianFormationManager : Node2D
         try
         {
             sprite.Set("skeleton_data_res", data);
+            var player = SpineAnimationPlayer.Attach(sprite, guardian.Id.ToString(), guardian.ModSpineSkins, guardian.ModSpineSkin);
+            player.AnimationStarted += animation => ApplyGuardianAnimationFacing(sprite, guardian, animation);
         }
         catch (Exception e)
         {
@@ -853,12 +801,12 @@ public partial class GuardianFormationManager : Node2D
             return sprite;
         }
 
-        // skin + idle 动画延迟到 AddChild 后的下一帧再应用（见 RebuildFormation）。
+        // Skin 和动画由 SpineAnimationPlayer 在 Spine 就绪后应用。
         // 这里只返回已绑定 skeleton_data_res 的裸 SpineSprite。
         return sprite;
     }
 
-    private Node2D? CreateSpineNode(string? dataPath, string nodeName, float spineScale)
+    private Node2D? CreateSpineNode(string? dataPath, string nodeName, float spineScale, string[]? skins = null, string? singleSkin = null)
     {
         if (string.IsNullOrEmpty(dataPath) || !ResourceLoader.Exists(dataPath))
         {
@@ -867,6 +815,7 @@ public partial class GuardianFormationManager : Node2D
 
         var data = ResourceLoader.Load<Resource>(dataPath);
         if (data == null) return null;
+        SpineHelper.ConfigureAnimationMix(data);
 
         Node2D sprite;
         try
@@ -886,6 +835,7 @@ public partial class GuardianFormationManager : Node2D
         try
         {
             sprite.Set("skeleton_data_res", data);
+            SpineAnimationPlayer.Attach(sprite, nodeName, skins, singleSkin);
         }
         catch (Exception e)
         {
@@ -912,30 +862,14 @@ public partial class GuardianFormationManager : Node2D
             _temporarySpines.Remove(spec.Key);
         }
 
-        var spine = CreateSpineNode(spec.DataPath, spec.NodeName, spec.Scale);
+        var spine = CreateSpineNode(spec.DataPath, spec.NodeName, spec.Scale, spec.Skins);
         if (spine == null) return null;
 
         AddChild(spine);
         _temporarySpines[spec.Key] = new TemporarySpineState(spec, spine);
         PositionTemporarySpine(spec, spine);
 
-        var deferredSpine = spine;
-        var deferredSpec = spec;
-        Callable.From(() =>
-        {
-            if (!IsInstanceValid(deferredSpine)) return;
-            if (deferredSpec.Skins is { Length: > 0 })
-            {
-                ApplySkins(deferredSpine, deferredSpec.Key, deferredSpec.Skins, null);
-            }
-            PlaySimpleSpineAnimation(
-                deferredSpine,
-                deferredSpec.IdleAnim,
-                loop: true,
-                returnToIdle: false,
-                idleAnim: deferredSpec.IdleAnim,
-                source: $"{deferredSpec.Key}Idle");
-        }).CallDeferred();
+        SpineAnimationPlayer.Get(spine).Play(spec.IdleAnim, loop: true);
 
         return spine;
     }
@@ -962,123 +896,6 @@ public partial class GuardianFormationManager : Node2D
         spine.Scale = new Vector2(
             flipSign * spec.Scale,
             spec.Scale);
-    }
-
-    private static void PlaySimpleSpineAnimation(
-        Node2D spine,
-        string anim,
-        bool loop,
-        bool returnToIdle,
-        string idleAnim,
-        string source)
-    {
-        try
-        {
-            var animState = spine.Call("get_animation_state").As<GodotObject>();
-            if (animState == null) return;
-
-            var skeleton = spine.Call("get_skeleton").As<GodotObject>();
-            var skeletonData = skeleton?.Call("get_data").As<GodotObject>();
-            if (skeletonData != null && !HasAnimation(skeletonData, anim))
-            {
-                GD.PrintErr($"[EnderLilies] GuardianFormation: {source} animation not found: {anim}");
-                return;
-            }
-
-            animState.Call("set_animation", anim, loop, 0);
-            if (returnToIdle)
-            {
-                animState.Call("add_animation", idleAnim, 0.0f, true, 0);
-            }
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] GuardianFormation: {source} animation failed: {e.Message}");
-        }
-    }
-
-    private static void ApplyGuardianSkins(Node2D sprite, AbstractGuardianOrb guardian)
-    {
-        ApplySkins(sprite, guardian.Id.ToString(), guardian.ModSpineSkins, guardian.ModSpineSkin);
-    }
-
-    private static void ApplySkins(Node2D sprite, string sourceId, string[]? skins, string? singleSkin)
-    {
-        if (skins == null && !string.IsNullOrEmpty(singleSkin))
-        {
-            skins = new[] { singleSkin! };
-        }
-        if (skins == null || skins.Length == 0) return;
-
-        try
-        {
-            var customSkin = sprite.Call("new_skin", $"combined-{sourceId}").As<GodotObject>();
-            var skeleton = sprite.Call("get_skeleton").As<GodotObject>();
-            var skeletonData = skeleton.Call("get_data").As<GodotObject>();
-            int appliedCount = 0;
-            bool anyMissing = false;
-            foreach (var name in skins)
-            {
-                if (string.IsNullOrEmpty(name)) continue;
-                var skin = skeletonData.Call("find_skin", name).As<GodotObject>();
-                if (skin != null)
-                {
-                    customSkin.Call("add_skin", skin);
-                    appliedCount++;
-                }
-                else
-                {
-                    GD.PrintErr($"[EnderLilies] GuardianFormation: skin not found: {name} (orb {sourceId})");
-                    anyMissing = true;
-                }
-            }
-
-            // 当有 skin 找不到时，枚举 .skel 里**实际存在**的所有 skin 名字，方便用户
-            // 核对 BlackKnightOrb.ModSpineSkins / CielGuardianOrb.ModSpineSkin 常量。
-            // Spine-Godot 的 SpineSkeletonData.get_skins() 返回 Array[SpineSkin]。
-            if (anyMissing)
-            {
-                try
-                {
-                    var allSkinsVariant = skeletonData.Call("get_skins");
-                    var allSkins = allSkinsVariant.AsGodotArray();
-                    var actualNames = new List<string>();
-                    for (int i = 0; i < allSkins.Count; i++)
-                    {
-                        var s = allSkins[i].As<GodotObject>();
-                        if (s == null) continue;
-                        var n = s.Call("get_name").AsString();
-                        actualNames.Add(n);
-                    }
-                    GD.Print($"[EnderLilies] GuardianFormation: skeleton (orb {sourceId}) actual skins = [{string.Join(", ", actualNames)}]");
-                }
-                catch (Exception e)
-                {
-                    GD.PrintErr($"[EnderLilies] GuardianFormation: failed to enumerate skins: {e.Message}");
-                }
-            }
-
-            if (appliedCount > 0)
-            {
-                skeleton.Call("set_skin", customSkin);
-                skeleton.Call("set_slots_to_setup_pose");
-            }
-            else
-            {
-                // 一个都没应用 → 尝试 "default" skin 作为兜底，避免整个角色看不见
-                var defaultSkin = skeletonData.Call("find_skin", "default").As<GodotObject>();
-                if (defaultSkin != null)
-                {
-                    skeleton.Call("set_skin", defaultSkin);
-                    skeleton.Call("set_slots_to_setup_pose");
-                    GD.Print($"[EnderLilies] GuardianFormation: fell back to 'default' skin for {sourceId}.");
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] GuardianFormation: apply skins failed: {e.Message}");
-        }
     }
 
     private static string SanitizeName(string raw)

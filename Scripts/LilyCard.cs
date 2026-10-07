@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace EnderLilies.Scripts.Cards;
@@ -18,9 +19,8 @@ public abstract class LilyCard : ModCardTemplate
     public override string? CustomPortraitPath => LilyAssetPaths.CardPortrait(GetType().Name);
     public override string? CustomFramePath => LilyAssetPaths.CardFrame(Type);
     public override string? CustomEnergyIconPath => LilyAssetPaths.BigEnergyIconPath;
-    // The custom frame includes both decorations; keep the native text and rarity styling.
-    public override string? CustomPortraitBorderPath => LilyAssetPaths.TransparentCardDecorationPath;
-    public override string? CustomBannerTexturePath => LilyAssetPaths.TransparentCardDecorationPath;
+    public override string? CustomPortraitBorderPath => LilyAssetPaths.CardPortraitBorder(Type);
+    public override string? CustomBannerTexturePath => LilyAssetPaths.CardBanner(Type);
 
     public virtual bool HasSpiritTag => false;
     public virtual bool IsGuardianCard => false;
@@ -66,8 +66,8 @@ public abstract class LilyCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // 自动播放动画（持有者非莉莉时静默跳过，详见 LilyAnimationHelper / SpineHelper）
-        LilyAnimationHelper.PlayForCardPlay(this, cardPlay);
+        // 动作统一交给 CreatureAnimator；同次出牌中的伤害指令不再重复启动动作。
+        using var animationScope = LilyAnimationHelper.BeginCardPlay(this, cardPlay);
 
         // 执行子类的具体效果
         await OnPlayEffect(choiceContext, cardPlay);
@@ -88,9 +88,15 @@ public abstract class LilyCard : ModCardTemplate
     {
         if (amount <= 0) return;
 
+        if (!HasSpiritTag)
+        {
+            await LilyCombatMechanics.ReinforceSpiritCard(this, amount, context);
+            return;
+        }
+
         ResidueBonus += amount;
         OnApplyResidue(amount);
-        WhitePriestessLegacyPower.NotifySpiritCardReinforced(this);
+        await WhitePriestessLegacyPower.NotifySpiritCardReinforced(this);
         await TriggerSoulEvocationOnResidue(context);
     }
     protected virtual void OnApplyResidue(int amount)
@@ -131,9 +137,9 @@ public abstract class LilyCard : ModCardTemplate
     protected virtual void AfterRawReinforce(int amount)
     {
     }
-    public static List<LilyCard> CollectSpiritCards(Player? player, bool handOnly = false)
+    public static List<CardModel> CollectSpiritCards(Player? player, bool handOnly = false)
     {
-        var result = new List<LilyCard>();
+        var result = new List<CardModel>();
         if (player == null) return result;
 
         var piles = handOnly
@@ -144,9 +150,9 @@ public abstract class LilyCard : ModCardTemplate
         {
             foreach (var card in pt.GetPile(player).Cards)
             {
-                if (card is LilyCard lily && lily.HasSpiritTag)
+                if (LilyCombatMechanics.IsSpiritCard(card))
                 {
-                    result.Add(lily);
+                    result.Add(card);
                 }
             }
         }

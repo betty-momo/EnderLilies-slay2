@@ -10,6 +10,7 @@ public static class LilyAssetPaths
     private const string EnergyCounterFallback = Root + "/scenes/lily_energy_counter.tscn";
 
     public const string TransparentCardDecorationPath = Root + "/images/ui/transparent_card_decoration.tres";
+    public const string ErosionHudIconPath = Root + "/images/ui/erosion_hud.png";
 
     public static string CardPortrait(string cardName)
     {
@@ -35,6 +36,21 @@ public static class LilyAssetPaths
         };
 
         return ResolveExisting(selected, fallback);
+    }
+
+    public static string CardPortraitBorder(CardType cardType) => CardDecoration(cardType, "portrait_border");
+
+    public static string CardBanner(CardType cardType) => CardDecoration(cardType, "banner");
+
+    private static string CardDecoration(CardType cardType, string decoration)
+    {
+        string frameName = Path.GetFileNameWithoutExtension(CardFrameFileName(cardType));
+        string directory = CardFrame(cardType).Contains("/card_frames_alt/", StringComparison.Ordinal)
+            ? "alternate/"
+            : "";
+        return ResolveExisting(
+            $"{Root}/images/ui/card_decorations/{directory}{frameName}_{decoration}.tres",
+            TransparentCardDecorationPath);
     }
 
     public static string TextEnergyIconPath => ResolveExisting(

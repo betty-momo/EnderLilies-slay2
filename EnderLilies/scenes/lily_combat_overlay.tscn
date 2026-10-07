@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dw4brfut5mli5"]
+[gd_scene load_steps=4 format=3 uid="uid://dw4brfut5mli5"]
 
 [ext_resource type="Texture2D" uid="uid://cwweav2q302t3" path="res://EnderLilies/images/orbs/frame.png" id="1_frame"]
 [ext_resource type="Texture2D" uid="uid://cos6wa041ndtf" path="res://EnderLilies/images/gauge/gauge_0.png" id="2_gauge"]
+[ext_resource type="Texture2D" uid="uid://b3ubo3tvs2igt" path="res://EnderLilies/images/ui/erosion_hud.png" id="3_erosion"]
 
 [node name="LilyCombatOverlay" type="Control"]
 layout_mode = 3
@@ -44,21 +45,36 @@ expand_mode = 1
 stretch_mode = 5
 flip_h = true
 
+[node name="ErosionIcon" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -523.0
+offset_top = 4.0
+offset_right = -459.0
+offset_bottom = 68.0
+grow_horizontal = 0
+mouse_filter = 2
+fill_mode = 3
+texture_under = ExtResource("3_erosion")
+texture_progress = ExtResource("3_erosion")
+
 [node name="ErosionLabel" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -684.0
+offset_left = -516.0
 offset_top = 8.0
-offset_right = -354.0
+offset_right = -380.0
 offset_bottom = 58.0
 grow_horizontal = 0
-theme_override_colors/font_color = Color(1, 0.5, 0.31, 1)
+theme_override_colors/font_color = Color(1, 0.26, 0.2, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.05, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 28
-text = "侵蚀: 0/60"
+text = "0/60"
 horizontal_alignment = 2
 vertical_alignment = 1
 

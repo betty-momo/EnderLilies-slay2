@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://dkh7f3m2q8xar"
+path="res://.godot/imported/hoenir.atlas-780cde3a9494b7f5dfb39a1b6a4eeaad.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/hoenir.atlas"
+dest_files=["res://.godot/imported/hoenir.atlas-780cde3a9494b7f5dfb39a1b6a4eeaad.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

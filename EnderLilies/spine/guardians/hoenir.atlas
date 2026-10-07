@@ -1,0 +1,384 @@
+
+hoenir.png
+size: 2048,1024
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+_common/Arm_A_L
+  rotate: false
+  xy: 1077, 103
+  size: 91, 128
+  orig: 91, 128
+  offset: 0, 0
+  index: -1
+_common/Arm_A_R
+  rotate: false
+  xy: 127, 6
+  size: 33, 126
+  orig: 36, 126
+  offset: 1, 0
+  index: -1
+_common/Bust
+  rotate: false
+  xy: 545, 511
+  size: 218, 221
+  orig: 218, 222
+  offset: 0, 0
+  index: -1
+_common/Chain_1
+  rotate: false
+  xy: 531, 916
+  size: 47, 52
+  orig: 47, 52
+  offset: 0, 0
+  index: -1
+_common/Chain_2
+  rotate: false
+  xy: 2, 169
+  size: 41, 63
+  orig: 41, 63
+  offset: 0, 0
+  index: -1
+_common/Chain_3
+  rotate: false
+  xy: 368, 848
+  size: 26, 56
+  orig: 26, 56
+  offset: 0, 0
+  index: -1
+_common/Chain_4
+  rotate: false
+  xy: 37, 5
+  size: 35, 59
+  orig: 35, 59
+  offset: 0, 0
+  index: -1
+_common/Chain_5
+  rotate: false
+  xy: 33, 603
+  size: 27, 59
+  orig: 27, 59
+  offset: 0, 0
+  index: -1
+_common/Chain_6
+  rotate: false
+  xy: 360, 173
+  size: 34, 62
+  orig: 34, 62
+  offset: 0, 0
+  index: -1
+_common/Cloak_B
+  rotate: false
+  xy: 2, 216
+  size: 364, 752
+  orig: 364, 752
+  offset: 0, 0
+  index: -1
+_common/Cloak_L
+  rotate: false
+  xy: 220, 236
+  size: 422, 732
+  orig: 422, 732
+  offset: 0, 0
+  index: -1
+_common/Eye
+  rotate: false
+  xy: 143, 957
+  size: 50, 12
+  orig: 53, 14
+  offset: 0, 1
+  index: -1
+_common/Foot_Cover_L
+  rotate: false
+  xy: 210, 881
+  size: 80, 88
+  orig: 82, 89
+  offset: 0, 0
+  index: -1
+_common/Foot_Cover_R
+  rotate: false
+  xy: 80, 880
+  size: 78, 89
+  orig: 78, 89
+  offset: 0, 0
+  index: -1
+_common/Foot_L
+  rotate: false
+  xy: 1119, 825
+  size: 94, 123
+  orig: 94, 123
+  offset: 0, 0
+  index: -1
+_common/Foot_R
+  rotate: false
+  xy: 495, 102
+  size: 132, 115
+  orig: 132, 116
+  offset: 0, 0
+  index: -1
+_common/Hand_L_01
+  rotate: false
+  xy: 398, 136
+  size: 95, 116
+  orig: 95, 116
+  offset: 0, 0
+  index: -1
+_common/Hand_L_02
+  rotate: false
+  xy: 1059, 284
+  size: 78, 158
+  orig: 78, 159
+  offset: 0, 1
+  index: -1
+_common/Hand_L_03
+  rotate: false
+  xy: 1108, 450
+  size: 117, 121
+  orig: 117, 122
+  offset: 0, 1
+  index: -1
+_common/Hand_L_04
+  rotate: false
+  xy: 1096, 711
+  size: 125, 116
+  orig: 126, 116
+  offset: 1, 0
+  index: -1
+_common/Hand_L_05
+  rotate: false
+  xy: 929, 88
+  size: 112, 75
+  orig: 112, 77
+  offset: 0, 2
+  index: -1
+_common/Hand_L_06
+  rotate: false
+  xy: 374, 891
+  size: 115, 78
+  orig: 115, 79
+  offset: 0, 1
+  index: -1
+_common/Hand_L_07
+  rotate: false
+  xy: 2, 499
+  size: 39, 102
+  orig: 95, 116
+  offset: 35, 11
+  index: -1
+_common/Hand_R_01
+  rotate: false
+  xy: 1154, 142
+  size: 85, 115
+  orig: 85, 115
+  offset: 0, 0
+  index: -1
+_common/Hand_R_02
+  rotate: false
+  xy: 1028, 438
+  size: 89, 165
+  orig: 89, 166
+  offset: 0, 1
+  index: -1
+_common/Hand_R_03
+  rotate: false
+  xy: 57, 88
+  size: 120, 132
+  orig: 120, 132
+  offset: 0, 0
+  index: -1
+_common/Hand_R_04
+  rotate: false
+  xy: 1048, 628
+  size: 131, 132
+  orig: 131, 132
+  offset: 0, 0
+  index: -1
+_common/Hand_R_05
+  rotate: false
+  xy: 506, 467
+  size: 110, 86
+  orig: 110, 86
+  offset: 0, 0
+  index: -1
+_common/Hand_R_06
+  rotate: false
+  xy: 299, 78
+  size: 105, 81
+  orig: 105, 82
+  offset: 0, 1
+  index: -1
+_common/Head
+  rotate: false
+  xy: 801, 769
+  size: 161, 200
+  orig: 163, 201
+  offset: 2, 0
+  index: -1
+_common/Hip
+  rotate: false
+  xy: 599, 723
+  size: 208, 166
+  orig: 208, 166
+  offset: 0, 0
+  index: -1
+_common/Knee_L
+  rotate: false
+  xy: 975, 156
+  size: 111, 163
+  orig: 111, 163
+  offset: 0, 0
+  index: -1
+_common/Knee_R
+  rotate: false
+  xy: 1133, 234
+  size: 85, 164
+  orig: 88, 165
+  offset: 2, 0
+  index: -1
+_common/Lowarm_L
+  rotate: false
+  xy: 2, 798
+  size: 92, 170
+  orig: 93, 170
+  offset: 1, 0
+  index: -1
+_common/Lowarm_R
+  rotate: false
+  xy: 1042, 811
+  size: 89, 158
+  orig: 89, 158
+  offset: 0, 0
+  index: -1
+_common/Lowleg_L
+  rotate: false
+  xy: 881, 555
+  size: 103, 224
+  orig: 103, 226
+  offset: 0, 1
+  index: -1
+_common/Lowleg_R
+  rotate: false
+  xy: 950, 336
+  size: 93, 223
+  orig: 93, 223
+  offset: 0, 0
+  index: -1
+_common/Neck
+  rotate: false
+  xy: 183, 83
+  size: 113, 99
+  orig: 113, 100
+  offset: 0, 0
+  index: -1
+_common/Neck_Cover
+  rotate: false
+  xy: 176, 152
+  size: 182, 122
+  orig: 183, 123
+  offset: 0, 0
+  index: -1
+_common/Neck_Cover_B
+  rotate: false
+  xy: 765, 91
+  size: 175, 108
+  orig: 175, 108
+  offset: 0, 0
+  index: -1
+_common/Shoulder_A_L
+  rotate: false
+  xy: 848, 207
+  size: 125, 132
+  orig: 131, 138
+  offset: 3, 3
+  index: -1
+_common/Shoulder_A_R
+  rotate: false
+  xy: 156, 10
+  size: 42, 111
+  orig: 43, 114
+  offset: 0, 1
+  index: -1
+_common/Shoulder_A_R_B
+  rotate: false
+  xy: 976, 618
+  size: 119, 128
+  orig: 120, 130
+  offset: 0, 1
+  index: -1
+_common/Shoulder_Cloth
+  rotate: false
+  xy: 648, 104
+  size: 121, 123
+  orig: 123, 124
+  offset: 0, 1
+  index: -1
+_common/Skirt
+  rotate: false
+  xy: 468, 208
+  size: 281, 316
+  orig: 284, 316
+  offset: 1, 0
+  index: -1
+_common/Uparm_L
+  rotate: false
+  xy: 850, 341
+  size: 103, 213
+  orig: 106, 213
+  offset: 3, 0
+  index: -1
+_common/Uparm_R
+  rotate: false
+  xy: 958, 745
+  size: 105, 202
+  orig: 105, 202
+  offset: 0, 0
+  index: -1
+_common/Upleg_L
+  rotate: false
+  xy: 721, 201
+  size: 132, 263
+  orig: 132, 263
+  offset: 0, 0
+  index: -1
+_common/Upleg_R
+  rotate: false
+  xy: 760, 500
+  size: 124, 249
+  orig: 124, 249
+  offset: 0, 0
+  index: -1
+_common/Waist
+  rotate: false
+  xy: 636, 888
+  size: 167, 73
+  orig: 167, 74
+  offset: 0, 0
+  index: -1
+_common/knife_1
+  rotate: false
+  xy: 1202, 335
+  size: 48, 198
+  orig: 50, 198
+  offset: 2, 0
+  index: -1
+_common/knife_2
+  rotate: false
+  xy: 1198, 562
+  size: 49, 198
+  orig: 51, 198
+  offset: 0, 0
+  index: -1
+_common/knife_3
+  rotate: false
+  xy: 2, 604
+  size: 55, 194
+  orig: 56, 195
+  offset: 1, 0
+  index: -1
+_common/knife_4
+  rotate: false
+  xy: 2, 4
+  size: 64, 190
+  orig: 66, 191
+  offset: 0, 0
+  index: -1

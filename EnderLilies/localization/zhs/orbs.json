@@ -21,8 +21,8 @@
   "ENDER_LILIES_ORB_GERROD_ORB.smartDescription": "[gold]被动：[/gold]在你的回合开始时，给予随机一名敌人[blue]{Passive}[/blue]层[gold]易伤[/gold]。\n[gold]奥义：[/gold]获得一回合[gold]翱翔[/gold]，对所有敌人造成[blue]{Evoke}[/blue]点伤害并给予[blue]{Passive}[/blue]层[gold]易伤[/gold]。",
 
   "ENDER_LILIES_ORB_SIEGRID_ORB.title": "西丽德",
-  "ENDER_LILIES_ORB_SIEGRID_ORB.description": "[gold]被动：[/gold]在你的回合开始时，将一张升级后的随机非初始、非衍生[gold]攻击[/gold]牌加入你的[gold]手牌[/gold]。若由升级卡召唤，这张牌在本回合耗能-1。\n[gold]奥义：[/gold]对所有敌人造成伤害，伤害取决于西丽德本场战斗生成过的牌数。",
-  "ENDER_LILIES_ORB_SIEGRID_ORB.smartDescription": "[gold]被动：[/gold]在你的回合开始时，将[blue]{Passive}[/blue]张升级后的随机非初始、非衍生[gold]攻击[/gold]牌加入你的[gold]手牌[/gold]。若由升级卡召唤，这张牌在本回合耗能-1。\n[gold]奥义：[/gold]对所有敌人造成[blue]{Evoke}[/blue]点伤害。",
+  "ENDER_LILIES_ORB_SIEGRID_ORB.description": "[gold]被动：[/gold]在你的回合开始时，将一张随机非初始、非衍生[gold]攻击[/gold]牌加入你的[gold]手牌[/gold]。若由升级牌召唤，生成的牌会被升级。\n[gold]奥义：[/gold]对所有敌人造成伤害，伤害取决于西丽德本场战斗生成过的牌数。",
+  "ENDER_LILIES_ORB_SIEGRID_ORB.smartDescription": "[gold]被动：[/gold]在你的回合开始时，将[blue]{Passive}[/blue]张随机非初始、非衍生[gold]攻击[/gold]牌加入你的[gold]手牌[/gold]。若由升级牌召唤，生成的牌会被升级。\n[gold]奥义：[/gold]对所有敌人造成[blue]{Evoke}[/blue]点伤害。",
 
   "ENDER_LILIES_ORB_BLACK_WITCH_ELAINE_ORB.title": "黑色魔女伊莱恩",
   "ENDER_LILIES_ORB_BLACK_WITCH_ELAINE_ORB.description": "[gold]被动：[/gold]抽牌堆顶部的第一张牌对你可见，每回合[gold]预见[/gold]。\n[gold]奥义：[/gold]奥义满时点击，根据抽牌堆顶部牌的类型发动效果。",

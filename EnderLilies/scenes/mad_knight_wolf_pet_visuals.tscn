@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpineSkeletonDataResource" path="res://EnderLilies/spine/guardians/s5070_Killer_spine_data.tres" id="1_wolf"]
+
+[node name="MadKnightWolfPetVisuals" type="Node2D"]
+
+[node name="Visuals" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("1_wolf")
+preview_skin = "s5070_Killer"
+preview_animation = "s5070_Killer/idle"
+unique_name_in_owner = true
+scale = Vector2(-0.42, 0.42)
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -165.0
+offset_top = -280.0
+offset_right = 165.0
+offset_bottom = 8.0
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -300)
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -140)
+
+[node name="OrbPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(70, -220)
+
+[node name="TalkPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -320)

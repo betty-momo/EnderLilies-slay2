@@ -65,7 +65,7 @@ public class BlackKnightOrb : AbstractGuardianOrb
     public override string? ModSpriteScenePath => "res://EnderLilies/scenes/orbs/black_knight_orb_visuals.tscn";
     public override string? ModSpineDataPath => "res://EnderLilies/spine/guardians/blackknight_spine_data.tres";
     public override string DefaultSpineAnim => "s5000_Unknown/idle";
-    public override string? AttackSpineAnim => "s5000_Unknown/attack_SP_Lv3";
+    public override string? AttackSpineAnim => "s5000_Unknown/attack_SP_Lv4";
 
     public string? PickOwnerAnimation(BlackKnightOwnerAnimationTrigger trigger)
     {
@@ -88,6 +88,7 @@ public class BlackKnightOrb : AbstractGuardianOrb
 
     public override string? UltimateVfxScenePath => "res://EnderLilies/scenes/vfx/guardians/black_knight_ultimate_vfx.tscn";
     public override Vector2 UltimateVfxOffset => new(0f, -25f);
+    public override double UltimateVfxDuration => 0.90;
 
     public override float SpineScale => 0.42f;
 
@@ -115,13 +116,8 @@ public class BlackKnightOrb : AbstractGuardianOrb
         if (enemies.Count == 0) return Array.Empty<Creature>();
 
         ActivateEvoke(enemies.ToArray());
-        PlayEvokeSfx();
         LilyVfx.PlayGuardianUltimateSfx(this);
-        GuardianFormationManager.PlayAttackAnimation(Owner, this);
-        foreach (var enemy in enemies)
-        {
-            LilyVfx.SpawnGuardianUltimateVfx(this, enemy);
-        }
+        await BlackKnightUltimateDirector.PlayUntilFinisherImpact(Owner, this, enemies);
         await CreatureCmd.Damage(playerChoiceContext, enemies, EvokeVal, ValueProp.Unpowered, Owner.Creature);
         return enemies;
     }

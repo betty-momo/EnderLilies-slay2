@@ -1,4 +1,3 @@
-using System;
 using EnderLilies.Scripts.Compatibility;
 using EnderLilies.Scripts.Config;
 using EnderLilies.Scripts.GameActions;
@@ -21,17 +20,18 @@ public class Entry
     {
         LilyModConfig.Register();
         LilyRitsuContent.Register();
+        LilyCombatMechanics.InitializeSpiritState();
         LilyGuardianUltimateNet.Register();
         RitsuInteropProbe.LogLinkedVersion();
         LilyRitsuNodeFactories.Register();
 
         var harmony = new Harmony(ModId);
-        harmony.PatchAll();
+        harmony.PatchAll(typeof(Entry).Assembly);
 
         ScriptManagerBridge.LookupScriptsInAssembly(typeof(Entry).Assembly);
 
         CombatManager.Instance.CombatSetUp += OnCombatSetUp;
-        Log.Debug("[EnderLilies] Mod initialized.");
+        Log.Info("[EnderLilies] Mod initialized.");
     }
 
     private static void OnCombatSetUp(CombatState state)

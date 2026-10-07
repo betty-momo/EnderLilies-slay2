@@ -1,0 +1,54 @@
+{
+  "ENDERLILIES_KEYWORD_SPIRIT.title": "魂灵",
+  "ENDERLILIES_KEYWORD_SPIRIT.description": "莉莉的守护者卡。打出未被[gold]残渣[/gold]强化过的[gold]魂灵[/gold]牌后，获得[blue]1[/blue]层[gold]残渣[/gold]。",
+
+  "ENDERLILIES_KEYWORD_RESIDUE.title": "残渣",
+  "ENDERLILIES_KEYWORD_RESIDUE.description": "下个回合抽牌后，消耗所有[gold]残渣[/gold]，强化手牌中的[gold]魂灵[/gold]牌。",
+
+  "ENDERLILIES_KEYWORD_EROSION.title": "侵蚀",
+  "ENDERLILIES_KEYWORD_EROSION.description": "局内保留，最高[blue]60[/blue]。战斗开始时按[gold]侵蚀[/gold]层数获得力量，并每[blue]10[/blue]点向弃牌堆加入[blue]1[/blue]张[gold]污染[/gold]。",
+
+  "ENDERLILIES_KEYWORD_FILTH.title": "污秽",
+  "ENDERLILIES_KEYWORD_FILTH.description": "每[blue]10[/blue]层使造成的攻击伤害[red]-1[/red]、受到的攻击伤害[red]+10%[/red]。若层数大于等于当前生命值，回合结束时死亡。",
+
+  "ENDERLILIES_KEYWORD_GUARDIAN.title": "守护者",
+  "ENDERLILIES_KEYWORD_GUARDIAN.description": "打出后召唤到奥义槽。守护者每回合提供被动效果，奥义槽满时可点击释放奥义。",
+
+  "ENDERLILIES_KEYWORD_SCRY.title": "预见",
+  "ENDERLILIES_KEYWORD_SCRY.description": "可以查看[gold]抽牌堆[/gold]顶部的牌，并可以选择任意数量的卡牌放入[gold]弃牌堆[/gold]",
+
+  "ENDERLILIES_KEYWORD_UNPLAYABLE.title": "不可打出",
+  "ENDERLILIES_KEYWORD_UNPLAYABLE.description": "不能从手牌中主动打出。",
+
+  "ENDERLILIES_GUARDIAN_PASSIVE.title": "被动",
+  "ENDERLILIES_GUARDIAN_ULTIMATE.title": "奥义",
+
+  "ENDERLILIES_GUARDIAN_BLACK_KNIGHT_PASSIVE.description": "你的回合开始时，获得[blue]{Passive}[/blue]层[gold]活力[/gold]。",
+  "ENDERLILIES_GUARDIAN_BLACK_KNIGHT_ULTIMATE.description": "对所有敌人造成[blue]{Evoke}[/blue]点伤害。",
+
+  "ENDERLILIES_GUARDIAN_CIEL_PASSIVE.description": "你的回合开始时，获得[blue]{Passive}[/blue]层[gold]覆甲[/gold]。",
+  "ENDERLILIES_GUARDIAN_CIEL_ULTIMATE.description": "随机对敌人造成[blue]{Evoke}[/blue]点伤害，重复[blue]3[/blue]次。",
+
+  "ENDERLILIES_GUARDIAN_HOENIR_PASSIVE.description": "你的回合开始时，将1张[gold]飞刃[/gold]加入手牌。",
+  "ENDERLILIES_GUARDIAN_HOENIR_PASSIVE_UPGRADED.description": "你的回合开始时，将1张升级后的[gold]飞刃[/gold]加入手牌。",
+  "ENDERLILIES_GUARDIAN_HOENIR_ULTIMATE.description": "将所有手牌放入抽牌堆，然后将等量[gold]飞刃++[/gold]加入手牌。",
+
+  "ENDERLILIES_GUARDIAN_GERROD_PASSIVE.description": "你的回合开始时，给予随机一名敌人[blue]{Passive}[/blue]层[gold]易伤[/gold]。",
+  "ENDERLILIES_GUARDIAN_GERROD_ULTIMATE.description": "获得1回合[gold]翱翔[/gold]，对所有敌人造成[blue]{Evoke}[/blue]点伤害，并给予[blue]{Passive}[/blue]层[gold]易伤[/gold]。",
+
+  "ENDERLILIES_GUARDIAN_FADEN_PASSIVE.description": "你的回合开始时，随机指定一名敌人。该敌人每有[blue]5[/blue]层[gold]污秽[/gold]，获得[blue]{Passive}[/blue]点[gold]残渣[/gold]。",
+  "ENDERLILIES_GUARDIAN_FADEN_ULTIMATE.description": "立即选择手牌中的[blue]{Evoke}[/blue]张[gold]魂灵[/gold]牌，使用当前[gold]残渣[/gold]强化它们。",
+
+  "ENDERLILIES_GUARDIAN_MAD_KNIGHT_WOLF_PASSIVE.description": "你的回合开始时，狂骑士狼获得[blue]{MaxHp}[/blue]点[gold]最大生命值[/gold]，并对敌人造成当前生命值的伤害。",
+  "ENDERLILIES_GUARDIAN_MAD_KNIGHT_WOLF_ULTIMATE.description": "固定狂骑士狼当前生命值。下一场战斗召唤狂骑士狼时，以该生命值开始。",
+
+  "ENDERLILIES_GUARDIAN_SIEGRID_PASSIVE.description": "你的回合开始时，将1张随机非初始、非衍生[gold]攻击[/gold]牌加入手牌。",
+  "ENDERLILIES_GUARDIAN_SIEGRID_PASSIVE_UPGRADED.description": "你的回合开始时，将1张升级后的随机非初始、非衍生[gold]攻击[/gold]牌加入手牌。",
+  "ENDERLILIES_GUARDIAN_SIEGRID_ULTIMATE.description": "对所有敌人造成伤害，数值为西丽德本场战斗生成过的牌数量的[blue]{Multiplier}[/blue]倍。",
+
+  "ENDERLILIES_GUARDIAN_ELAINE_PASSIVE.description": "抽牌堆顶部的第一张牌对你可见。你的回合开始时，[gold]预见[/gold][blue]{Passive}[/blue]。",
+  "ENDERLILIES_GUARDIAN_ELAINE_ULTIMATE.description": "根据抽牌堆顶部牌的类型发动效果：攻击牌，对所有敌人造成[blue]{Evoke}[/blue]点伤害并给予[blue]{Weak}[/blue]层[gold]虚弱[/gold]；技能牌，获得[blue]{Block}[/blue]点[gold]格挡[/gold]；能力牌，获得[blue]{StrengthDexterity}[/blue]点[gold]力量[/gold]和[blue]{StrengthDexterity}[/blue]点[gold]敏捷[/gold]。",
+
+  "ENDERLILIES_GUARDIAN_JULIUS_PASSIVE.description": "每回合，你打出的第一张[gold]攻击[/gold]牌会对所有敌人造成伤害。",
+  "ENDERLILIES_GUARDIAN_JULIUS_ULTIMATE.description": "对所有敌人造成[blue]{Evoke}[/blue]点伤害，无视[gold]格挡[/gold]。"
+}

@@ -1,0 +1,186 @@
+[gd_scene load_steps=13 format=3 uid="uid://cielultvfx01"]
+
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/S5000_Sp_03.png" id="1_burst"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Disappear_G.png" id="2_curtain"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/DiffRing_G.png" id="3_ring"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/AccessLight.png" id="4_star"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Petal_White.png" id="5_petal"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_ciel"]
+offsets = PackedFloat32Array(0, 0.18, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.96, 0.94, 1, 0.92, 0.9, 0.88, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ciel"]
+gradient = SubResource("Gradient_ciel")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_petals"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 24.0
+direction = Vector3(0, -1, 0)
+spread = 75.0
+initial_velocity_min = 55.0
+initial_velocity_max = 125.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(0, 35, 0)
+damping_min = 18.0
+damping_max = 32.0
+scale_min = 0.12
+scale_max = 0.22
+color_ramp = SubResource("GradientTexture1D_ciel")
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_play"]
+resource_name = "play"
+length = 0.68
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HolyPillar:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.32, 0.66),
+"transitions": PackedFloat32Array(0.4, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.95, 0.58, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HolyPillar:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.66),
+"transitions": PackedFloat32Array(0.38, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.55, 0.8), Vector2(1.05, 1.65), Vector2(1.25, 2.05)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RadiantBurst:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.28, 0.62),
+"transitions": PackedFloat32Array(0.4, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.92, 0.5, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RadiantBurst:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.62),
+"transitions": PackedFloat32Array(0.35, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.5), Vector2(1.3, 1.35), Vector2(1.6, 1.65)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShockRing:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.56),
+"transitions": PackedFloat32Array(0.4, 1, 1.6, 1),
+"update": 0,
+"values": [0.0, 0.9, 0.42, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ShockRing:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.56),
+"transitions": PackedFloat32Array(0.32, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(1.65, 1.65)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ImpactStar:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.32),
+"transitions": PackedFloat32Array(0.4, 1.5, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ImpactStar:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.32),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(2.4, 2.4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"play": SubResource("Animation_play")
+}
+
+[node name="CielUltimateVfx" type="Node2D"]
+
+[node name="HolyPillar" type="Sprite2D" parent="."]
+modulate = Color(0.88, 0.92, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -10)
+scale = Vector2(0.55, 0.8)
+texture = ExtResource("2_curtain")
+
+[node name="RadiantBurst" type="Sprite2D" parent="."]
+modulate = Color(1, 0.88, 0.94, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, 32)
+scale = Vector2(0.6, 0.5)
+texture = ExtResource("1_burst")
+offset = Vector2(0, -110)
+
+[node name="ShockRing" type="Sprite2D" parent="."]
+modulate = Color(0.92, 0.95, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_ring")
+
+[node name="ImpactStar" type="Sprite2D" parent="."]
+modulate = Color(1, 0.96, 0.98, 0)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_star")
+
+[node name="Petals" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 7
+texture = ExtResource("5_petal")
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.88
+process_material = SubResource("ParticleProcessMaterial_petals")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_main")
+}

@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dfocnhda504df"
+path="res://.godot/imported/s5070_Killer.skel-d59c0807ef3a0ed0cf89e2098b11a538.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s5070_Killer.skel"
+dest_files=["res://.godot/imported/s5070_Killer.skel-d59c0807ef3a0ed0cf89e2098b11a538.spskel"]
+
+[params]
+

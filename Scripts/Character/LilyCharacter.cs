@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using EnderLilies.Scripts.Config;
 using EnderLilies.Scripts.Pools;
+using EnderLilies.Scripts.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
@@ -18,6 +19,7 @@ public class LilyCharacter : ModCharacterTemplate<LilyCardPool, LilyRelicPool, L
     private const string FallbackCombatVisualPath = "res://EnderLilies/scenes/lily_visuals_fallback.tscn";
 
     public override Color NameColor => new(0.8f, 0.7f, 1f);
+    public override Color MapDrawingColor => Colors.White;
     public override CharacterGender Gender => CharacterGender.Feminine;
     public override int StartingHp => 60;
     public override int StartingGold => 99;
@@ -64,20 +66,33 @@ public class LilyCharacter : ModCharacterTemplate<LilyCardPool, LilyRelicPool, L
 
     protected override CreatureAnimator? SetupCustomCreatureAnimator(MegaSprite controller)
     {
-        AnimState idle = new("locomotion/idle", true);
-        AnimState attack = new("ATTACKS/attack_SP/attack_SP_5060", false);
-        AnimState hurt = new("EVENTS/event_pain", false);
-        AnimState die = new("REACTION/death", false);
+        if (controller.BoundObject is Node2D spineNode)
+        {
+            SpineHelper.SetupSkinIfNeeded(spineNode);
+        }
 
-        attack.NextState = idle;
-        hurt.NextState = idle;
+        AnimState idle = new(LilyAnimationHelper.IdleAnimation, true);
+        AnimState cast = new(LilyAnimationHelper.CastAnimation) { NextState = idle };
+        AnimState hurt = new(LilyAnimationHelper.HurtAnimation) { NextState = idle };
+        AnimState die = new(LilyAnimationHelper.DeathAnimation);
 
         CreatureAnimator animator = new(idle, controller);
         animator.AddAnyState("Idle", idle);
-        animator.AddAnyState("Attack", attack);
+        foreach (string animation in LilyAnimationHelper.AttackAnimations)
+        {
+            AnimState attack = new(animation) { NextState = idle };
+            animator.AddAnyState(animation, attack);
+            if (animation == LilyAnimationHelper.AttackAnimations[0])
+            {
+                animator.AddAnyState("Attack", attack);
+            }
+        }
+        animator.AddAnyState("Cast", cast);
+        animator.AddAnyState("PowerUp", cast);
         animator.AddAnyState("Hit", hurt);
         animator.AddAnyState("Dead", die);
         animator.AddAnyState("Relaxed", idle);
+        animator.AddAnyState("Revive", idle);
 
         return animator;
     }

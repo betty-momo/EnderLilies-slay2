@@ -10,9 +10,10 @@ namespace EnderLilies.Scripts.Utils;
 
 public static class SpineHelper
 {
-    private static HashSet<ulong> _initializedSpines = new HashSet<ulong>();
+    public const float DefaultAnimationMix = 0.12f;
+    private static readonly HashSet<ulong> _initializedSpines = new();
 
-    public static void PlayLilyAnim(Creature entity, string animName, bool loop = false, Creature? target = null, bool returnToIdle = true)
+    public static void PrepareLilyAnimation(Creature entity, Creature? target = null)
     {
         if (entity == null) return;
         if (entity.Player?.Character is not LilyCharacter) return;
@@ -28,46 +29,12 @@ public static class SpineHelper
 
         SetupSkinIfNeeded(spineNode);
         FaceTargetIfNeeded(entity, spineNode, target);
+    }
 
-        try 
-        {
-            var skeleton = spineNode.Call("get_skeleton").As<GodotObject>();
-            var skeletonData = skeleton?.Call("get_data").As<GodotObject>();
-            if (skeletonData != null && !HasAnimation(skeletonData, animName))
-            {
-                if (!returnToIdle && HasAnimation(skeletonData, "EVENTS/event_shock"))
-                {
-                    GD.Print($"[SpineHelper] Animation '{animName}' not in current skel; falling back to EVENTS/event_shock.");
-                    animName = "EVENTS/event_shock";
-                }
-                // 目标动画不存在 → 尝试 fallback 到 idle；连 idle 都没有就彻底 skip（保持当前 pose）
-                else if (HasAnimation(skeletonData, "locomotion/idle"))
-                {
-                    GD.Print($"[SpineHelper] Animation '{animName}' not in current skel; falling back to locomotion/idle.");
-                    animName = "locomotion/idle";
-                    loop = true;
-                }
-                else
-                {
-                    GD.Print($"[SpineHelper] Neither '{animName}' nor 'locomotion/idle' in current skel; skipping.");
-                    return;
-                }
-            }
-
-            var animState = spineNode.Call("get_animation_state").As<GodotObject>();
-            if (animState != null) 
-            {
-                animState.Call("set_animation", animName, loop, 0);
-                if (returnToIdle && !loop && skeletonData != null && HasAnimation(skeletonData, "locomotion/idle")) 
-                {
-                    animState.Call("add_animation", "locomotion/idle", 0.0f, true, 0);
-                }
-            }
-        } 
-        catch (Exception e) 
-        {
-            GD.PrintErr("[SpineHelper] 播放动画报错: " + e.Message);
-        }
+    public static void ConfigureAnimationMix(Resource skeletonData, float duration = DefaultAnimationMix)
+    {
+        // 当前扩展把混合参数放在 SpineSkeletonDataResource 上；修改后保留现有 AnimationState。
+        skeletonData.Set("default_mix", duration);
     }
 
     private static void FaceTargetIfNeeded(Creature entity, Node2D spineNode, Creature? target)
@@ -88,6 +55,9 @@ public static class SpineHelper
         if (Math.Abs(dx) < 2f) return;
 
         float sign = dx >= 0f ? -1f : 1f;
+        float currentSign = spineNode.Scale.X < 0f ? -1f : spineNode.Scale.X > 0f ? 1f : 0f;
+        if (currentSign != 0f && currentSign == sign) return;
+
         spineNode.Scale = new Vector2(sign * magnitude, spineNode.Scale.Y);
         GuardianFormationManager.Get(entity.Player)?.RefreshFormation();
     }
@@ -113,19 +83,6 @@ public static class SpineHelper
         }
     }
 
-    private static bool HasAnimation(GodotObject skeletonData, string animName)
-    {
-        try
-        {
-            var anim = skeletonData.Call("find_animation", animName).As<GodotObject>();
-            return anim != null;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
     private static Node? FindNodeByName(Node parent, string name)
     {
         if (parent.Name == name) return parent;
@@ -146,6 +103,9 @@ public static class SpineHelper
         // 长 run / 多场战斗会缓慢累积。新增前先剔除已失效的 id。
         _initializedSpines.RemoveWhere(existing => !GodotObject.IsInstanceIdValid(existing));
         _initializedSpines.Add(id);
+
+        var skeletonData = spineNode.Get("skeleton_data_res").As<Resource>();
+        if (skeletonData != null) ConfigureAnimationMix(skeletonData);
 
         // 莉莉大小调整与翻转
         float scaleSize = 0.50f;

@@ -1,0 +1,339 @@
+[gd_scene load_steps=26 format=3 uid="uid://bkultimatevfx"]
+
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/S5000_Sp_03.png" id="1_sp03"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/SwordFlurryArcs.png" id="2_flurry"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/SlashImpactSpray.png" id="3_spray"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/Slash01.png" id="4_slash01"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/guardians/Slash02_G.png" id="5_slashtear"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/AccessLight.png" id="6_flash"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Light_Pillar.png" id="7_sparks"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Mowa11_G.png" id="8_miasma"]
+[ext_resource type="Shader" path="res://EnderLilies/shaders/grayscale_alpha_particle.gdshader" id="9_gray_shader"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tear"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blight"]
+shader = ExtResource("9_gray_shader")
+shader_parameter/h_frames = 1
+shader_parameter/v_frames = 1
+shader_parameter/anim_loop = false
+shader_parameter/alpha_boost = 1.75
+
+[sub_resource type="Gradient" id="Gradient_tear"]
+offsets = PackedFloat32Array(0, 0.16, 0.68, 1)
+colors = PackedColorArray(1, 0.95, 1, 0.98, 0.94, 0.24, 0.96, 0.94, 0.78, 0.08, 0.28, 0.66, 0.38, 0.03, 0.16, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tear"]
+gradient = SubResource("Gradient_tear")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tear"]
+particle_flag_disable_z = true
+angle_min = -34.0
+angle_max = -24.0
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.94
+scale_max = 1.10
+color_ramp = SubResource("GradientTexture1D_tear")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.14, 0.56, 1)
+colors = PackedColorArray(1, 0.96, 1, 0, 1, 0.9, 1, 1, 0.92, 0.22, 0.95, 0.88, 0.85, 0.12, 0.18, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sparks"]
+gradient = SubResource("Gradient_sparks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 16.0
+direction = Vector3(0.42, -1, 0)
+spread = 58.0
+initial_velocity_min = 220.0
+initial_velocity_max = 480.0
+gravity = Vector3(0, 320, 0)
+damping_min = 90.0
+damping_max = 165.0
+scale_min = 0.22
+scale_max = 0.46
+color_ramp = SubResource("GradientTexture1D_sparks")
+
+[sub_resource type="Gradient" id="Gradient_crimson_smoke"]
+offsets = PackedFloat32Array(0, 0.22, 0.68, 1)
+colors = PackedColorArray(0.32, 0.02, 0.06, 0, 0.48, 0.04, 0.1, 0.86, 0.22, 0.02, 0.08, 0.54, 0.06, 0.01, 0.03, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_crimson_smoke"]
+gradient = SubResource("Gradient_crimson_smoke")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(54, 22, 1)
+direction = Vector3(0.2, -1, 0)
+spread = 48.0
+initial_velocity_min = 42.0
+initial_velocity_max = 105.0
+angular_velocity_min = -42.0
+angular_velocity_max = 42.0
+gravity = Vector3(0, -28, 0)
+scale_min = 0.45
+scale_max = 0.84
+color_ramp = SubResource("GradientTexture1D_crimson_smoke")
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_play"]
+resource_name = "play"
+length = 0.84
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CrimsonRayFan:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.24, 0.68),
+"transitions": PackedFloat32Array(0.35, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.96, 0.62, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CrimsonRayFan:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.68),
+"transitions": PackedFloat32Array(0.32, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.55, 0.55), Vector2(1.18, 1.38), Vector2(1.36, 1.58)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VioletRayFan:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.24, 0.66),
+"transitions": PackedFloat32Array(0.35, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.98, 0.65, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VioletRayFan:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.66),
+"transitions": PackedFloat32Array(0.32, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.60, 0.58), Vector2(1.26, 1.44), Vector2(1.46, 1.66)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WhiteHotRayCore:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.14, 0.34),
+"transitions": PackedFloat32Array(0.35, 1, 1.6, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.78, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WhiteHotRayCore:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.34),
+"transitions": PackedFloat32Array(0.32, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.45, 0.55), Vector2(0.86, 1.36), Vector2(0.95, 1.52)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("DiagonalVioletSpray:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.22, 0.56),
+"transitions": PackedFloat32Array(0.35, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.92, 0.52, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DiagonalVioletSpray:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.56),
+"transitions": PackedFloat32Array(0.35, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.50, 0.50), Vector2(1.02, 0.98), Vector2(1.22, 1.16)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("MagentaSlashGash:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.18, 0.46),
+"transitions": PackedFloat32Array(0.35, 1, 1.6, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.76, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("MagentaSlashGash:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.46),
+"transitions": PackedFloat32Array(0.32, 1.4, 1),
+"update": 0,
+"values": [Vector2(0.58, 0.36), Vector2(1.44, 0.26), Vector2(1.78, 0.05)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("HitSpark:modulate:a")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.28),
+"transitions": PackedFloat32Array(0.4, 1.5, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("HitSpark:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(0.35, 1),
+"update": 0,
+"values": [Vector2(0.95, 0.95), Vector2(3.1, 3.1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"play": SubResource("Animation_play")
+}
+
+[node name="BlackKnightUltimateVfx" type="Node2D"]
+
+[node name="CrimsonBlightSmoke" type="GPUParticles2D" parent="."]
+position = Vector2(0, 42)
+material = SubResource("ShaderMaterial_blight")
+emitting = false
+amount = 16
+texture = ExtResource("8_miasma")
+lifetime = 0.78
+one_shot = true
+explosiveness = 0.92
+process_material = SubResource("ParticleProcessMaterial_smoke")
+
+[node name="CrimsonRayFan" type="Sprite2D" parent="."]
+modulate = Color(1, 0.22, 0.15, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(-38, 54)
+rotation = 0.48
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("1_sp03")
+offset = Vector2(0, -195)
+
+[node name="VioletRayFan" type="Sprite2D" parent="."]
+modulate = Color(0.86, 0.16, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(-42, 56)
+rotation = 0.88
+scale = Vector2(0.6, 0.58)
+texture = ExtResource("1_sp03")
+offset = Vector2(0, -195)
+
+[node name="WhiteHotRayCore" type="Sprite2D" parent="."]
+modulate = Color(1, 0.92, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(-40, 55)
+rotation = 0.74
+scale = Vector2(0.45, 0.55)
+texture = ExtResource("1_sp03")
+offset = Vector2(0, -195)
+
+[node name="DiagonalVioletSpray" type="Sprite2D" parent="."]
+modulate = Color(0.92, 0.2, 0.88, 0)
+material = SubResource("CanvasItemMaterial_add")
+rotation = -0.15
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_spray")
+
+[node name="MagentaSlashGash" type="Sprite2D" parent="."]
+modulate = Color(1, 0.82, 0.98, 0)
+material = SubResource("CanvasItemMaterial_add")
+rotation = -0.62
+scale = Vector2(0.58, 0.36)
+texture = ExtResource("4_slash01")
+
+[node name="JaggedSlashTear" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_tear")
+emitting = false
+amount = 1
+texture = ExtResource("5_slashtear")
+lifetime = 0.34
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_tear")
+
+[node name="HitSpark" type="Sprite2D" parent="."]
+modulate = Color(1, 0.86, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(-24, 28)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("6_flash")
+
+[node name="VioletCrimsonSparks" type="GPUParticles2D" parent="."]
+self_modulate = Color(1.45, 1.25, 1.5, 1)
+material = SubResource("CanvasItemMaterial_add")
+emitting = false
+amount = 20
+texture = ExtResource("7_sparks")
+lifetime = 0.48
+one_shot = true
+explosiveness = 0.94
+process_material = SubResource("ParticleProcessMaterial_sparks")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_main")
+}

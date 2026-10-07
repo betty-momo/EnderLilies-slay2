@@ -33,7 +33,6 @@ public class FinalStrike : LilyCard
     
     public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        if (cardPlay.Card == this) return Task.CompletedTask;
         if (cardPlay.Card.Owner != base.Owner) return Task.CompletedTask;
         if (cardPlay.Card.Type != CardType.Attack) return Task.CompletedTask;
 

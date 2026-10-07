@@ -53,12 +53,20 @@ public class ResiduePower : ModPowerTemplate
         var rng = player.RunState.Rng.CombatCardSelection;
         var picked = rng.NextItem(eligible);
 
+        bool reinforced = false;
         if (picked != null)
         {
-            await picked.ApplyResidue(reinforceAmount, choiceContext);
+            reinforced = await LilyCombatMechanics.ReinforceSpiritCard(
+                picked,
+                reinforceAmount,
+                choiceContext);
         }
 
         LilyCombatMechanics.RecordResidueSpent(player, reinforceAmount);
         await PowerCmd.Remove(this);
+        if (reinforced)
+        {
+            await SpiritContractPower.NotifyResidueSpentOnReinforcement(player, reinforceAmount, choiceContext);
+        }
     }
 }

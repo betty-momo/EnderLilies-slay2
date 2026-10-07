@@ -1,120 +1,248 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/AccessLight.png" id="1_access"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Shine.png" id="2_shine"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Pray.png" id="3_pray"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/DiffRing_G.png" id="4_diffring"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Disappear_G.png" id="5_disappear"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Light_Pillar.png" id="6_pillar"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Shibuki200_G.png" id="7_shibuki"]
+[ext_resource type="Texture2D" path="res://EnderLilies/images/vfx/filth/Petal_White.png" id="8_petal"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_shibuki"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 3
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_prayer"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.95, 0.98, 1, 0.9, 0.92, 0.96, 1, 0.52, 0.9, 0.95, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_prayer"]
+gradient = SubResource("Gradient_prayer")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rays"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(72, 40, 1)
+direction = Vector3(0, -1, 0)
+spread = 3.0
+initial_velocity_min = 55.0
+initial_velocity_max = 125.0
+gravity = Vector3(0, -22, 0)
+scale_min = 0.45
+scale_max = 0.9
+color_ramp = SubResource("GradientTexture1D_prayer")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_motes"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(76, 56, 1)
+direction = Vector3(0, -1, 0)
+spread = 24.0
+initial_velocity_min = 36.0
+initial_velocity_max = 88.0
+gravity = Vector3(0, -24, 0)
+scale_min = 0.32
+scale_max = 0.65
+color_ramp = SubResource("GradientTexture1D_prayer")
+anim_offset_max = 1.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_petals"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(68, 48, 1)
+direction = Vector3(0.18, -0.98, 0)
+spread = 34.0
+initial_velocity_min = 42.0
+initial_velocity_max = 96.0
+angular_velocity_min = -85.0
+angular_velocity_max = 85.0
+gravity = Vector3(18, -14, 0)
+damping_min = 10.0
+damping_max = 22.0
+scale_min = 0.14
+scale_max = 0.26
+color_ramp = SubResource("GradientTexture1D_prayer")
 
 [sub_resource type="Animation" id="Animation_reset"]
 length = 0.001
 
 [sub_resource type="Animation" id="Animation_play"]
 resource_name = "play"
-length = 1.1
-tracks/0/type = "bezier"
+length = 1.55
+tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Beam:modulate:a")
+tracks/0/path = NodePath("PrayerStar:modulate:a")
 tracks/0/interp = 1
-tracks/0/loop_wrap = true
+tracks/0/loop_wrap = false
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.72, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.18, 1.1)
+"times": PackedFloat32Array(0, 0.1, 0.45, 0.95),
+"transitions": PackedFloat32Array(0.5, 1, 1.4, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.65, 0.0]
 }
-tracks/1/type = "bezier"
+tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Beam:scale:y")
+tracks/1/path = NodePath("PrayerStar:scale")
 tracks/1/interp = 1
-tracks/1/loop_wrap = true
+tracks/1/loop_wrap = false
 tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.45, -0.25, 0, 0.25, 0, 1.2, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.42)
+"times": PackedFloat32Array(0, 0.22, 0.95),
+"transitions": PackedFloat32Array(0.4, 1.3, 1),
+"update": 0,
+"values": [Vector2(0.65, 0.65), Vector2(2.1, 2.1), Vector2(2.8, 2.8)]
 }
-tracks/2/type = "bezier"
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("RingOuter:modulate:a")
+tracks/2/path = NodePath("PrayerCurtain:modulate:a")
 tracks/2/interp = 1
-tracks/2/loop_wrap = true
+tracks/2/loop_wrap = false
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.95, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.12, 0.9)
+"times": PackedFloat32Array(0, 0.22, 0.82, 1.52),
+"transitions": PackedFloat32Array(0.5, 1, 1.4, 1),
+"update": 0,
+"values": [0.0, 0.85, 0.55, 0.0]
 }
-tracks/3/type = "bezier"
+tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("RingOuter:scale:x")
+tracks/3/path = NodePath("PrayerCurtain:scale")
 tracks/3/interp = 1
-tracks/3/loop_wrap = true
+tracks/3/loop_wrap = false
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.2, -0.25, 0, 0.25, 0, 2.3, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.9)
+"times": PackedFloat32Array(0, 0.45, 1.52),
+"transitions": PackedFloat32Array(0.45, 1.2, 1),
+"update": 0,
+"values": [Vector2(0.9, 0.6), Vector2(1.25, 1.45), Vector2(1.4, 1.95)]
 }
-tracks/4/type = "bezier"
+tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("RingOuter:scale:y")
+tracks/4/path = NodePath("UpwardShine:modulate:a")
 tracks/4/interp = 1
-tracks/4/loop_wrap = true
+tracks/4/loop_wrap = false
 tracks/4/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.2, -0.25, 0, 0.25, 0, 2.3, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.9)
+"times": PackedFloat32Array(0, 0.18, 0.72, 1.35),
+"transitions": PackedFloat32Array(0.5, 1, 1.4, 1),
+"update": 0,
+"values": [0.0, 0.82, 0.48, 0.0]
 }
-tracks/5/type = "bezier"
+tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("RingInner:modulate:a")
+tracks/5/path = NodePath("UpwardShine:scale")
 tracks/5/interp = 1
-tracks/5/loop_wrap = true
+tracks/5/loop_wrap = false
 tracks/5/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.85, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0.08, 0.22, 1.0)
+"times": PackedFloat32Array(0, 0.35, 1.35),
+"transitions": PackedFloat32Array(0.45, 1.2, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.5), Vector2(1.4, 1.35), Vector2(1.7, 1.75)]
 }
-tracks/6/type = "bezier"
+tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("RingInner:scale:x")
+tracks/6/path = NodePath("PraySphereA:modulate:a")
 tracks/6/interp = 1
-tracks/6/loop_wrap = true
+tracks/6/loop_wrap = false
 tracks/6/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.1, -0.25, 0, 0.25, 0, 1.55, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0.08, 1.0)
+"times": PackedFloat32Array(0, 0.16, 0.72, 1.35),
+"transitions": PackedFloat32Array(0.5, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.82, 0.45, 0.0]
 }
-tracks/7/type = "bezier"
+tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("RingInner:scale:y")
+tracks/7/path = NodePath("PraySphereA:scale")
 tracks/7/interp = 1
-tracks/7/loop_wrap = true
+tracks/7/loop_wrap = false
 tracks/7/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.1, -0.25, 0, 0.25, 0, 1.55, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0.08, 1.0)
+"times": PackedFloat32Array(0, 0.4, 1.35),
+"transitions": PackedFloat32Array(0.4, 1.2, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.38, 1.38), Vector2(1.95, 1.95)]
 }
-tracks/8/type = "bezier"
+tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Petals:modulate:a")
+tracks/8/path = NodePath("PraySphereA:rotation")
 tracks/8/interp = 1
-tracks/8/loop_wrap = true
+tracks/8/loop_wrap = false
 tracks/8/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 0.2, 1.1)
+"times": PackedFloat32Array(0, 1.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.58]
 }
-tracks/9/type = "bezier"
+tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Petals:position:y")
+tracks/9/path = NodePath("PraySphereB:modulate:a")
 tracks/9/interp = 1
-tracks/9/loop_wrap = true
+tracks/9/loop_wrap = false
 tracks/9/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -145, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 1.1)
+"times": PackedFloat32Array(0.06, 0.24, 0.8, 1.45),
+"transitions": PackedFloat32Array(0.5, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.68, 0.36, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("PraySphereB:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.06, 0.48, 1.45),
+"transitions": PackedFloat32Array(0.45, 1.2, 1),
+"update": 0,
+"values": [Vector2(0.42, 0.42), Vector2(1.18, 1.18), Vector2(1.72, 1.72)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("PraySphereB:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0.06, 1.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.14159, 2.48]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("GroundRipple:modulate:a")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.52, 1.05),
+"transitions": PackedFloat32Array(0.4, 1, 1.5, 1),
+"update": 0,
+"values": [0.0, 0.92, 0.42, 0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("GroundRipple:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1.05),
+"transitions": PackedFloat32Array(0.32, 1),
+"update": 0,
+"values": [Vector2(0.35, 0.14), Vector2(2.35, 0.88)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
@@ -125,64 +253,82 @@ _data = {
 
 [node name="PurifyVfx" type="Node2D"]
 
-[node name="Beam" type="ColorRect" parent="."]
-modulate = Color(0.75, 0.9, 1, 0)
-z_index = -1
-anchors_preset = 0
-offset_left = -48.0
-offset_top = -420.0
-offset_right = 48.0
-offset_bottom = 0.0
-pivot_offset = Vector2(48, 420)
+[node name="GroundRipple" type="Sprite2D" parent="."]
+modulate = Color(0.92, 0.97, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, 56)
+scale = Vector2(0.35, 0.14)
+texture = ExtResource("4_diffring")
 
-[node name="RingOuter" type="Line2D" parent="."]
-modulate = Color(0.9, 0.96, 1, 0)
-width = 8.0
-default_color = Color(0.85, 0.95, 1, 1)
-closed = true
-points = PackedVector2Array(0, -60, 42, -42, 60, 0, 42, 42, 0, 60, -42, 42, -60, 0, -42, -42)
+[node name="PrayerCurtain" type="Sprite2D" parent="."]
+modulate = Color(0.93, 0.97, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -18)
+scale = Vector2(0.9, 0.6)
+texture = ExtResource("5_disappear")
 
-[node name="RingInner" type="Line2D" parent="."]
+[node name="UpwardShine" type="Sprite2D" parent="."]
+modulate = Color(0.95, 0.98, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, 42)
+scale = Vector2(0.8, 0.5)
+texture = ExtResource("2_shine")
+offset = Vector2(0, -108)
+
+[node name="PraySphereA" type="Sprite2D" parent="."]
+modulate = Color(0.92, 0.96, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_pray")
+
+[node name="PraySphereB" type="Sprite2D" parent="."]
+modulate = Color(0.96, 0.98, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -8)
+rotation = 3.14159
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("3_pray")
+
+[node name="PrayerStar" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0)
-width = 5.0
-default_color = Color(1, 1, 1, 1)
-closed = true
-points = PackedVector2Array(0, -38, 27, -27, 38, 0, 27, 27, 0, 38, -27, 27, -38, 0, -27, -27)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -16)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_access")
 
-[node name="Petals" type="Node2D" parent="."]
-modulate = Color(0.9, 0.95, 1, 0)
+[node name="LightThreads" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, 12)
+emitting = false
+amount = 16
+texture = ExtResource("6_pillar")
+lifetime = 1.3
+one_shot = true
+explosiveness = 0.72
+process_material = SubResource("ParticleProcessMaterial_rays")
 
-[node name="Petal1" type="ColorRect" parent="Petals"]
-rotation = 0.35
-anchors_preset = 0
-offset_left = -92.0
-offset_top = -52.0
-offset_right = -70.0
-offset_bottom = -40.0
+[node name="SoulMotes" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_shibuki")
+position = Vector2(0, 6)
+emitting = false
+amount = 16
+texture = ExtResource("7_shibuki")
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.68
+process_material = SubResource("ParticleProcessMaterial_motes")
 
-[node name="Petal2" type="ColorRect" parent="Petals"]
-rotation = -0.55
-anchors_preset = 0
-offset_left = 68.0
-offset_top = -95.0
-offset_right = 92.0
-offset_bottom = -82.0
-
-[node name="Petal3" type="ColorRect" parent="Petals"]
-rotation = 0.9
-anchors_preset = 0
-offset_left = -28.0
-offset_top = -130.0
-offset_right = -8.0
-offset_bottom = -119.0
-
-[node name="Petal4" type="ColorRect" parent="Petals"]
-rotation = -0.2
-anchors_preset = 0
-offset_left = 26.0
-offset_top = -28.0
-offset_right = 48.0
-offset_bottom = -16.0
+[node name="WhitePetals" type="GPUParticles2D" parent="."]
+self_modulate = Color(1.65, 1.68, 1.75, 0.96)
+position = Vector2(0, 10)
+emitting = false
+amount = 16
+texture = ExtResource("8_petal")
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.76
+process_material = SubResource("ParticleProcessMaterial_petals")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

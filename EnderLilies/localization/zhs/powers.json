@@ -57,7 +57,7 @@
 
   "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.title": "守护者苏醒",
   "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.description": "每回合开始时，每有一个[gold]守护者[/gold]球，抽1张牌。",
-  "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.smartDescription": "每回合开始时，每有一个[gold]守护者[/gold]球，抽1张牌。额外获得1点能量。",
+  "ENDER_LILIES_POWER_GUARDIAN_AWAKENING_POWER.smartDescription": "每回合开始时，每有一个[gold]守护者[/gold]球，抽1张牌{Amount:cond:>1?。若你拥有[gold]守护者[/gold]球，额外获得1点能量|}。",
 
   "ENDER_LILIES_POWER_BLACK_TORRENT_POWER.title": "黑之奔流",
   "ENDER_LILIES_POWER_BLACK_TORRENT_POWER.description": "你给予敌人[gold]污秽[/gold]时，额外给予[gold]污秽[/gold]。",
@@ -106,5 +106,12 @@
   "ENDER_LILIES_POWER_SOUL_RESIDENCE_POWER.description": "每回合第一张被[gold]残渣[/gold]强化过的[gold]魂灵[/gold]牌打出后，将其放回手牌。",
 
   "ENDER_LILIES_POWER_INTERWOVEN_HYMN_POWER.title": "交织的祷歌",
-  "ENDER_LILIES_POWER_INTERWOVEN_HYMN_POWER.description": "每回合第一次打出[gold]攻击[/gold]牌后，本回合下一张[gold]技能[/gold]牌耗能降低1。每回合第一次打出[gold]技能[/gold]牌后，本回合下一张[gold]攻击[/gold]牌耗能降低1。"
+  "ENDER_LILIES_POWER_INTERWOVEN_HYMN_POWER.description": "每回合第一次打出[gold]攻击[/gold]牌后，本回合下一张[gold]技能[/gold]牌耗能降低1。每回合第一次打出[gold]技能[/gold]牌后，本回合下一张[gold]攻击[/gold]牌耗能降低1。",
+  "ENDER_LILIES_POWER_INTERWOVEN_HYMN_POWER.smartDescription": "每回合第一次打出[gold]攻击[/gold]牌后，本回合下一张[gold]技能[/gold]牌耗能降低[blue]{Amount}[/blue]。每回合第一次打出[gold]技能[/gold]牌后，本回合下一张[gold]攻击[/gold]牌耗能降低[blue]{Amount}[/blue]。",
+
+  "ENDER_LILIES_POWER_SPIRIT_CONTRACT_POWER.title": "魂灵契约",
+  "ENDER_LILIES_POWER_SPIRIT_CONTRACT_POWER.description": "本场战斗中，每当你消耗[gold]残渣[/gold]强化[gold]魂灵[/gold]牌时，也对所选牌进行等量强化，无论其在哪个牌堆。",
+
+  "ENDER_LILIES_POWER_SPIRIT_KEYWORD_POWER.title": "魂灵",
+  "ENDER_LILIES_POWER_SPIRIT_KEYWORD_POWER.description": ""
 }

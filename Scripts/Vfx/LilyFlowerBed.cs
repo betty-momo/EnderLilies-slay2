@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using EnderLilies.Scripts.Utils;
 using Godot;
 
 namespace EnderLilies.Scripts.Vfx;
@@ -16,8 +17,7 @@ namespace EnderLilies.Scripts.Vfx;
 //   - 前景花 ZIndex = 1（在 Lily 贴图之上）
 //   - 背景花 ZIndex = -1（在 Lily 贴图之下）
 //
-// 白红花切换：一代通过 open_to_close → close_to_open 动画过渡；
-// 二代暂时简化为 Visible 直接切换（动画过渡等资源到位后再 Phase 2 加）。
+// 白红花切换：通过 open_to_close → close_to_open 动画过渡。
 // ============================================================================
 
 public partial class LilyFlowerBed : Node2D
@@ -200,14 +200,18 @@ public partial class LilyFlowerBed : Node2D
 /// </summary>
 public partial class LilyFlower : Node2D
 {
-    private const float IdleDelayScale = 1.0f;
     private const float IdleTimeScale = 1.6f;
+
+    private enum TransitionPhase { Idle, Closing, Opening }
 
     private Node2D? _whiteSprite;
     private Node2D? _redSprite;
+    private SpineAnimationPlayer? _whitePlayer;
+    private SpineAnimationPlayer? _redPlayer;
     private bool _isRed;
-    private bool _inTransition;
-    private int _idleRetryCount;
+    private bool _desiredRed;
+    private bool _spritesReady;
+    private TransitionPhase _phase;
 
     /// <summary>
     /// 本朵花的 idle 动画起始时间偏移（秒），构造时由 <see cref="LilyFlowerBed"/> 传入。
@@ -219,10 +223,10 @@ public partial class LilyFlower : Node2D
     {
         _whiteSprite = InstantiateSpineSprite(whiteData, "White");
         _redSprite = InstantiateSpineSprite(redData, "Red");
-        if (_redSprite != null) _redSprite.Visible = false;
-
-        // SpineSprite 刚 AddChild 时 animation_state 可能还没完全就绪，延迟一帧再 set_animation
-        CallDeferred(nameof(PlayIdleAnim));
+        _whitePlayer = _whiteSprite == null ? null : SpineAnimationPlayer.Get(_whiteSprite);
+        _redPlayer = _redSprite == null ? null : SpineAnimationPlayer.Get(_redSprite);
+        UpdateVisibility();
+        TryInitializeAnimations();
     }
 
     private Node2D? InstantiateSpineSprite(Resource data, string childName)
@@ -231,17 +235,13 @@ public partial class LilyFlower : Node2D
         {
             var sprite = (Node2D)ClassDB.Instantiate("SpineSprite");
             sprite.Name = childName;
+            SpineHelper.ConfigureAnimationMix(data, 0.2f);
             sprite.Set("skeleton_data_res", data);
+            var player = SpineAnimationPlayer.Attach(sprite, $"Flower-{childName}");
+            player.SpineReady += TryInitializeAnimations;
+            player.Completed += () => OnAnimationCompleted(childName == "Red");
+            player.Cancelled += SnapToDesiredColor;
             AddChild(sprite);
-
-            // 给 open_to_close → close_to_open 之间加上 0.2s 交叉淡化（mix），避免动画之间硬切"太快"。
-            // Spine-Godot API: SpineSprite.get_animation_state_data().set_default_mix(float)
-            try
-            {
-                var stateData = sprite.Call("get_animation_state_data").As<GodotObject>();
-                stateData?.Call("set_default_mix", 0.2f);
-            }
-            catch { /* spine-godot 版本差异时 silent fallback */ }
 
             return sprite;
         }
@@ -252,155 +252,72 @@ public partial class LilyFlower : Node2D
         }
     }
 
-    private void PlayIdleAnim()
+    private void TryInitializeAnimations()
     {
-        var whiteReady = PlayAnim(_whiteSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
-        var redReady = PlayAnim(_redSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
-        if ((!whiteReady || !redReady) && _idleRetryCount++ < 10)
-        {
-            CallDeferred(nameof(PlayIdleAnim));
-            return;
-        }
+        if (_spritesReady || _whitePlayer?.IsReady != true || _redPlayer?.IsReady != true) return;
+        _spritesReady = true;
+        _isRed = _desiredRed;
+        UpdateVisibility();
+        PlayIdle(_whitePlayer);
+        PlayIdle(_redPlayer);
+    }
 
-        if (whiteReady || redReady)
+    private void PlayIdle(SpineAnimationPlayer? player)
+        => player?.Play("open_idle", loop: true, timeScale: IdleTimeScale, offset: IdleTimeOffset);
+
+    private void UpdateVisibility()
+    {
+        if (_whiteSprite != null) _whiteSprite.Visible = !_isRed;
+        if (_redSprite != null) _redSprite.Visible = _isRed;
+    }
+
+    private void OnAnimationCompleted(bool red)
+    {
+        if (red != _isRed) return;
+        if (_phase == TransitionPhase.Closing)
         {
-            var timer = GetTree()?.CreateTimer(IdleTimeOffset * IdleDelayScale);
-            if (timer != null)
-            {
-                timer.Timeout += RestartIdleForPhaseOffset;
-            }
+            // Use the latest color requested while closing, including a request to reopen the same color.
+            _isRed = _desiredRed;
+            UpdateVisibility();
+            _phase = TransitionPhase.Opening;
+            (_isRed ? _redPlayer : _whitePlayer)?.Play("close_to_open");
+        }
+        else if (_phase == TransitionPhase.Opening)
+        {
+            _phase = TransitionPhase.Idle;
+            PlayIdle(_isRed ? _redPlayer : _whitePlayer);
+            StartTransitionIfNeeded();
         }
     }
 
-    private void RestartIdleForPhaseOffset()
+    private void SnapToDesiredColor()
     {
-        if (!IsInstanceValid(this)) return;
-        PlayAnim(_whiteSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
-        PlayAnim(_redSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
+        if (_phase == TransitionPhase.Idle) return;
+        _phase = TransitionPhase.Idle;
+        _isRed = _desiredRed;
+        UpdateVisibility();
+        PlayIdle(_isRed ? _redPlayer : _whitePlayer);
     }
 
-    private static bool PlayAnim(Node2D? sprite, string animName, bool loop, float timeScale = 1.0f)
+    private void StartTransitionIfNeeded()
     {
-        if (!TryGetAnimationState(sprite, animName, out var animState)) return false;
-        try
-        {
-            // spine-godot: set_animation(name, loop, track=0)
-            var trackEntry = animState!.Call("set_animation", animName, loop, 0).As<GodotObject>();
-            if (trackEntry != null && Math.Abs(timeScale - 1.0f) > 0.001f)
-            {
-                trackEntry.Call("set_time_scale", timeScale);
-            }
-            return true;
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] LilyFlower.PlayAnim({animName}) failed: {e.Message}");
-            return false;
-        }
-    }
-
-    /// <summary>
-    /// 在已有动画结束后自动接播下一个（Spine 内建队列）。用于 close_to_open 播完 → open_idle loop。
-    /// </summary>
-    private static bool QueueAnim(Node2D? sprite, string animName, bool loop)
-    {
-        if (!TryGetAnimationState(sprite, animName, out var animState)) return false;
-        try
-        {
-            // spine-godot: add_animation(name, delay=0, loop, track=0)
-            animState!.Call("add_animation", animName, 0.0f, loop, 0);
-            return true;
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] LilyFlower.QueueAnim({animName}) failed: {e.Message}");
-            return false;
-        }
-    }
-
-    private static bool TryGetAnimationState(Node2D? sprite, string animName, out GodotObject? animState)
-    {
-        animState = null;
-        if (sprite == null || !IsInstanceValid(sprite)) return false;
-
-        try
-        {
-            var skeleton = sprite!.Call("get_skeleton").As<GodotObject>();
-            var data = skeleton?.Call("get_data").As<GodotObject>();
-            if (data == null || !HasAnimation(data, animName)) return false;
-
-            animState = sprite.Call("get_animation_state").As<GodotObject>();
-            return animState != null;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    private static bool HasAnimation(GodotObject skeletonData, string animName)
-    {
-        try
-        {
-            return skeletonData.Call("find_animation", animName).As<GodotObject>() != null;
-        }
-        catch
-        {
-            return false;
-        }
+        if (!_spritesReady || _phase != TransitionPhase.Idle || _desiredRed == _isRed) return;
+        _phase = TransitionPhase.Closing;
+        (_isRed ? _redPlayer : _whitePlayer)?.Play("open_to_close");
     }
 
     /// <summary>
-    /// 一代 LilyFlower.setTargetColor 的完整移植：
-    ///   1) 正显示的花 set_animation(open_to_close, loop=false)
-    ///   2) 监听 closing SpineSprite 的 animation_completed signal（OneShot）
-    ///   3) 信号触发 → Visible 切换 + opening.set_animation(close_to_open, false) + add_animation(open_idle, loop=true)
-    ///      Spine 引擎自己按动画实际时长衔接 close_to_open → open_idle
-    /// 整条链路完全由 Spine 动画时长驱动，没有硬编码 delay。
+    /// Remember every color request, including requests received before Spine readiness or during a transition.
     /// </summary>
     public void SetRed(bool red)
     {
-        if (red == _isRed || _inTransition) return;
+        _desiredRed = red;
         if (_whiteSprite == null || _redSprite == null)
         {
-            // 兜底：Spine 没加载成功时退回瞬切
             _isRed = red;
-            _whiteSprite?.SetDeferred("visible", !red);
-            _redSprite?.SetDeferred("visible", red);
+            UpdateVisibility();
             return;
         }
-
-        _inTransition = true;
-
-        var closing = _isRed ? _redSprite : _whiteSprite;
-        var opening = _isRed ? _whiteSprite : _redSprite;
-
-        // Stage 1: 当前花闭合（动画时长由 Spine 决定）
-        if (!PlayAnim(closing, "open_to_close", loop: false))
-        {
-            _isRed = red;
-            _whiteSprite.Visible = !red;
-            _redSprite.Visible = red;
-            _inTransition = false;
-            return;
-        }
-
-        // Stage 2: 监听 closing 的 animation_completed signal（OneShot：收到一次后自动解绑）
-        // spine-godot animation_completed 回调参数: (SpineSprite, SpineAnimationState, SpineTrackEntry)
-        Callable onCompleted = Callable.From<GodotObject, GodotObject, GodotObject>((_, _, _) =>
-        {
-            if (!IsInstanceValid(this)) return;
-
-            closing.Visible = false;
-            opening.Visible = true;
-
-            // Stage 3: 新花打开 + 自动接 open_idle loop（Spine 引擎内部队列自己处理衔接）
-            PlayAnim(opening, "close_to_open", loop: false);
-            QueueAnim(opening, "open_idle", loop: true);
-
-            _isRed = red;
-            _inTransition = false;
-        });
-        closing.Connect("animation_completed", onCompleted, (uint)ConnectFlags.OneShot);
+        StartTransitionIfNeeded();
     }
 }

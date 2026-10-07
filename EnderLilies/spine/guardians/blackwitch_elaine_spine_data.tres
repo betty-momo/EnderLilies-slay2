@@ -1,0 +1,8 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3]
+
+[ext_resource type="SpineAtlasResource" path="res://.godot/imported/blackwitch_elaine.atlas-42c087be1d9e0589c3d511ad094296e1.spatlas" id="1"]
+[ext_resource type="SpineSkeletonFileResource" path="res://.godot/imported/blackwitch_elaine.skel-777c5a4ed4f7d3bd0aa8a61b650a087a.spskel" id="2"]
+
+[resource]
+atlas_res = ExtResource("1")
+skeleton_file_res = ExtResource("2")

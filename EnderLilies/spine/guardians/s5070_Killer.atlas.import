@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://bcguiiv12pyew"
+path="res://.godot/imported/s5070_Killer.atlas-336c0ea265b048e955b44d21c29a730d.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s5070_Killer.atlas"
+dest_files=["res://.godot/imported/s5070_Killer.atlas-336c0ea265b048e955b44d21c29a730d.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

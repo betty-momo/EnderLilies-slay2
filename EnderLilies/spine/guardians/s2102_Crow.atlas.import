@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://db3w05erowwlr"
+path="res://.godot/imported/s2102_Crow.atlas-96485b50e2818f3e169a6fce0c9857b7.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s2102_Crow.atlas"
+dest_files=["res://.godot/imported/s2102_Crow.atlas-96485b50e2818f3e169a6fce0c9857b7.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

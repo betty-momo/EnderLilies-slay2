@@ -58,7 +58,7 @@ public static class NOrbManagerHidePatch
 // Scene 结构（纯 Godot 类型，不含脚本）：
 //   LilyCombatOverlay (Control, anchor 全屏)
 //   ├── UltimateGauge (TextureRect)    ← 由 Controller 按 gauge 值切换 texture
-//   ├── ErosionLabel  (Label)          ← 由 Controller 订阅 ErosionManager 更新
+//   ├── ErosionIcon / ErosionLabel    ← 旧场景兼容节点，运行时隐藏；由全局 HUD 显示
 //   └── OrbSlotsContainer (HBoxContainer)
 //       ├── OrbSlot1 (TextureRect, texture=frame.png)  ← Slot 接收左键触发奥义
 //       │   └── Icon (TextureRect, 空)                 ← Controller 填 NOrb.Model.Icon
@@ -236,7 +236,8 @@ public static class LilyCombatOverlayPatch
     {
         var me = LocalContext.GetMe(state);
         if (me?.Character is not LilyCharacter) return;
-        if (__instance.GetNodeOrNull("LilyCombatOverlay") != null) return; // 幂等
+
+        if (__instance.GetNodeOrNull("LilyCombatOverlay") != null) return;
 
         LilyCombatOverlayController.Attach(__instance, state);
     }
@@ -279,7 +280,6 @@ public static class LilyCombatOverlayController
     private static Label? _pageLabel;
     private static TextureRect? _gaugeLeft;
     private static TextureRect? _gaugeRight;
-    private static Label? _erosion;
     private static ElaineTopCardPreviewBubble? _elainePreview;
     private static Player? _player;
     private static readonly TextureRect?[] _slots = new TextureRect?[MaxOrbSlots];
@@ -298,7 +298,6 @@ public static class LilyCombatOverlayController
 
     private static Texture2D?[]? _cachedGaugeFrames;
     private static Action<int, int>? _gaugeListener;
-    private static Action<int, int>? _erosionListener;
 
     private static readonly FieldInfo? _orbsField =
         typeof(NOrbManager).GetField("_orbs", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -329,8 +328,9 @@ public static class LilyCombatOverlayController
             WirePageLabelInput();
             _gaugeLeft = _overlay.GetNodeOrNull<TextureRect>("UltimateGaugeLeft");
             _gaugeRight = _overlay.GetNodeOrNull<TextureRect>("UltimateGaugeRight");
-            _erosion = _overlay.GetNodeOrNull<Label>("ErosionLabel");
-            if (_erosion != null) _erosion.Visible = false;
+            // NGlobalUi 绘制在战斗 UI 上方；侵蚀始终由全局 HUD 显示。
+            _overlay.GetNodeOrNull<Control>("ErosionIcon")?.Hide();
+            _overlay.GetNodeOrNull<Control>("ErosionLabel")?.Hide();
             _elainePreview = new ElaineTopCardPreviewBubble { Name = "ElaineTopCardPreviewBubble" };
             _overlay.AddChild(_elainePreview);
             _elainePreview.Initialize(_player);
@@ -350,14 +350,11 @@ public static class LilyCombatOverlayController
             _gaugeListener = (_, _) => { RefreshGauge(); RefreshTints(); };
             UltimateManager.AddListener(_player, _gaugeListener);
 
-            _erosionListener = (_, _) => RefreshErosion();
-            ErosionManager.AddListener(_player, _erosionListener);
-
             RefreshGauge();
-            RefreshErosion();
             RefreshSlots(null);
 
-            _overlay.TreeExiting += Detach;
+            var attachedOverlay = _overlay;
+            _overlay.TreeExiting += () => OnOverlayTreeExiting(attachedOverlay);
         }
         catch (Exception e)
         {
@@ -365,17 +362,20 @@ public static class LilyCombatOverlayController
         }
     }
 
+    private static void OnOverlayTreeExiting(Control overlay)
+    {
+        if (!ReferenceEquals(_overlay, overlay)) return;
+        Detach();
+    }
+
     private static void Detach()
     {
         if (_gaugeListener != null) UltimateManager.RemoveListener(_player, _gaugeListener);
-        if (_erosionListener != null) ErosionManager.RemoveListener(_player, _erosionListener);
         _gaugeListener = null;
-        _erosionListener = null;
         _overlay = null;
         _pageLabel = null;
         _gaugeLeft = null;
         _gaugeRight = null;
-        _erosion = null;
         _elainePreview = null;
         _player = null;
         _pressedUltimateHotkeys.Clear();
@@ -572,12 +572,6 @@ public static class LilyCombatOverlayController
             _gaugeLeft.Texture = frames[idx];
             // If dual-gauge is fully supported later, we'd update _gaugeRight here as well.
         }
-    }
-
-    private static void RefreshErosion()
-    {
-        if (_erosion == null) return;
-        _erosion.Text = $"侵蚀: {ErosionManager.GetErosion(_player)}/{ErosionManager.MaxErosion}";
     }
 
     /// <summary>

@@ -11,6 +11,9 @@
   "ENDER_LILIES_CARD_FINAL_STRIKE.title": "终焉一击",
   "ENDER_LILIES_CARD_FINAL_STRIKE.description": "[gold]魂灵[/gold]。\n本回合每打出一张[gold]攻击[/gold]牌，此牌耗能-1。\n造成{Damage:diff()}点伤害。",
 
+  "ENDER_LILIES_CARD_SETTLED_VERDICT.title": "裁决落定",
+  "ENDER_LILIES_CARD_SETTLED_VERDICT.description": "[gold]魂灵[/gold]。\n造成{CalculatedDamage:diff()}点伤害。\n本回合你每打出过一张攻击牌，此牌的伤害就额外增加{ExtraDamage:diff()}点。",
+
   "ENDER_LILIES_CARD_ELEGY.title": "悲歌",
   "ENDER_LILIES_CARD_ELEGY.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n给予目标{FilthPower:diff()}层[gold]污秽[/gold]。",
 
@@ -18,7 +21,7 @@
   "ENDER_LILIES_CARD_LINK.description": "造成{Damage:diff()}点伤害。\n若目标拥有[gold]虚弱[/gold]，获得{Energy:diff()}点能量并抽{Cards:diff()}张牌。",
 
   "ENDER_LILIES_CARD_MANEUVER.title": "周旋",
-  "ENDER_LILIES_CARD_MANEUVER.description": "给予目标{WeakPower:diff()}层[gold]虚弱[/gold]。\n本回合内，你每次对其造成[gold]未被格挡[/gold]的伤害，便获得该伤害一半的[gold]格挡[/gold]。}",
+  "ENDER_LILIES_CARD_MANEUVER.description": "给予目标{WeakPower:diff()}层[gold]虚弱[/gold]。\n本回合内，你每次对其造成[gold]未被格挡[/gold]的伤害，便获得该伤害一半的[gold]格挡[/gold]。",
 
   "ENDER_LILIES_CARD_HIDDEN_POWER.title": "隐秘之力",
   "ENDER_LILIES_CARD_HIDDEN_POWER.description": "获得{Amount:diff()}层[gold]残渣[/gold]。\n随机强化牌组中的一张[gold]魂灵[/gold]牌。",
@@ -93,10 +96,10 @@
   "ENDER_LILIES_CARD_FILTH_EXTRACTION.description": "目标每有[blue]5[/blue]层[gold]污秽[/gold]，获得{Energy:energyIcons()}。\n最多触发{IfUpgraded:show:[blue]3[/blue]|[blue]2[/blue]}次。",
 
   "ENDER_LILIES_CARD_BLIGHTED_BRAND.title": "秽痕扩散",
-  "ENDER_LILIES_CARD_BLIGHTED_BRAND.description": "消耗{Residue:diff()}层[gold]残渣[/gold]。\n所有敌人获得{WeakPower:diff()}层[gold]虚弱[/gold]和{VulnerablePower:diff()}层[gold]易伤[/gold]。",
+  "ENDER_LILIES_CARD_BLIGHTED_BRAND.description": "所有敌人获得{VulnerablePower:diff()}层[gold]易伤[/gold]和{WeakPower:diff()}层[gold]虚弱[/gold]。\n每有{Residue:diff()}层[gold]残渣[/gold]，这两种效果额外增加1层。",
 
   "ENDER_LILIES_CARD_SECRET_EXECUTOR.title": "暗部的执行人",
-  "ENDER_LILIES_CARD_SECRET_EXECUTOR.description": "[gold]魂灵[/gold]。\n造成{Damage:diff()}点伤害。\n使用当前[gold]残渣[/gold]随机强化手牌中一张其他[gold]魂灵[/gold]牌。",
+  "ENDER_LILIES_CARD_SECRET_EXECUTOR.description": "[gold]魂灵[/gold]。\n造成{Damage:diff()}点伤害。\n使用当前[gold]残渣[/gold]随机强化手牌中{Cards:diff()}张其他[gold]魂灵[/gold]牌。",
 
   "ENDER_LILIES_CARD_MEMORY_APPEARANCE.title": "记忆中的样子",
   "ENDER_LILIES_CARD_MEMORY_APPEARANCE.description": "丢弃所有手牌。\n从弃牌堆选择丢弃手牌数+1的卡牌加入手牌。",
@@ -115,7 +118,7 @@
   "ENDER_LILIES_CARD_CIEL_GUARDIAN.description": "[gold]守护者[/gold]。\n召唤西利亚。",
 
   "ENDER_LILIES_CARD_CIEL_PROTECTION.title": "西利亚的庇护",
-  "ENDER_LILIES_CARD_CIEL_PROTECTION.description": "{IfUpgraded:show:[gold]保留[/gold]。\n|}每有一名意图为[gold]攻击[/gold]的敌人，造成{Damage:diff()}点伤害并获得1层[gold]残渣[/gold]。若有敌人意图不为[gold]攻击[/gold]，将一张[gold]西利德的惩戒[/gold]加入手牌。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_CIEL_PROTECTION.description": "每有一名意图为[gold]攻击[/gold]的敌人，造成{Damage:diff()}点伤害并获得1层[gold]残渣[/gold]。若有敌人意图不为[gold]攻击[/gold]，将一张[gold]西利德的惩戒[/gold]加入手牌。",
 
   "ENDER_LILIES_CARD_CIEL_PUNISHMENT.title": "西利德的惩戒",
   "ENDER_LILIES_CARD_CIEL_PUNISHMENT.description": "造成{Damage:diff()}点伤害。\n立即使用当前[gold]残渣[/gold]强化手牌中一张随机[gold]魂灵[/gold]卡牌并打出。若打出时[gold]残渣[/gold]数量少于2，将一张[gold]西利亚的庇护{IfUpgraded:show:+}[/gold]加入手牌。",
@@ -157,7 +160,7 @@
   "ENDER_LILIES_CARD_SOUL_PRISON.description": "有[gold]污秽[/gold]的敌人对你造成的攻击伤害降低{SoulPrisonPower:diff()}%。\n你的回合结束时，所有敌人获得{Filth:diff()}层[gold]污秽[/gold]。",
 
   "ENDER_LILIES_CARD_RUIN_DECLARATION.title": "破灭的宣告",
-  "ENDER_LILIES_CARD_RUIN_DECLARATION.description": "本回合下一张攻击牌造成双倍伤害。",
+  "ENDER_LILIES_CARD_RUIN_DECLARATION.description": "下一张攻击牌造成双倍伤害。",
 
   "ENDER_LILIES_CARD_FINAL_JUDGMENT.title": "终末审判",
   "ENDER_LILIES_CARD_FINAL_JUDGMENT.description": "[gold]魂灵[/gold]。\n造成{Damage:diff()}点伤害。若目标拥有[gold]污秽[/gold]，每有{FilthStep:diff()}层[gold]污秽[/gold]，追加攻击1次，至多{MaxHits:diff()}次。",
@@ -254,6 +257,9 @@
   "ENDER_LILIES_CARD_BORROWED_TECHNIQUE.title": "借来的技艺",
   "ENDER_LILIES_CARD_BORROWED_TECHNIQUE.description": "每回合第一张生成到你手牌中的非[gold]状态[/gold]牌获得[gold]保留[/gold]。若它在生成的回合结束时仍在手牌，下一次打出前其耗能变为0。",
 
+  "ENDER_LILIES_CARD_CALL_FROM_THE_DEEP.title": "深处的呼唤",
+  "ENDER_LILIES_CARD_CALL_FROM_THE_DEEP.description": "抽{Cards:diff()}张牌。\n将1张[gold]污染[/gold]加入你的[gold]抽牌堆[/gold]。",
+
   "ENDER_LILIES_CARD_SOUL_RESIDENCE.title": "灵魂驻留",
   "ENDER_LILIES_CARD_SOUL_RESIDENCE.description": "每回合第一张被[gold]残渣[/gold]强化过的[gold]魂灵[/gold]牌打出后，将其放回手牌。",
 
@@ -265,6 +271,22 @@
 
   "ENDER_LILIES_CARD_LINKED_WILLS.title": "遗志相连",
   "ENDER_LILIES_CARD_LINKED_WILLS.description": "每当一名[gold]守护者[/gold]释放[gold]奥义[/gold]时，其他[gold]守护者[/gold]各触发一次被动。\n此效果不会递归触发。",
+
+  "ENDER_LILIES_CARD_SPIRIT_INSCRIPTION.title": "魂灵刻印",
+  "ENDER_LILIES_CARD_SPIRIT_INSCRIPTION.selectionScreenPrompt": "选择一张手牌附加魂灵词条",
+  "ENDER_LILIES_SPIRIT_REINFORCEMENT.description": "[gold]魂灵强化[/gold]：直接产生的数值收益提高[blue]{Amount}[/blue]。可预览的数值已计入此强化。",
+  "ENDER_LILIES_CARD_SPIRIT_INSCRIPTION.description": "给手牌中的一张牌附加[gold]魂灵[/gold]词条。",
+
+  "ENDER_LILIES_CARD_ENTRUSTED_GUARDIAN.title": "托付守护",
+  "ENDER_LILIES_CARD_ENTRUSTED_GUARDIAN.description": "将一张随机的[gold]守护者[/gold]牌添加至{IfUpgraded:show:一位其他玩家|一位随机的其他玩家}的[gold]手牌[/gold]中。\n为该牌添加[gold]保留[/gold]，其下一次打出时耗能变为0{energyPrefix:energyIcons(1)}。",
+
+  "ENDER_LILIES_CARD_BEAR_SUFFERING.title": "代受苦难",
+  "ENDER_LILIES_CARD_BEAR_SUFFERING.description": "另一名玩家可以从其[gold]手牌[/gold]中选择任意张状态牌或诅咒牌[gold]消耗[/gold]。\n每[gold]消耗[/gold]一张牌，将一张[gold]污染[/gold]添加至你的[gold]手牌[/gold]，该玩家抽{Cards:diff()}张牌。",
+  "ENDER_LILIES_CARD_BEAR_SUFFERING.selectionScreenPrompt": "选择任意张状态牌或诅咒牌消耗。",
+
+  "ENDER_LILIES_CARD_SPIRIT_CONTRACT.title": "魂灵契约",
+  "ENDER_LILIES_CARD_SPIRIT_CONTRACT.description": "另一名玩家选择其[gold]手牌[/gold]中的一张牌，为其添加[gold]魂灵[/gold]。\n本场战斗中，每当你消耗[gold]残渣[/gold]强化[gold]魂灵[/gold]牌时，也对所选牌进行等量强化，无论其在哪个牌堆。",
+  "ENDER_LILIES_CARD_SPIRIT_CONTRACT.selectionScreenPrompt": "选择一张手牌添加魂灵。",
 
   "ENDER_LILIES_CARD_INTERWOVEN_HYMN.title": "交织的祷歌",
   "ENDER_LILIES_CARD_INTERWOVEN_HYMN.description": "每回合第一次打出[gold]攻击[/gold]牌后，本回合下一张[gold]技能[/gold]牌耗能降低1。\n每回合第一次打出[gold]技能[/gold]牌后，本回合下一张[gold]攻击[/gold]牌耗能降低1。"

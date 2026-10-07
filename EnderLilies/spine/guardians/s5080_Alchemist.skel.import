@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://c607afw11yaqw"
+path="res://.godot/imported/s5080_Alchemist.skel-48017832881fa5044097bc319b043a84.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s5080_Alchemist.skel"
+dest_files=["res://.godot/imported/s5080_Alchemist.skel-48017832881fa5044097bc319b043a84.spskel"]
+
+[params]
+

@@ -2,16 +2,13 @@
   "id": "EnderLilies",           
   "name": "终焉之莉莉",
   "author": "Betty",
-  "description": "终焉之莉莉角色Mod",
-  "version": "0.5.9",
+  "description": "终焉之莉莉独立角色Mod，目前只支持beta版本",
+  "version": "0.6.18",
   "has_pck": true,         
   "has_dll": true,        
   "dependencies": [
-    {
-      "id": "STS2-RitsuLib",
-      "min_version": "0.4.54"
-    }
+    {"id": "STS2-RitsuLib", "min_version": "0.6.15"}
   ],
-  "min_game_version": "0.107.1",
+  "min_game_version": "0.113.0",
   "affects_gameplay": true 
 }

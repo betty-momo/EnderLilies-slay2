@@ -1,0 +1,48 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using EnderLilies.Scripts.Orbs;
+using EnderLilies.Scripts.Utils;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+
+namespace EnderLilies.Scripts.Cards;
+
+public class Faden : LilyCard
+{
+    public override bool IsGuardianCard => true;
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => new[]
+    {
+        CardKeyword.Exhaust
+    };
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
+    {
+        new DynamicVar("Passive", 1m),
+        new DynamicVar("Evoke", 1m)
+    };
+
+    public Faden() : base(0, CardType.Skill, CardRarity.Rare, TargetType.None)
+    {
+    }
+
+    protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (base.Owner == null) return;
+
+        await GuardianSummonHelper.EnsureGuardianSlots(choiceContext, base.Owner);
+        var orb = (FadenOrb)ModelDb.Orb<FadenOrb>().ToMutable();
+        orb.ResiduePerFilthTier = base.DynamicVars["Passive"].IntValue;
+        orb.CardsToReinforce = base.DynamicVars["Evoke"].IntValue;
+        await OrbCmd.Channel(choiceContext, orb, base.Owner);
+    }
+
+    protected override void OnUpgrade()
+    {
+        base.DynamicVars["Passive"].UpgradeValueBy(1m);
+        base.DynamicVars["Evoke"].UpgradeValueBy(1m);
+    }
+}

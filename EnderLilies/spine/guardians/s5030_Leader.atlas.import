@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://hxvxrs82m34b"
+path="res://.godot/imported/s5030_Leader.atlas-83dd077776c5e6f97f09dada1d235e5c.spatlas"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/s5030_Leader.atlas"
+dest_files=["res://.godot/imported/s5030_Leader.atlas-83dd077776c5e6f97f09dada1d235e5c.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

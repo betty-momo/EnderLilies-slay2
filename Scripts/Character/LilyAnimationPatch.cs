@@ -1,44 +1,54 @@
-using System.Linq;
-using Godot;
+using System.Collections.Generic;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using EnderLilies.Scripts.Character;
 using EnderLilies.Scripts.Orbs;
-using EnderLilies.Scripts.Utils; 
+using EnderLilies.Scripts.Utils;
 using EnderLilies.Scripts.Vfx;
 
 namespace EnderLilies.Scripts.Patches;
 
-// 【拦截器 1】：负责战斗中的动作变化
-[HarmonyPatch(typeof(NCreature), "SetAnimationTrigger")]
+[HarmonyPatch(typeof(NCreature), nameof(NCreature.SetAnimationTrigger))]
 public static class LilyAnimationPatch
 {
     internal static bool IsLilyCreature(NCreature creature)
     {
-        return creature.Entity != null
-            && creature.Entity.IsPlayer
-            && creature.Entity.ModelId.ToString().Contains("LILY");
+        return creature.Entity?.Player?.Character is LilyCharacter;
     }
 
-    public static void Postfix(NCreature __instance, string trigger)
+    public static bool Prefix(NCreature __instance, ref string trigger, out bool __state)
     {
-        if (!IsLilyCreature(__instance)) return;
+        __state = false;
+        if (!IsLilyCreature(__instance)) return true;
+        if (!LilyAnimationHelper.TryStartCardAnimation(__instance.Entity, trigger)) return false;
 
-        string spineAnim = "locomotion/idle";
-        bool loop = true;
-        Creature? faceTarget = null;
-        
-        switch (trigger)
+        Creature? faceTarget = trigger switch
         {
-            case "Hit": spineAnim = "EVENTS/event_pain"; loop = false; faceTarget = FindLastDamageDealer(__instance.Entity); break;
-            case "Attack": spineAnim = "ATTACKS/attack_SP/attack_SP_5060"; loop = false; faceTarget = FindCurrentCardTarget(__instance.Entity); break;
-            case "Dead": spineAnim = "REACTION/death"; loop = false; break;
+            "Hit" => FindLastDamageDealer(__instance.Entity),
+            "Attack" or "Cast" or "PowerUp" => LilyAnimationHelper.GetCardTarget(__instance.Entity)
+                ?? FindCurrentCardTarget(__instance.Entity),
+            _ => null
+        };
+        SpineHelper.PrepareLilyAnimation(__instance.Entity, faceTarget);
+        if (trigger == "Attack") trigger = LilyAnimationHelper.ChooseAttackTrigger();
+
+        __state = true;
+        return true; // 实际播放与排队回待机均由原版 CreatureAnimator 负责。
+    }
+
+    public static void Postfix(NCreature __instance, string trigger, bool __state)
+    {
+        if (!__state) return;
+        if (LilyAnimationHelper.IsAttackTrigger(trigger))
+        {
+            GuardianFormationManager.PlayBlackKnightOwnerAnimation(__instance.Entity.Player, BlackKnightOwnerAnimationTrigger.Attack);
+            return;
         }
-        
-        SpineHelper.PlayLilyAnim(__instance.Entity, spineAnim, loop, faceTarget, returnToIdle: trigger != "Dead");
+
         switch (trigger)
         {
             case "Hit":
@@ -52,44 +62,50 @@ public static class LilyAnimationPatch
 
     private static Creature? FindLastDamageDealer(Creature receiver)
     {
-        return CombatManager.Instance?.History.Entries
-            .OfType<DamageReceivedEntry>()
-            .Reverse()
-            .FirstOrDefault(entry => entry.Receiver == receiver && entry.Dealer != null && entry.Dealer != receiver)
-            ?.Dealer;
+        var entries = CombatManager.Instance?.History.Entries;
+        if (entries == null) return null;
+        if (entries is IReadOnlyList<CombatHistoryEntry> list)
+        {
+            for (int i = list.Count - 1; i >= 0; i--)
+                if (list[i] is DamageReceivedEntry entry && IsDamageDealer(entry, receiver)) return entry.Dealer;
+            return null;
+        }
+
+        Creature? dealer = null;
+        foreach (var entry in entries)
+            if (entry is DamageReceivedEntry damage && IsDamageDealer(damage, receiver)) dealer = damage.Dealer;
+        return dealer;
     }
+
+    private static bool IsDamageDealer(DamageReceivedEntry entry, Creature receiver)
+        => entry.Receiver == receiver && entry.Dealer != null && entry.Dealer != receiver;
 
     private static Creature? FindCurrentCardTarget(Creature actor)
     {
         var history = CombatManager.Instance?.History;
         if (history == null) return null;
 
-        var entries = history.Entries.ToList();
-        var started = entries
-            .OfType<CardPlayStartedEntry>()
-            .LastOrDefault(entry => entry.Actor == actor);
-        if (started?.CardPlay.Target == null) return null;
+        // The official history exposes its List as IEnumerable. Index it in
+        // place; LINQ Reverse would copy the entire battle on each fallback.
+        if (history.Entries is IReadOnlyList<CombatHistoryEntry> list)
+        {
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if (list[i].Actor != actor) continue;
+                if (list[i] is CardPlayFinishedEntry) return null;
+                if (list[i] is CardPlayStartedEntry started) return started.CardPlay.Target;
+            }
+            return null;
+        }
 
-        var finished = entries
-            .OfType<CardPlayFinishedEntry>()
-            .LastOrDefault(entry => entry.Actor == actor);
-        if (finished != null && ReferenceEquals(finished.CardPlay, started.CardPlay)) return null;
-
-        return started.CardPlay.Target;
-    }
-}
-
-// 【拦截器 2】（新加的）：负责开局立刻现身！
-[HarmonyPatch(typeof(NCreature), "StartDeathAnim")]
-public static class LilyStartDeathAnimPatch
-{
-    public static void Postfix(NCreature __instance)
-    {
-        if (!LilyAnimationPatch.IsLilyCreature(__instance)) return;
-
-        SpineHelper.PlayLilyAnim(__instance.Entity, "REACTION/death", false, returnToIdle: false);
-        GuardianFormationManager.PlayBlackKnightOwnerAnimation(__instance.Entity.Player, BlackKnightOwnerAnimationTrigger.Death);
-        GD.Print("[EnderLilies] Lily StartDeathAnim: REACTION/death forced.");
+        Creature? target = null;
+        foreach (var entry in history.Entries)
+        {
+            if (entry.Actor != actor) continue;
+            if (entry is CardPlayStartedEntry started) target = started.CardPlay.Target;
+            else if (entry is CardPlayFinishedEntry) target = null;
+        }
+        return target;
     }
 }
 
@@ -98,17 +114,10 @@ public static class LilyReadyPatch
 {
     public static void Postfix(NCreature __instance)
     {
-        // 角色节点刚生成在战场上时，立刻触发
-        if (__instance.Entity != null && __instance.Entity.IsPlayer)
-        {
-            if (__instance.Entity.ModelId.ToString().Contains("LILY"))
-            {
-                // 开局立刻穿上皮肤，并播放待机循环！
-                SpineHelper.PlayLilyAnim(__instance.Entity, "locomotion/idle", true);
+        if (!LilyAnimationPatch.IsLilyCreature(__instance)) return;
+        SpineHelper.PrepareLilyAnimation(__instance.Entity);
 
-                // 挂侵蚀度 Controller：负责皮肤 tier 切换 + 花床管理
-                LilyVisualsController.AttachIfNeeded(__instance);
-            }
-        }
+        // Animator 已启动待机，此处只初始化皮肤、侵蚀形态和伴随节点。
+        LilyVisualsController.AttachIfNeeded(__instance);
     }
 }

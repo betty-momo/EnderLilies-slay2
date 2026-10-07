@@ -1,13 +1,19 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using EnderLilies.Scripts.Orbs;
+using EnderLilies.Scripts.Utils;
 using Godot;
+using MegaCrit.Sts2.Core.Bindings.MegaSpine;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
@@ -17,18 +23,64 @@ namespace EnderLilies.Scripts.Vfx;
 public static class LilyVfx
 {
     public const string PurifyRestSiteVfxPath = "res://EnderLilies/scenes/vfx/purify_vfx.tscn";
+    public const string FilthExecutionVfxPath = "res://EnderLilies/scenes/vfx/filth_execution_vfx.tscn";
+
+    private static readonly HashSet<Creature> PendingPurificationKills = new();
+    private static int _purificationScopeDepth;
+
+    public static bool IsInPurificationKillScope => _purificationScopeDepth > 0;
+
+    public static IDisposable BeginPurificationKillScope()
+    {
+        _purificationScopeDepth++;
+        return new PurificationScopeToken();
+    }
+
+    public static void MarkPendingPurificationKill(Creature? creature)
+    {
+        if (creature != null)
+        {
+            PendingPurificationKills.Add(creature);
+        }
+    }
+
+    public static void UnmarkPendingPurificationKill(Creature? creature)
+    {
+        if (creature != null)
+        {
+            PendingPurificationKills.Remove(creature);
+        }
+    }
+
+    public static bool ConsumePurificationKill(Creature? creature)
+    {
+        if (creature == null) return false;
+        bool wasMarked = PendingPurificationKills.Remove(creature);
+        return wasMarked || _purificationScopeDepth > 0;
+    }
+
+    private sealed class PurificationScopeToken : IDisposable
+    {
+        private bool _disposed;
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            _purificationScopeDepth = Math.Max(0, _purificationScopeDepth - 1);
+        }
+    }
 
     public static async Task PlayPurifyRestSiteVfx(Player player, CancellationToken ct = default)
     {
         SpawnPurifyRestSiteVfx(player);
-        await Cmd.CustomScaledWait(1.1f, 1.4f, ignoreCombatEnd: false, ct);
+        await Cmd.CustomScaledWait(1.25f, 1.55f, ignoreCombatEnd: false, ct);
     }
 
     public static Node2D? SpawnPurifyRestSiteVfx(Player player)
     {
         PlayPurifySfx();
         Shake(ShakeStrength.Weak, ShakeDuration.Short);
-        return SpawnAtRestSitePlayer(PurifyRestSiteVfxPath, player, new Vector2(0f, -30f), fallbackDuration: 1.1);
+        return SpawnAtRestSitePlayer(PurifyRestSiteVfxPath, player, new Vector2(0f, -24f), fallbackDuration: 1.6);
     }
 
     public static Node2D? SpawnOnCombatCreature(string scenePath, Creature creature, Vector2 offset = default, double fallbackDuration = 1.0, int zIndex = 2000)
@@ -52,6 +104,106 @@ public static class LilyVfx
         var path = guardian.UltimateVfxScenePath;
         if (string.IsNullOrWhiteSpace(path)) return null;
         return SpawnOnCombatCreature(path, target, guardian.UltimateVfxOffset, guardian.UltimateVfxDuration, guardian.UltimateVfxZIndex);
+    }
+
+    /// <summary>
+    /// Executes an entity whose Filth reached its current HP using the authentic
+    /// Ender Lilies petrify -> white-fissure -> ash-dissolve sequence via NCreature.StartDeathAnim.
+    /// </summary>
+    public static async Task ExecuteWithPurification(Creature target)
+    {
+        if (target == null || !target.IsAlive) return;
+
+        PlayLilyPurificationAnimation(target);
+        MarkPendingPurificationKill(target);
+        try
+        {
+            await CreatureCmd.Kill(target);
+        }
+        finally
+        {
+            UnmarkPendingPurificationKill(target);
+        }
+
+        // Wait briefly so the player sees the petrify-and-ash purification finish cleanly.
+        await Cmd.CustomScaledWait(1.15f, 1.55f, ignoreCombatEnd: true);
+    }
+
+    public static async Task RunPurificationDeathSequence(NCreature creatureNode, Tween? uiTween)
+    {
+        if (!GodotObject.IsInstanceValid(creatureNode)) return;
+
+        FreezeSpinePose(creatureNode);
+        var overlay = FilthExecutionOverlay.GetOrAttachForDeath(creatureNode);
+        double duration = 1.62;
+        overlay?.BeginPetrifyAndAshDissolve(out duration);
+
+        // Beat 1: Hold brief silence as enemy freezes into stone and fissures ignite pure white.
+        await Cmd.Wait(0.36f, ignoreCombatEnd: true);
+        if (!GodotObject.IsInstanceValid(creatureNode)) return;
+
+        // Beat 2: Spawn purification light, white petals, shockwave ring, and crumbling ash particles.
+        PlayPurifySfx();
+        Shake(ShakeStrength.Weak, ShakeDuration.Short);
+        var room = NCombatRoom.Instance;
+        if (room != null && GodotObject.IsInstanceValid(room.CombatVfxContainer))
+        {
+            SpawnAt(
+                FilthExecutionVfxPath,
+                room.CombatVfxContainer,
+                creatureNode.VfxSpawnPosition,
+                new Vector2(0f, -16f),
+                zIndex: 2300,
+                topLevel: true,
+                fallbackDuration: 1.85);
+        }
+
+        // Beat 3 & 4: Wait for top-to-bottom stone-to-ash dissolve to reach 100%.
+        float remaining = Mathf.Max(0.2f, (float)(duration - 0.36));
+        await Cmd.Wait(remaining, ignoreCombatEnd: true);
+
+        if (uiTween != null && uiTween.IsValid() && uiTween.IsRunning())
+        {
+            await uiTween.AwaitFinished(creatureNode);
+        }
+
+        if (GodotObject.IsInstanceValid(creatureNode))
+        {
+            NCombatRoom.Instance?.RemoveCreatureNode(creatureNode);
+            creatureNode.QueueFreeSafely();
+        }
+    }
+
+    private static void FreezeSpinePose(NCreature creatureNode)
+    {
+        try
+        {
+            if (creatureNode.Visuals?.SpineBody != null)
+            {
+                using MegaTrackEntry? track = creatureNode.Visuals.SpineAnimation.GetCurrentTrack();
+                track?.SetTimeScale(0f);
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    public static void PlayLilyPurificationAnimation(Creature? target)
+    {
+        var combatState = target?.CombatState ?? CombatManager.Instance.DebugOnlyGetState();
+        if (combatState == null) return;
+
+        foreach (Creature ally in combatState.GetCreaturesOnSide(CombatSide.Player))
+        {
+            if (!ally.IsAlive || ally.Player?.Character is not LilyCharacter) continue;
+            if (target != null)
+            {
+                SpineHelper.PrepareLilyAnimation(ally, target);
+            }
+            NCombatRoom.Instance?.GetCreatureNode(ally)?.SetAnimationTrigger("Cast");
+            break;
+        }
     }
 
     public static Node2D? SpawnAtRestSitePlayer(string scenePath, Player player, Vector2 offset = default, double fallbackDuration = 1.0, int zIndex = 2000)
@@ -108,6 +260,8 @@ public static class LilyVfx
 
     private static void PlayAndAutoFree(Node2D node, string animationName, double fallbackDuration, float fallbackScaleMultiplier)
     {
+        RestartChildParticles(node);
+
         var anim = node.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
         if (anim != null && anim.HasAnimation(animationName))
         {
@@ -128,7 +282,25 @@ public static class LilyVfx
         tween.Chain().TweenCallback(Callable.From(() => node.QueueFreeSafely()));
     }
 
-    private static void PlayPurifySfx()
+    private static void RestartChildParticles(Node root)
+    {
+        foreach (var child in root.GetChildren())
+        {
+            if (child is GpuParticles2D gpu && gpu.OneShot)
+            {
+                gpu.Restart();
+                gpu.Emitting = true;
+            }
+            else if (child is CpuParticles2D cpu && cpu.OneShot)
+            {
+                cpu.Restart();
+                cpu.Emitting = true;
+            }
+            RestartChildParticles(child);
+        }
+    }
+
+    public static void PlayPurifySfx()
     {
         try { SfxCmd.Play("event:/sfx/ui/enchant_shimmer"); } catch { }
     }

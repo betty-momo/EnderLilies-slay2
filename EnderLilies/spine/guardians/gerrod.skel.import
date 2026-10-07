@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dblntrkfj4xdc"
+path="res://.godot/imported/gerrod.skel-e2637437d593c94f4d0074132543fa22.spskel"
+
+[deps]
+
+source_file="res://EnderLilies/spine/guardians/gerrod.skel"
+dest_files=["res://.godot/imported/gerrod.skel-e2637437d593c94f4d0074132543fa22.spskel"]
+
+[params]
+

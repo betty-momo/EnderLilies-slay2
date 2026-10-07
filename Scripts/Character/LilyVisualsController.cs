@@ -32,7 +32,9 @@ public partial class LilyVisualsController : Node
 {
     /// <summary>一代 p000X_Lily.json 对应的 tres 路径格式。X = tier+1，范围 2..6。</summary>
     private const string TierSkelDataPathFormat = "res://EnderLilies/spine/lily_erosion/p000{0}_lily_spine_data.tres";
+    private const string BaseSkelDataPath = "res://EnderLilies/spine/lily_spine_data.tres";
 
+    private NCreature? _creature;
     private Node2D? _spineSprite;
     private Node? _flowerParent;
     private LilyFlowerBed? _flowerBed;
@@ -52,6 +54,7 @@ public partial class LilyVisualsController : Node
 
     private void Initialize(NCreature creature)
     {
+        _creature = creature;
         _spineSprite = FindSpineSprite(creature);
         if (_spineSprite == null)
         {
@@ -123,9 +126,10 @@ public partial class LilyVisualsController : Node
     {
         if (tier == _currentTier || _spineSprite == null) return;
 
-        if (tier > 0)
+        bool skeletonChanged = tier > 0 || _currentTier > 0;
+        if (skeletonChanged)
         {
-            var path = string.Format(TierSkelDataPathFormat, tier + 1);
+            var path = tier == 0 ? BaseSkelDataPath : string.Format(TierSkelDataPathFormat, tier + 1);
             if (!ResourceLoader.Exists(path))
             {
                 GD.Print($"[EnderLilies] Tier {tier} skin not converted yet: {path} (keeping tier {_currentTier}).");
@@ -139,13 +143,9 @@ public partial class LilyVisualsController : Node
             }
             try
             {
+                SpineHelper.ConfigureAnimationMix(newData);
                 _spineSprite.Set("skeleton_data_res", newData);
-                // 【重要】不能在这里调 SpineHelper.InvalidateSpineCache：
-                // 清空 cache 后下次 PlayLilyAnim → SetupSkinIfNeeded 会硬编码跑 SetSkinForTier(0)，
-                // 在已经换到 p0002_Lily.skel 上查找 "p0001_Lily" skin → null → set_skin(空)
-                // → 所有 slot attachment 清空 → 模型消失。
-                // Node2D.Scale 换 skel 后不会重置，无需重做 setup；skin 由紧接着的
-                // SetSkinForTier(tier) 直接覆盖。
+                // 保留节点初始化缓存及缩放；新骨骼由下方按实际 tier 穿皮肤，不能重置为 tier 0。
             }
             catch (Exception e)
             {
@@ -160,15 +160,10 @@ public partial class LilyVisualsController : Node
 
         if (_player?.Creature?.IsDead == true) return;
 
-        // 换 skeleton_data_res 后 AnimationState 会重置，需要重新播 idle
-        try
+        // 只有实际换骨骼才重启动画；首次 tier 0 已由 Animator 启动，避免重复覆盖。
+        if (skeletonChanged)
         {
-            var animState = _spineSprite.Call("get_animation_state").As<GodotObject>();
-            animState?.Call("set_animation", "locomotion/idle", true, 0);
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] replay idle after tier switch failed: {e.Message}");
+            _creature?.SetAnimationTrigger("Idle");
         }
 
         // 首次设 tier（oldTier == -1）不算升级；只有在侵蚀度"往上走"时才播放爆气特效

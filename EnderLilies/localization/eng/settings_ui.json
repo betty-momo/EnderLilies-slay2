@@ -1,0 +1,31 @@
+{
+  "ENDERLILIES-PAGE.title": "Ender Lilies",
+  "ENDERLILIES-PAGE.display_name": "Ender Lilies",
+
+  "ENDERLILIES-AUDIO_AND_INPUT.title": "Audio & Input",
+  "ENDERLILIES-REPLACE_MUSIC.title": "Replace Lily Music",
+  "ENDERLILIES-REPLACE_MUSIC.hover.title": "Replace Lily Music",
+  "ENDERLILIES-REPLACE_MUSIC.hover.desc": "When enabled, uses Lily's custom battle music. When disabled, keeps the original music. Takes effect when entering rooms or combat.",
+  "ENDERLILIES-REPLACE_CURSOR.title": "Replace Mouse Cursor",
+  "ENDERLILIES-REPLACE_CURSOR.hover.title": "Replace Mouse Cursor",
+  "ENDERLILIES-REPLACE_CURSOR.hover.desc": "When enabled, uses Lily's custom cursor and stardust trail. Takes effect after entering the game.",
+
+  "ENDERLILIES-VISUAL_SETS.title": "Visual Sets",
+  "ENDERLILIES-VISUAL_SET.Lily": "Lily Default",
+  "ENDERLILIES-VISUAL_SET.Alternate": "Alternate Set",
+  "ENDERLILIES-CARD_ART_SET.title": "Card Art Set",
+  "ENDERLILIES-CARD_ART_SET.Lily": "Lily Default",
+  "ENDERLILIES-CARD_ART_SET.Alternate": "Alternate Set",
+  "ENDERLILIES-CARD_ART_SET.hover.title": "Card Art Set",
+  "ENDERLILIES-CARD_ART_SET.hover.desc": "Choose Lily's card portrait directory. Newly created cards use the selected set.",
+  "ENDERLILIES-CARD_FRAME_SET.title": "Card Frame Set",
+  "ENDERLILIES-CARD_FRAME_SET.Lily": "Lily Default",
+  "ENDERLILIES-CARD_FRAME_SET.Alternate": "Alternate Set",
+  "ENDERLILIES-CARD_FRAME_SET.hover.title": "Card Frame Set",
+  "ENDERLILIES-CARD_FRAME_SET.hover.desc": "Choose Lily's card frame assets. Newly created cards use the selected set.",
+  "ENDERLILIES-ENERGY_ORB_SET.title": "Energy Orb Set",
+  "ENDERLILIES-ENERGY_ORB_SET.Lily": "Lily Default",
+  "ENDERLILIES-ENERGY_ORB_SET.Alternate": "Alternate Set",
+  "ENDERLILIES-ENERGY_ORB_SET.hover.title": "Energy Orb Set",
+  "ENDERLILIES-ENERGY_ORB_SET.hover.desc": "Choose the HUD energy orb assets. Card energy icons always use Lily's flame icons. Takes effect the next time you enter combat."
+}
