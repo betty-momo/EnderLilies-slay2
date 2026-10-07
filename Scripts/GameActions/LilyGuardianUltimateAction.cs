@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using EnderLilies.Scripts.Managers;
 using EnderLilies.Scripts.Orbs;
@@ -9,8 +11,8 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 
 namespace EnderLilies.Scripts.GameActions;
 
@@ -19,6 +21,7 @@ public sealed class LilyGuardianUltimateAction : GameAction
     public Player Player { get; }
     public int OrbSlotIndex { get; }
     public ModelId ExpectedOrbModelId { get; }
+    public IReadOnlyList<uint> UltimateTargetIds { get; }
 
     public override ulong OwnerId => Player.NetId;
     public override GameActionType ActionType => GameActionType.CombatPlayPhaseOnly;
@@ -28,36 +31,88 @@ public sealed class LilyGuardianUltimateAction : GameAction
         Player = player;
         OrbSlotIndex = orbSlotIndex;
         ExpectedOrbModelId = GetOrbModelIdAtSlot(player, orbSlotIndex);
+        UltimateTargetIds = [];
     }
 
-    public LilyGuardianUltimateAction(Player player, int orbSlotIndex, ModelId expectedOrbModelId)
+    public LilyGuardianUltimateAction(
+        Player player,
+        int orbSlotIndex,
+        ModelId expectedOrbModelId,
+        IReadOnlyList<uint>? ultimateTargetIds = null)
     {
         Player = player;
         OrbSlotIndex = orbSlotIndex;
         ExpectedOrbModelId = expectedOrbModelId;
+        UltimateTargetIds = ultimateTargetIds?.ToArray() ?? [];
     }
 
     protected override async Task ExecuteAction()
     {
-        if (!CombatManager.Instance.IsInProgress || !CombatManager.Instance.IsPlayPhase) return;
-        if (!UltimateManager.IsFullFor(Player)) return;
-        if (Player.PlayerCombatState == null) return;
-        var combatState = Player.Creature.CombatState;
-        if (combatState == null) return;
-        if (OrbSlotIndex < 0 || OrbSlotIndex >= Player.PlayerCombatState.OrbQueue.Orbs.Count) return;
+        try
+        {
+            var context = new GameActionPlayerChoiceContext(this);
+            await ExecuteCore(Player, OrbSlotIndex, ExpectedOrbModelId, UltimateTargetIds, context);
+        }
+        finally
+        {
+            UltimateManager.ReleaseUltimateReservation(Player);
+        }
+    }
 
-        var orb = Player.PlayerCombatState.OrbQueue.Orbs[OrbSlotIndex];
-        if (orb is not CustomOrbModel) return;
-        if (ExpectedOrbModelId != ModelId.none && orb.Id != ExpectedOrbModelId) return;
+    public static async Task ExecuteCore(
+        Player player,
+        int orbSlotIndex,
+        ModelId expectedOrbModelId,
+        IReadOnlyList<uint> ultimateTargetIds,
+        GameActionPlayerChoiceContext context)
+    {
+        if (!CombatManager.Instance.IsInProgress || CombatManager.Instance.IsOverOrEnding)
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: combat not in progress (owner={player.NetId}, slot={orbSlotIndex}).");
+            return;
+        }
+        if (player.PlayerCombatState == null)
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: PlayerCombatState null (owner={player.NetId}, slot={orbSlotIndex}).");
+            return;
+        }
+        var combatState = player.Creature.CombatState;
+        if (combatState == null)
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: Creature.CombatState null (owner={player.NetId}, slot={orbSlotIndex}).");
+            return;
+        }
+        if (orbSlotIndex < 0 || orbSlotIndex >= player.PlayerCombatState.OrbQueue.Orbs.Count)
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: slot {orbSlotIndex} out of range (count={player.PlayerCombatState.OrbQueue.Orbs.Count}, owner={player.NetId}).");
+            return;
+        }
 
-        UltimateManager.ConsumeGauge(Player);
+        var orb = player.PlayerCombatState.OrbQueue.Orbs[orbSlotIndex];
+        if (orb is not AbstractGuardianOrb guardianOrb)
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: orb at slot {orbSlotIndex} is not a GuardianOrb (actual={orb?.GetType().Name ?? "null"}, owner={player.NetId}).");
+            return;
+        }
+        if (expectedOrbModelId != ModelId.none && orb.Id != expectedOrbModelId)
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: orb model mismatch at slot {orbSlotIndex} (expected={expectedOrbModelId}, actual={orb.Id}, owner={player.NetId}).");
+            return;
+        }
 
-        var context = new GameActionPlayerChoiceContext(this);
+        UltimateManager.RestorePersistedGauge(player);
+        if (!UltimateManager.IsFullFor(player))
+        {
+            Log.Warn($"[EnderLilies] GuardianUltimate skipped: gauge is no longer full (owner={player.NetId}, slot={orbSlotIndex}).");
+            return;
+        }
+        UltimateManager.ConsumeGauge(player);
+
         context.PushModel(orb);
         IEnumerable<Creature> targets;
         try
         {
-            targets = await orb.Evoke(context);
+            targets = await guardianOrb.EvokeUltimate(context, ultimateTargetIds);
             orb.InvokeExecutionFinished();
         }
         finally
@@ -70,11 +125,7 @@ public sealed class LilyGuardianUltimateAction : GameAction
 
     public override INetAction ToNetAction()
     {
-        return new NetLilyGuardianUltimateAction
-        {
-            orbSlotIndex = (uint)OrbSlotIndex,
-            modelId = ExpectedOrbModelId
-        };
+        throw new NotSupportedException("Use LilyGuardianUltimateNet.Request for synchronized guardian ultimates.");
     }
 
     public override string ToString()
@@ -87,33 +138,5 @@ public sealed class LilyGuardianUltimateAction : GameAction
         if (player.PlayerCombatState == null) return ModelId.none;
         if (orbSlotIndex < 0 || orbSlotIndex >= player.PlayerCombatState.OrbQueue.Orbs.Count) return ModelId.none;
         return player.PlayerCombatState.OrbQueue.Orbs[orbSlotIndex].Id;
-    }
-}
-
-public struct NetLilyGuardianUltimateAction : INetAction, IPacketSerializable
-{
-    public uint orbSlotIndex;
-    public ModelId modelId;
-
-    public GameAction ToGameAction(Player player)
-    {
-        return new LilyGuardianUltimateAction(player, (int)orbSlotIndex, modelId);
-    }
-
-    public void Serialize(PacketWriter writer)
-    {
-        writer.WriteUInt(orbSlotIndex, 4);
-        writer.WriteModelEntry(modelId);
-    }
-
-    public void Deserialize(PacketReader reader)
-    {
-        orbSlotIndex = reader.ReadUInt(4);
-        modelId = reader.ReadModelIdAssumingType<OrbModel>();
-    }
-
-    public override string ToString()
-    {
-        return $"NetLilyGuardianUltimateAction slot {orbSlotIndex} model {modelId}";
     }
 }

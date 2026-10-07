@@ -1,7 +1,7 @@
 [gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3]
 
-[ext_resource type="SpineAtlasResource" path="res://EnderLilies/spine/lily_erosion/p0003_Lily.atlas" id="1"]
-[ext_resource type="SpineSkeletonFileResource" path="res://EnderLilies/spine/lily_erosion/p0003_Lily.skel" id="2"]
+[ext_resource type="SpineAtlasResource" path="res://.godot/imported/p0003_Lily.atlas-9d0b2a1a1f6adca3d5f62e0221632bfa.spatlas" id="1"]
+[ext_resource type="SpineSkeletonFileResource" path="res://.godot/imported/p0003_Lily.skel-469d81482b432364d5f30a11c51323a2.spskel" id="2"]
 
 [resource]
 atlas_res = ExtResource("1")

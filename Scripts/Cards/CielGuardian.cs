@@ -1,52 +1,51 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Orbs;
 using EnderLilies.Scripts.Pools;
-using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// Ciel 守卫：1 费 / 罕见 / 技能 / 自身。
-/// 获得 Amount 层[gold]Ciel 装甲[/gold]（回合开始时获得等量格挡）。
-/// 升级：2 → 3。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 瑗垮埄浜氾細瀹堟姢鑰呭崱鐗屻€傛墦鍑哄悗鍦ㄥゥ涔夋Ы涓彫鍞よタ鍒╀簹瀹堟姢鑰呫€?/// 鍗囩骇锛氳鍔?+1锛堟瘡鍥炲悎缁欎簣鐨刐gold]瑕嗙敳[/gold]锛夛紝濂ヤ箟浼ゅ +2銆?/// </summary>
 public class CielGuardian : LilyCard
 {
-    public override bool CanBeSummoned => true;
+    public override bool IsGuardianCard => true;
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => new[]
+    {
+        CardKeyword.Exhaust
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new PowerVar<CielArmorPower>(2m)
+        new DynamicVar("Passive", 2m),
+        new DynamicVar("Evoke", 8m)
     };
 
-    public CielGuardian() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public CielGuardian() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.None)
     {
-    }
-
-    public override async Task OnSummonEffect(PlayerChoiceContext ctx)
-    {
-        if (base.Owner == null) return;
-        await OrbCmd.Channel<CielGuardianOrb>(ctx, base.Owner);
     }
 
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        int amount = base.DynamicVars["CielArmorPower"].IntValue;
-        if (amount <= 0) return;
+        if (base.Owner == null) return;
 
-        var creature = base.Owner.Creature;
-        await PowerCmd.Apply<CielArmorPower>(creature, amount, creature, this);
+        await GuardianSummonHelper.EnsureGuardianSlots(choiceContext, base.Owner);
+        var orb = (CielGuardianOrb)ModelDb.Orb<CielGuardianOrb>().ToMutable();
+        orb.PassiveAmount = base.DynamicVars["Passive"].IntValue;
+        orb.EvokeAmount = base.DynamicVars["Evoke"].IntValue;
+        await OrbCmd.Channel(choiceContext, orb, base.Owner);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["CielArmorPower"].UpgradeValueBy(1m);
+        base.DynamicVars["Passive"].UpgradeValueBy(1m);
+        base.DynamicVars["Evoke"].UpgradeValueBy(2m);
     }
 }

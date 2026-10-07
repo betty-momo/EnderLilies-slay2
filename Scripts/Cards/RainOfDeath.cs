@@ -1,5 +1,4 @@
-using System.Threading.Tasks;
-using BaseLib.Utils;
+﻿using System.Threading.Tasks;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -9,11 +8,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// 死亡之雨：3 费 / 稀有 / 能力 / 自身。
-/// 给自己施加[gold]死亡之雨[/gold]：每回合开始时所有生物获得最大生命值 10% 的[gold]污秽[/gold]。
-/// 升级：变为 2 费。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 姝讳骸涔嬮洦锛? 璐?/ 绋€鏈?/ 鑳藉姏 / 鑷韩銆?/// 缁欒嚜宸辨柦鍔燵gold]姝讳骸涔嬮洦[/gold]锛氭瘡鍥炲悎寮€濮嬫椂鎵€鏈夌敓鐗╄幏寰楁渶澶х敓鍛藉€?10% 鐨刐gold]姹＄Ы[/gold]銆?/// 鍗囩骇锛氬彉涓?2 璐广€?/// </summary>
 public class RainOfDeath : LilyCard
 {
     public RainOfDeath() : base(3, CardType.Power, CardRarity.Rare, TargetType.Self)

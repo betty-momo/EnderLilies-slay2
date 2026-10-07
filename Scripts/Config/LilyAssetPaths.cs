@@ -9,6 +9,8 @@ public static class LilyAssetPaths
     private const string CardPortraitFallback = Root + "/images/cards/LilyStrike.png";
     private const string EnergyCounterFallback = Root + "/scenes/lily_energy_counter.tscn";
 
+    public const string TransparentCardDecorationPath = Root + "/images/ui/transparent_card_decoration.tres";
+
     public static string CardPortrait(string cardName)
     {
         string fallback = $"{Root}/images/cards/{cardName}.png";
@@ -23,12 +25,7 @@ public static class LilyAssetPaths
 
     public static string CardFrame(CardType cardType)
     {
-        string fileName = cardType switch
-        {
-            CardType.Attack => "card_frame_attack.png",
-            CardType.Power => "card_frame_power.png",
-            _ => "card_frame_skill.png"
-        };
+        string fileName = CardFrameFileName(cardType);
 
         string fallback = $"{Root}/images/ui/{fileName}";
         string selected = LilyModConfig.CardFrameSet switch
@@ -41,15 +38,11 @@ public static class LilyAssetPaths
     }
 
     public static string TextEnergyIconPath => ResolveExisting(
-        LilyModConfig.EnergyOrbSet == LilyVisualSet.Alternate
-            ? $"{Root}/images/ui/energy_icons_alt/energy_icon.png"
-            : $"{Root}/images/ui/energy_icon.png",
-        $"{Root}/images/ui/energy_icon.png");
+        $"{Root}/images/ui/energy_icons_alt/energy_icon.png",
+        $"{Root}/images/ui/energy_icons_alt/energy_icon.png");
 
     public static string BigEnergyIconPath => ResolveExisting(
-        LilyModConfig.EnergyOrbSet == LilyVisualSet.Alternate
-            ? $"{Root}/images/ui/energy_icons_alt/energy_icon_big.png"
-            : $"{Root}/images/ui/energy_icon_big.png",
+        $"{Root}/images/ui/energy_icons_alt/energy_icon_big.png",
         $"{Root}/images/ui/energy_icon_big.png");
 
     public static string EnergyCounterPath => ResolveExisting(
@@ -59,13 +52,25 @@ public static class LilyAssetPaths
         EnergyCounterFallback);
 
     public static string EnergyOrbDirectory => LilyModConfig.EnergyOrbSet == LilyVisualSet.Alternate
-        && ResourceExists($"{Root}/images/ui/orb_alt/layer0.png")
+        && EnergyOrbSetExists($"{Root}/images/ui/orb_alt")
             ? $"{Root}/images/ui/orb_alt/"
             : $"{Root}/images/ui/orb/";
 
     public static string CursorPath => ResolveExisting(
         $"{Root}/images/ui/cursor.png",
         $"{Root}/images/ui/cursor.png");
+
+    public static string? DeckSortBarPath => ResolveOptional($"{Root}/images/ui/lily_deck_sorting_bar.png");
+
+    private static string CardFrameFileName(CardType cardType)
+    {
+        return cardType switch
+        {
+            CardType.Attack => "card_frame_attack.png",
+            CardType.Power => "card_frame_power.png",
+            _ => "card_frame_skill.png"
+        };
+    }
 
     private static string ResolveExisting(string selected, string fallback)
     {
@@ -77,6 +82,22 @@ public static class LilyAssetPaths
         if (ResourceExists(selected)) return selected;
         if (ResourceExists(fallback)) return fallback;
         return finalFallback;
+    }
+
+    private static string? ResolveOptional(string path)
+    {
+        return ResourceExists(path) ? path : null;
+    }
+
+    private static bool EnergyOrbSetExists(string directory)
+    {
+        if (!ResourceExists($"{directory}/vfx.png")) return false;
+        for (int i = 0; i <= 5; i++)
+        {
+            if (!ResourceExists($"{directory}/layer{i}.png")) return false;
+            if (i > 0 && !ResourceExists($"{directory}/layer{i}d.png")) return false;
+        }
+        return true;
     }
 
     private static bool ResourceExists(string path)

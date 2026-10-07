@@ -1,4 +1,6 @@
+using EnderLilies.Scripts;
 using EnderLilies.Scripts.Managers;
+using EnderLilies.Scripts.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,14 +19,12 @@ public static class UltimateChargeOnCardPlayedPatch
 {
     public static void Postfix(CombatState combatState, PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay?.Card?.Owner?.Character == null) return;
-        if (!IsLily(cardPlay.Card.Owner.Character.Id.Entry)) return;
+        LilyCombatMechanics.RestoreTemporaryCostReduction(cardPlay?.Card);
+
+        if (cardPlay?.Card?.Owner?.Character is not LilyCharacter) return;
 
         UltimateManager.AddGauge(cardPlay.Card.Owner, 1);
     }
-
-    private static bool IsLily(string? entry) =>
-        !string.IsNullOrEmpty(entry) && entry.Contains("LILY", System.StringComparison.OrdinalIgnoreCase);
 }
 
 // 注：奥义槽跨战斗保留（static 字段，一个进程内天然保留）。

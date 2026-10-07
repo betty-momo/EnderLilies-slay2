@@ -1,26 +1,41 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using BaseLib.Abstracts;
+using STS2RitsuLib.Scaffolding.Content;
+using EnderLilies.Scripts.Vfx;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EnderLilies.Scripts.Powers;
 
 /// <summary>
-/// 西方商人：Buff on 玩家。玩家回合结束时，连续 3 次对随机敌人造成 Amount 点伤害。
-/// （Amount = WesternMerchant 卡的 Damage 值，可被残渣增强。）
+/// 瑗挎柟鍟嗕汉锛欱uff on 鐜╁銆傜帺瀹跺洖鍚堢粨鏉熸椂锛岃繛缁?3 娆″闅忔満鏁屼汉閫犳垚 Amount 鐐逛激瀹炽€?/// 锛圓mount = WesternMerchant 鍗＄殑 Damage 鍊硷紝鍙娈嬫福澧炲己銆傦級
 /// </summary>
-public class WesternMerchantPower : CustomPowerModel
+public class WesternMerchantPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    public override string CustomIconPath => "res://EnderLilies/images/powers/western_merchant.png";
+    public override string CustomBigIconPath => "res://EnderLilies/images/powers/western_merchant.png";
 
-    public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        GuardianFormationManager.ShowWesternMerchant(base.Owner.Player);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        GuardianFormationManager.HideWesternMerchant(oldOwner.Player);
+        return Task.CompletedTask;
+    }
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != base.Owner.Side) return;
         if (base.Amount <= 0) return;
@@ -39,13 +54,13 @@ public class WesternMerchantPower : CustomPowerModel
             if (pick == null) continue;
 
             Flash();
+            GuardianFormationManager.PlayWesternMerchantAttack(player);
             await CreatureCmd.Damage(
                 choiceContext,
                 pick,
                 base.Amount,
                 ValueProp.Unblockable | ValueProp.Unpowered,
-                base.Owner,
-                null);
+                base.Owner);
         }
     }
 }

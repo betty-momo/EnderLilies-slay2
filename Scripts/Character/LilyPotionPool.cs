@@ -1,7 +1,8 @@
-using BaseLib.Abstracts;
+using STS2RitsuLib.Scaffolding.Content;
 
-namespace EnderLilis.Scripts.Character;
+namespace EnderLilies.Scripts.Pools;
 
-public class LilyPotionPool : CustomPotionPoolModel 
+public class LilyPotionPool : TypeListPotionPoolModel
 {
+    public override string EnergyColorName => "ender_lilies";
 }

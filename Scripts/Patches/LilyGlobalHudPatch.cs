@@ -1,9 +1,12 @@
 using System;
 using EnderLilies.Scripts.Managers;
+using EnderLilies.Scripts.Utils;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
 using MegaCrit.Sts2.Core.Runs;
 
 namespace EnderLilies.Scripts.Patches;
@@ -96,13 +99,31 @@ public static class LilyGlobalHudController
             GrowHorizontal = Control.GrowDirection.Begin,
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = Control.MouseFilterEnum.Ignore,
+            MouseFilter = Control.MouseFilterEnum.Pass,
         };
         label.AddThemeColorOverride("font_color", new Color(1f, 0.5f, 0.31f));
         label.AddThemeColorOverride("font_outline_color", new Color(0.2f, 0.1f, 0.05f));
         label.AddThemeConstantOverride("outline_size", 4);
         label.AddThemeFontSizeOverride("font_size", 28);
+        label.MouseEntered += ShowErosionTip;
+        label.MouseExited += HideErosionTip;
         return label;
+    }
+
+    private static void ShowErosionTip()
+    {
+        if (_label == null || !GodotObject.IsInstanceValid(_label)) return;
+        NHoverTipSet.Remove(_label);
+        NHoverTipSet.CreateAndShow(
+            _label,
+            LilyKeywordHoverTips.FromText("侵蚀"),
+            HoverTip.GetHoverTipAlignment(_label));
+    }
+
+    private static void HideErosionTip()
+    {
+        if (_label == null || !GodotObject.IsInstanceValid(_label)) return;
+        NHoverTipSet.Remove(_label);
     }
 
     private static void UpdateText()

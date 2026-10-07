@@ -1,5 +1,11 @@
 {
-  "ENDERLILIES-DULL_AMULET.title": "黯淡的护符",
-  "ENDERLILIES-DULL_AMULET.description": "每回合当你打出第一张牌时：\n打出[orange]攻击牌[/orange]：对所有敌人造成 {Damage:diff()} 点伤害。\n打出[blue]技能牌[/blue]：获得 {Block:diff()} 点格挡。\n打出[gold]能力牌[/gold]：获得 {ArtifactPower:diff()} 层人工制品。",
-  "ENDERLILIES-DULL_AMULET.flavor": "[sine][white]“虽然已经失去了光泽，但它曾属于某位深爱着这个世界的白巫女。”[/white][/sine]"
+  "ENDER_LILIES_RELIC_DULL_AMULET.title": "荒疫吊坠",
+  "ENDER_LILIES_RELIC_DULL_AMULET.description": "每当你造成未被格挡的伤害时，给予受伤目标[blue]1[/blue]层[gold]污秽[/gold]。\n回合结束时，每有1点剩余费用获得[blue]2[/blue]层[gold]残渣[/gold]。",
+  "ENDER_LILIES_RELIC_DULL_AMULET.flavor": "[sine]“即使过去数千年...心脏的荒疫仍如跗骨之疽一般附着在吊坠上，掩埋了净化的光芒。”[/sine]",
+  "ENDER_LILIES_RELIC_FULL_AMULET.title": "完满吊坠",
+  "ENDER_LILIES_RELIC_FULL_AMULET.description": "侵蚀已被彻底净化的证明。",
+  "ENDER_LILIES_RELIC_FULL_AMULET.flavor": "[sine][white]“荒疫散尽，净化的光芒终于重见天日——这是白巫女与守护者们一同走过旅途的证明。”[/white][/sine]",
+  "ENDER_LILIES_RELIC_PURE_AMULET.title": "纯净吊坠",
+  "ENDER_LILIES_RELIC_PURE_AMULET.description": "每当你成功防御敌人的攻击时，给予该敌人[blue]{BlockFilth}[/blue]层[gold]污秽[/gold]。\n每当你造成未被格挡的伤害时，给予受伤目标[blue]{DamageFilth}[/blue]层[gold]污秽[/gold]。\n每[blue]{ResidueInterval}[/blue]回合，你的[gold]残渣[/gold]不会在回合开始时消耗。",
+  "ENDER_LILIES_RELIC_PURE_AMULET.flavor": "[sine][white]“净化与时间的力量最终还是胜过了荒疫...但它不会消失，只是现在，它为你所用了。”[/white][/sine]"
 }

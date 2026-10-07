@@ -3,6 +3,8 @@ using EnderLilies.Scripts.Utils;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Events.Custom;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 
@@ -12,11 +14,11 @@ namespace EnderLilies.Scripts.Patches;
 // 商店 & 火堆 Spine 动画接管
 // ============================================================================
 //
-// BaseLib 3.0.6 auto-conversion 把 tscn 根 Node2D 整体包进 NMerchantCharacter
-// 作为子节点，导致节点树变成：
+// 自定义商店视觉会把 tscn 根 Node2D 包进 NMerchantCharacter 作为子节点，
+// 导致节点树变成：
 //   NMerchantCharacter → LilyMerchant(Node2D) → SpineSprite
-// BaseLib 的 PlayAnimation_Patch2 期望第一个子节点就是 SpineSprite，
-// 实际拿到 Node2D → MegaSpineBinding 构造器抛 InvalidOperationException。
+// 原版 PlayAnimation 侧的 MegaSpineBinding 路径可能拿到 Node2D 而不是 SpineSprite，
+// 因此这里对 Lily spine 自行播放动画。
 //
 // 修复策略：
 //   • PlayAnimation Prefix 返回 false 跳过原方法（阻止 MegaSpineBinding 崩溃），
@@ -32,7 +34,7 @@ public static class NMerchantCharacterAnimFallbackPatch
 {
     /// <summary>
     /// Prefix 返回 false 时 Harmony 跳过原方法 + 所有 Postfix，
-    /// 彻底避免 BaseLib PlayAnimation_Patch2 触发 MegaSpineBinding 崩溃。
+    /// 彻底避免错误的 MegaSpineBinding 路径触发崩溃。
     /// </summary>
     public static bool Prefix(NMerchantCharacter __instance, string anim, bool loop)
     {
@@ -41,18 +43,18 @@ public static class NMerchantCharacterAnimFallbackPatch
             return true; // 非莉莉角色，走原版逻辑
 
         // 映射原版动画名到 Lily spine 真实动画
-        string actualAnim = anim == "relaxed_loop" ? "EVENTS/sit_loop" : anim;
+        string actualAnim = MapLilyAnimation(anim);
 
         try
         {
             SpineHelper.SetupSkinIfNeeded(spine);
             var animState = spine.Call("get_animation_state").As<GodotObject>();
             animState?.Call("set_animation", actualAnim, loop, 0);
-            GD.Print($"[EnderLilies] Merchant PlayAnimation intercepted: {anim} → {actualAnim}");
+            GD.Print($"[EnderLilies] Merchant PlayAnimation intercepted: {anim} -> {actualAnim}");
         }
         catch (Exception e)
         {
-            GD.PrintErr($"[EnderLilies] Merchant PlayAnimation({anim}→{actualAnim}) failed: {e.Message}");
+            GD.PrintErr($"[EnderLilies] Merchant PlayAnimation({anim}->{actualAnim}) failed: {e.Message}");
         }
 
         return false; // 跳过原方法
@@ -63,16 +65,38 @@ public static class NMerchantCharacterAnimFallbackPatch
     {
         try
         {
+            var dataRes = spine.Get("skeleton_data_res").As<Resource>();
+            var path = dataRes?.ResourcePath;
+            if (path?.Contains("EnderLilies/spine/lily_spine_data.tres", StringComparison.OrdinalIgnoreCase) == true
+                || path?.Contains("EnderLilies/spine/lily_erosion/", StringComparison.OrdinalIgnoreCase) == true)
+            {
+                return true;
+            }
+
             var skeleton = spine.Call("get_skeleton").As<GodotObject>();
             var skeletonData = skeleton?.Call("get_data").As<GodotObject>();
-            var skin = skeletonData?.Call("find_skin", "p0001_Lily").As<GodotObject>();
-            return skin != null;
+            for (int i = 1; i <= 6; i++)
+            {
+                var skin = skeletonData?.Call("find_skin", $"p000{i}_Lily").As<GodotObject>();
+                if (skin != null) return true;
+            }
+            return false;
         }
         catch { return false; }
     }
 
+    internal static string MapLilyAnimation(string anim)
+    {
+        return anim switch
+        {
+            "relaxed_loop" => "EVENTS/sit_loop",
+            "die" => "REACTION/death",
+            _ => anim
+        };
+    }
+
     /// <summary>
-    /// BaseLib 3.0.6 auto-conversion 把 tscn 根 Node2D 作为子节点挂进 wrapper，
+    /// 自定义视觉链路把 tscn 根 Node2D 作为子节点挂进 wrapper，
     /// 所以 SpineSprite 不在直接子节点里。递归下钻最多 4 层。
     /// </summary>
     internal static Node2D? FindSpineSpriteRecursive(Node root, int depth)
@@ -97,24 +121,78 @@ public static class NMerchantCharacterAnimFallbackPatch
 [HarmonyPatch(typeof(NMerchantCharacter), "_Ready")]
 public static class NMerchantCharacterReadyPatch
 {
-    public static void Postfix(NMerchantCharacter __instance)
+    public static bool Prefix(NMerchantCharacter __instance)
     {
         try
         {
             var spine = NMerchantCharacterAnimFallbackPatch.FindSpineSpriteRecursive(__instance, depth: 0);
-            if (spine == null) return;
-            if (!NMerchantCharacterAnimFallbackPatch.IsLilySpine(spine)) return;
+            if (spine == null || !NMerchantCharacterAnimFallbackPatch.IsLilySpine(spine)) return true;
 
-            GD.Print($"[EnderLilies] Merchant _Ready Postfix: ensuring skin is set for '{__instance.Name}'.");
             SpineHelper.SetupSkinIfNeeded(spine);
-
             var animState = spine.Call("get_animation_state").As<GodotObject>();
             animState?.Call("set_animation", "EVENTS/sit_loop", true, 0);
+            GD.Print($"[EnderLilies] Merchant _Ready intercepted for Lily '{__instance.Name}'.");
+            return false;
         }
         catch (Exception e)
         {
-            GD.PrintErr($"[EnderLilies] Merchant _Ready postfix exception: {e.Message}\n{e.StackTrace}");
+            GD.PrintErr($"[EnderLilies] Merchant _Ready prefix exception: {e.Message}\n{e.StackTrace}");
+            return true;
         }
+    }
+}
+
+[HarmonyPatch(typeof(NFakeMerchant), "StartCharacterAnimation")]
+public static class NFakeMerchantLilyCharacterAnimPatch
+{
+    public static bool Prefix(NCreatureVisuals visuals)
+    {
+        if (visuals == null) return true;
+
+        var spine = TryGetCreatureVisualsSpine(visuals);
+
+        if (spine == null) return true;
+        if (!NMerchantCharacterAnimFallbackPatch.IsLilySpine(spine)) return true;
+
+        try
+        {
+            SpineHelper.SetupSkinIfNeeded(spine);
+            var animState = spine.Call("get_animation_state").As<GodotObject>();
+            animState?.Call("set_animation", "locomotion/idle", true, 0);
+            GD.Print("[EnderLilies] FakeMerchant Lily visual initialized with locomotion/idle.");
+        }
+        catch (Exception e)
+        {
+            GD.PrintErr($"[EnderLilies] FakeMerchant Lily animation fallback failed: {e.Message}");
+        }
+
+        return false;
+    }
+
+    private static Node2D? TryGetCreatureVisualsSpine(NCreatureVisuals visuals)
+    {
+        try
+        {
+            if (visuals.SpineBody?.BoundObject is Node2D spineBody)
+                return spineBody;
+        }
+        catch
+        {
+            // Fall through to node lookup below. Some visuals may not have run _Ready yet.
+        }
+
+        try
+        {
+            var spine = visuals.GetNodeOrNull<Node2D>("%Visuals");
+            if (spine != null && spine.HasMethod("get_skeleton"))
+                return spine;
+        }
+        catch
+        {
+            // Fall through to recursive lookup.
+        }
+
+        return NMerchantCharacterAnimFallbackPatch.FindSpineSpriteRecursive(visuals, depth: 0);
     }
 }
 

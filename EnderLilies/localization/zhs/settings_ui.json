@@ -1,4 +1,7 @@
 {
+  "ENDERLILIES-PAGE.title": "终焉之莉莉",
+  "ENDERLILIES-PAGE.display_name": "终焉之莉莉",
+
   "ENDERLILIES-AUDIO_AND_INPUT.title": "音频与输入",
   "ENDERLILIES-REPLACE_MUSIC.title": "替换莉莉音乐",
   "ENDERLILIES-REPLACE_MUSIC.hover.title": "替换莉莉音乐",
@@ -8,6 +11,8 @@
   "ENDERLILIES-REPLACE_CURSOR.hover.desc": "开启后，使用莉莉专属鼠标指针与星尘尾迹。进入游戏后生效。",
 
   "ENDERLILIES-VISUAL_SETS.title": "视觉套装",
+  "ENDERLILIES-VISUAL_SET.Lily": "莉莉默认",
+  "ENDERLILIES-VISUAL_SET.Alternate": "备用套装",
   "ENDERLILIES-CARD_ART_SET.title": "卡图套装",
   "ENDERLILIES-CARD_ART_SET.Lily": "莉莉默认",
   "ENDERLILIES-CARD_ART_SET.Alternate": "备用套装",
@@ -22,5 +27,5 @@
   "ENDERLILIES-ENERGY_ORB_SET.Lily": "莉莉默认",
   "ENDERLILIES-ENERGY_ORB_SET.Alternate": "备用套装",
   "ENDERLILIES-ENERGY_ORB_SET.hover.title": "能量球套装",
-  "ENDERLILIES-ENERGY_ORB_SET.hover.desc": "选择 HUD 能量球和卡牌能量图标资源。当前备用套装复制自默认资源，之后可直接替换图片。下次进入战斗时生效。"
+  "ENDERLILIES-ENERGY_ORB_SET.hover.desc": "选择 HUD 能量球资源。卡牌能量图标固定使用莉莉的火焰图标。下次进入战斗时生效。"
 }

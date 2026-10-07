@@ -104,6 +104,12 @@ public partial class LilyVisualsController : Node
 
     private void OnErosionChanged(int oldValue, int newValue)
     {
+        if (_player?.Creature?.IsDead == true)
+        {
+            _flowerBed?.SetRedCount(newValue / 10);
+            return;
+        }
+
         ApplyTier(ComputeTier(newValue));
         _flowerBed?.SetRedCount(newValue / 10);
     }
@@ -151,6 +157,8 @@ public partial class LilyVisualsController : Node
         int oldTier = _currentTier;
         _currentTier = tier;
         SpineHelper.SetSkinForTier(_spineSprite, tier);
+
+        if (_player?.Creature?.IsDead == true) return;
 
         // 换 skeleton_data_res 后 AnimationState 会重置，需要重新播 idle
         try
@@ -229,7 +237,7 @@ public partial class LilyVisualsController : Node
     /// <summary>
     /// 向下递归找带 <c>get_animation_state</c> 方法的 Node2D（即 spine-godot 的 SpineSprite）。
     /// 直接走 <c>NCreature.Visuals</c> 字段再向下找名为 "Visuals" 的节点也行，但用 HasMethod
-    /// 探测更稳：BaseLib auto-convert 后节点层级可能有变动。
+    /// 探测更稳：自定义视觉 wrapper 下的节点层级可能有变动。
     /// </summary>
     private static Node2D? FindSpineSprite(Node root)
     {

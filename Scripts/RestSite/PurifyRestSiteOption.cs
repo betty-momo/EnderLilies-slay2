@@ -7,6 +7,7 @@ using EnderLilies.Scripts.Relics;
 using EnderLilies.Scripts.Vfx;
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -14,17 +15,18 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 
 namespace EnderLilies.Scripts.RestSite;
 
 /// <summary>
-/// 火堆"净化"选项，对应一代 <c>PurifyOption</c> + <c>PurifyEffect</c>：
+/// 火堆"净化"选项：
 ///   - 可用条件：<see cref="ErosionManager.Erosion"/> ≥ 10
-///   - 选择后：<see cref="ErosionManager.ReduceErosion"/>(10)，并根据净化时的侵蚀档位给予奖励
+///   - 选择后：消耗当前**全部**侵蚀；按消耗前的侵蚀值落入的最高档位给予奖励（仅给一档）
 ///
-/// 一代五档奖励（按净化前的 erosion 判定）：
+/// 六档奖励（按消耗前的 erosion 判定，取最高匹配档）：
 ///   tier ≥ 60 → DullAmulet 替换为 FullAmulet
 ///   tier ≥ 50 → 获得一个随机 Uncommon 遗物
 ///   tier ≥ 40 → 变幻一张牌并升级
@@ -37,9 +39,28 @@ namespace EnderLilies.Scripts.RestSite;
 /// </summary>
 public class PurifyRestSiteOption : RestSiteOption
 {
+    internal const string IconPath = "res://EnderLilies/images/ui/rest_site/option_purify.png";
+
     private static readonly HashSet<ulong> KeepRestSiteOpenPlayers = new();
 
     public override string OptionId => "PURIFY";
+
+    public override IEnumerable<string> AssetPaths => new[] { IconPath };
+
+    public override LocString Description
+    {
+        get
+        {
+            int erosion = ErosionManager.GetErosion(base.Owner);
+            var description = new LocString("rest_site_ui", IsEnabled ? "OPTION_PURIFY.description" : "OPTION_PURIFY.descriptionDisabled");
+            description.Add("Erosion", erosion);
+            description.Add("MaxErosion", ErosionManager.MaxErosion);
+            description.Add("Effect", CreateCurrentEffectDescription(erosion));
+            return description;
+        }
+    }
+
+    public override bool IsEnabled => ErosionManager.GetErosion(base.Owner) >= 10;
 
     public PurifyRestSiteOption(Player owner) : base(owner)
     {
@@ -86,7 +107,8 @@ public class PurifyRestSiteOption : RestSiteOption
             await RewardHeal();
         }
 
-        ErosionManager.ReduceErosion(base.Owner, 10);
+        // 消耗当前全部侵蚀
+        ErosionManager.ReduceErosion(base.Owner, tier);
         MarkKeepRestSiteOpen(base.Owner);
         GD.Print($"[EnderLilies] Purify selected; tier={tier}, erosion -> {ErosionManager.GetErosion(base.Owner)}");
         return true;
@@ -100,6 +122,38 @@ public class PurifyRestSiteOption : RestSiteOption
     internal static bool ConsumeKeepRestSiteOpen(Player player)
     {
         return KeepRestSiteOpenPlayers.Remove(player.NetId);
+    }
+
+    /// <summary>
+    /// 新 run 开始时清空残留标记。某些时序下（联机另一端视角、火堆钩子未触发）
+    /// Mark 后可能没被 Consume，否则会跨 run 残留。由 <see cref="Patches.RunStartResetPatch"/> 调用。
+    /// </summary>
+    internal static void ResetKeepRestSiteOpen()
+    {
+        KeepRestSiteOpenPlayers.Clear();
+    }
+
+    private LocString CreateCurrentEffectDescription(int erosion)
+    {
+        var effect = new LocString("rest_site_ui", GetCurrentEffectKey(erosion));
+        effect.Add("Heal", GetHealAmount());
+        return effect;
+    }
+
+    private static string GetCurrentEffectKey(int erosion)
+    {
+        if (erosion >= 60) return "OPTION_PURIFY.currentEffect.fullAmulet";
+        if (erosion >= 50) return "OPTION_PURIFY.currentEffect.randomRelic";
+        if (erosion >= 40) return "OPTION_PURIFY.currentEffect.transformUpgrade";
+        if (erosion >= 30) return "OPTION_PURIFY.currentEffect.remove";
+        if (erosion >= 20) return "OPTION_PURIFY.currentEffect.upgrade";
+        if (erosion >= 10) return "OPTION_PURIFY.currentEffect.heal";
+        return "OPTION_PURIFY.currentEffect.none";
+    }
+
+    private decimal GetHealAmount()
+    {
+        return base.Owner.Creature.MaxHp * 0.25m;
     }
 
     public override async Task DoLocalPostSelectVfx(CancellationToken ct = default)
@@ -122,6 +176,15 @@ public class PurifyRestSiteOption : RestSiteOption
             // 没有 DullAmulet 也给一个 FullAmulet
             await RelicCmd.Obtain<FullAmulet>(base.Owner);
             GD.Print("[EnderLilies] FullAmulet obtained (DullAmulet not found)");
+        }
+
+        // 把当前奥义槽/侵蚀迁移到新吊坠，SL 持久化不断档。
+        // （侵蚀随后会被 OnSelect 的 ReduceErosion 清零并再次写回，这里写的是过渡值。）
+        var installed = base.Owner.GetRelic<FullAmulet>();
+        if (installed != null)
+        {
+            installed.SetSavedUltimateGauge(UltimateManager.GetGauge(base.Owner));
+            installed.SetSavedErosion(ErosionManager.GetErosion(base.Owner));
         }
     }
 
@@ -196,9 +259,28 @@ public class PurifyRestSiteOption : RestSiteOption
     private async Task RewardHeal()
     {
         int maxHp = base.Owner.Creature.MaxHp;
-        decimal healAmount = maxHp * 0.25m;
+        decimal healAmount = GetHealAmount();
         await CreatureCmd.Heal(base.Owner.Creature, healAmount);
         GD.Print($"[EnderLilies] Purify: healed {healAmount} (25% of {maxHp})");
+    }
+}
+
+[HarmonyPatch(typeof(RestSiteOption), "get_Icon")]
+public static class PurifyRestSiteIconPatch
+{
+    public static bool Prefix(RestSiteOption __instance, ref Texture2D __result)
+    {
+        if (__instance is not PurifyRestSiteOption) return true;
+
+        if (!ResourceLoader.Exists(PurifyRestSiteOption.IconPath))
+        {
+            GD.PrintErr($"[EnderLilies] Purify rest site icon missing: {PurifyRestSiteOption.IconPath}");
+            __result = null!;
+            return false;
+        }
+
+        __result = PreloadManager.Cache.GetTexture2D(PurifyRestSiteOption.IconPath);
+        return false;
     }
 }
 

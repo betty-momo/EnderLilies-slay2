@@ -12,16 +12,37 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="UltimateGauge" type="TextureRect" parent="."]
+[node name="UltimateGaugeLeft" type="TextureRect" parent="."]
 layout_mode = 1
-offset_left = -211.0
-offset_top = 516.0
-offset_right = 334.0
-offset_bottom = 1036.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -181.0
+offset_top = -470.0
+offset_right = 286.0
+offset_bottom = 117.0
+grow_vertical = 0
 mouse_filter = 2
 texture = ExtResource("2_gauge")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="UltimateGaugeRight" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 330.0
+offset_top = -260.0
+offset_right = 460.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("2_gauge")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
 
 [node name="ErosionLabel" type="Label" parent="."]
 layout_mode = 1
@@ -43,15 +64,19 @@ vertical_alignment = 1
 
 [node name="OrbSlotsContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
-offset_left = 314.0
-offset_top = 145.0
-offset_right = 814.0
-offset_bottom = 265.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -330.0
+offset_right = 280.0
+offset_bottom = -260.0
+grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 18
 
 [node name="OrbSlot1" type="TextureRect" parent="OrbSlotsContainer"]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("1_frame")
@@ -73,8 +98,29 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="KeyLabel" type="Label" parent="OrbSlotsContainer/OrbSlot1"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "F"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="OrbSlot2" type="TextureRect" parent="OrbSlotsContainer"]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("1_frame")
@@ -96,8 +142,29 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="KeyLabel" type="Label" parent="OrbSlotsContainer/OrbSlot2"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "G"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="OrbSlot3" type="TextureRect" parent="OrbSlotsContainer"]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("1_frame")
@@ -118,3 +185,177 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="OrbSlotsContainer/OrbSlot3"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "H"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OrbSlot4" type="TextureRect" parent="OrbSlotsContainer"]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="OrbSlotsContainer/OrbSlot4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="OrbSlotsContainer/OrbSlot4"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "F"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OrbSlot5" type="TextureRect" parent="OrbSlotsContainer"]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="OrbSlotsContainer/OrbSlot5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="OrbSlotsContainer/OrbSlot5"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "G"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OrbSlot6" type="TextureRect" parent="OrbSlotsContainer"]
+visible = false
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="OrbSlotsContainer/OrbSlot6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="OrbSlotsContainer/OrbSlot6"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "H"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="OrbPageLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 374.0
+offset_top = -321.0
+offset_right = 454.0
+offset_bottom = -281.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.78, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.08, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "J 1-3"
+vertical_alignment = 1

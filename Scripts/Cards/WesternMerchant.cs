@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,13 +10,6 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EnderLilies.Scripts.Cards;
 
-/// <summary>
-/// 西方商人：1 费 / 罕见 / 能力 / 自身 — 魂灵卡。
-/// 给自己施加 WesternMerchantPower：回合结束时 3 次随机敌人造成 Amount 点伤害，
-/// Amount = 本卡的 Damage（可被残渣提升）。
-/// 升级：+1 伤害。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
 public class WesternMerchant : LilyCard
 {
     public override bool HasSpiritTag => true;

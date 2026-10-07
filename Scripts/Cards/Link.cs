@@ -1,6 +1,6 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,37 +11,40 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EnderLilies.Scripts.Cards;
 
-/// <summary>
-/// 连携：1 费 / 普通 / 攻击 / 指定敌人
-/// 造成 9 伤害；若目标处于虚弱，则额外 +1 能量 +1 抽牌。升级：+3 伤害。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
 public class Link : LilyCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new DamageVar(9m, ValueProp.Move)
+        new DamageVar(8m, ValueProp.Move),
+        new DynamicVar("Energy", 1m),
+        new DynamicVar("Cards", 1m)
     };
 
     public Link() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
     }
 
+    protected override bool ShouldGlowGoldInternal =>
+        base.CombatState?.HittableEnemies.Any(e => e != null && e.IsAlive && e.HasPower<WeakPower>()) ?? false;
+
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (cardPlay.Target == null) return;
 
+        bool targetHadWeak = cardPlay.Target.HasPower<WeakPower>();
+
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        // 命中后目标仍然存活并带有虚弱 → 奖励能量与抽牌
-        if (cardPlay.Target.IsAlive && cardPlay.Target.HasPower<WeakPower>())
+        if (targetHadWeak)
         {
-            await PlayerCmd.GainEnergy(1, base.Owner);
-            await CardPileCmd.Draw(choiceContext, 1, base.Owner);
+            int energy = base.DynamicVars["Energy"].IntValue;
+            int cards = base.DynamicVars["Cards"].IntValue;
+            if (energy > 0) await PlayerCmd.GainEnergy(energy, base.Owner);
+            if (cards > 0) await CardPileCmd.Draw(choiceContext, cards, base.Owner);
         }
     }
 

@@ -14,9 +14,8 @@ namespace EnderLilies.Scripts.Patches;
 //
 // 背景：
 //   NRestSiteCharacter.Create 用 Instantiate<NRestSiteCharacter>() 实例化
-//   tscn 根节点，要求根就是 NRestSiteCharacter 类型。但 BaseLib 0.2.6 **没**
-//   给 NRestSiteCharacter 注册 node factory（只有 Control / NCreatureVisuals /
-//   NMerchantCharacter / NEnergyCounter），所以 mod 的 lily_rest_site.tscn
+//   tscn 根节点，要求根就是 NRestSiteCharacter 类型。当前自定义角色视觉注册
+//   不会把 lily_rest_site.tscn 的普通 Node2D 根自动转换成 NRestSiteCharacter，所以
 //   根节点只能是普通 Node2D —— Instantiate<NRestSiteCharacter>() 抛
 //   InvalidCastException（见 log line 483-488）。
 //
@@ -31,8 +30,8 @@ namespace EnderLilies.Scripts.Patches;
 //     6. 设置 Player / _characterIndex（原版也在 AddChild 前设好，不会触发 _Ready）
 //     7. tscn 根 QueueFree 释放
 //
-// 商店那边（NMerchantCharacter）不用包装，因为 BaseLib 已经给它注册了 factory，
-// BaseLib 内部会把根节点替换为 NMerchantCharacter 实例。
+// 商店那边（NMerchantCharacter）不用包装；当前商店视觉链路会得到可递归查找的
+// NMerchantCharacter 实例。
 // ============================================================================
 [HarmonyPatch(typeof(NRestSiteCharacter), nameof(NRestSiteCharacter.Create))]
 public static class NRestSiteCharacterCreatePatch
@@ -53,7 +52,7 @@ public static class NRestSiteCharacterCreatePatch
             var scene = PreloadManager.Cache.GetScene(player.Character.RestSiteAnimPath);
             var tscnRoot = scene.Instantiate(PackedScene.GenEditState.Disabled);
 
-            // 理想分支：BaseLib 若某天支持 NRestSiteCharacter factory，根就直接是它
+            // 理想分支：若资源根已经是 NRestSiteCharacter，直接补字段即可
             if (tscnRoot is NRestSiteCharacter direct)
             {
                 _playerProperty?.SetValue(direct, player);

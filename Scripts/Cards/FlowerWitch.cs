@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -12,12 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// 花之魔女：1 费 / 罕见 / 技能 / 自身 — [gold]魂灵[/gold]。
-/// 给自己施加 FlowerWitchPower：本回合每打出一张攻击，对所有敌人造成 Damage 伤害 + 获得 Residue 层[gold]残渣[/gold]。
-/// 升级：每次获得的残渣 1 → 2。
-/// 残渣只增强 Damage（攻击部分），不增强 Residue 数量。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 鑺变箣榄斿コ锛? 璐?/ 缃曡 / 鎶€鑳?/ 鑷韩 鈥?[gold]榄傜伒[/gold]銆?/// 缁欒嚜宸辨柦鍔?FlowerWitchPower锛氭湰鍥炲悎姣忔墦鍑轰竴寮犳敾鍑伙紝瀵规墍鏈夋晫浜洪€犳垚 Damage 浼ゅ + 鑾峰緱 Residue 灞俒gold]娈嬫福[/gold]銆?/// 鍗囩骇锛氭瘡娆¤幏寰楃殑娈嬫福 1 鈫?2銆?/// 娈嬫福鍙寮?Damage锛堟敾鍑婚儴鍒嗭級锛屼笉澧炲己 Residue 鏁伴噺銆?/// </summary>
 public class FlowerWitch : LilyCard
 {
     public override bool HasSpiritTag => true;
@@ -45,17 +39,14 @@ public class FlowerWitch : LilyCard
         }
     }
 
-    // 残渣只增强 Damage；不影响 Residue 层数
     protected override void OnApplyResidue(int amount)
     {
-        if (DynamicVars.TryGetValue("Damage", out var d))
-        {
-            d.BaseValue += amount;
-        }
+        ReinforceDynamicVar("Damage", amount);
+        ReinforceDynamicVar("Residue", amount);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["Residue"].UpgradeValueBy(1m);
+        base.EnergyCost.UpgradeBy(-1);
     }
 }

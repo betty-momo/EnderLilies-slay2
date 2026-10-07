@@ -1,62 +1,48 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Orbs;
 using EnderLilies.Scripts.Pools;
+using EnderLilies.Scripts.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Models;
 
 namespace EnderLilies.Scripts.Cards;
-
-/// <summary>
-/// 黑骑士：1 费 / 普通 / 攻击 / 指定敌人。
-/// 左键打出：对目标造成 Damage 伤害 Hits 次（默认 2×4 = 8 总伤害）。
-/// 右键召唤：消耗卡并给予主人 <see cref="BlackKnightSummonedPower"/>（每回合开始 +Damage Vigor）。
-/// 升级：2 → 3 伤害（3×4=12 总伤害，召唤层数同步 +1）。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
 public class BlackKnight : LilyCard
 {
-    public override bool CanBeSummoned => true;
+    public override bool IsGuardianCard => true;
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => new[]
+    {
+        CardKeyword.Exhaust
+    };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
-        new DamageVar(2m, ValueProp.Move),
-        new DynamicVar("Hits", 4m)
+        new DynamicVar("Passive", 2m),
+        new DynamicVar("Evoke", 18m)
     };
 
-    public BlackKnight() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+    public BlackKnight() : base(1, CardType.Skill, CardRarity.Common, TargetType.None)
     {
-    }
-
-    public override async Task OnSummonEffect(PlayerChoiceContext ctx)
-    {
-        if (base.Owner == null) return;
-        await OrbCmd.Channel<BlackKnightOrb>(ctx, base.Owner);
     }
 
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Target == null) return;
+        if (base.Owner == null) return;
 
-        int hits = base.DynamicVars["Hits"].IntValue;
-        for (int i = 0; i < hits; i++)
-        {
-            if (!cardPlay.Target.IsAlive) break;
-
-            await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
-                .FromCard(this)
-                .Targeting(cardPlay.Target)
-                .WithHitFx("vfx/vfx_attack_slash")
-                .Execute(choiceContext);
-        }
+        await GuardianSummonHelper.EnsureGuardianSlots(choiceContext, base.Owner);
+        var orb = (BlackKnightOrb)ModelDb.Orb<BlackKnightOrb>().ToMutable();
+        orb.PassiveAmount = base.DynamicVars["Passive"].IntValue;
+        orb.EvokeAmount = base.DynamicVars["Evoke"].IntValue;
+        await OrbCmd.Channel(choiceContext, orb, base.Owner);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(1m);
+        base.DynamicVars["Passive"].UpgradeValueBy(1m);
+        base.DynamicVars["Evoke"].UpgradeValueBy(4m);
     }
 }

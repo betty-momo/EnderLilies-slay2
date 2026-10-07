@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -10,12 +9,6 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EnderLilies.Scripts.Cards;
-
-/// <summary>
-/// 咏叹调：1 费 / 基础 / 技能 / 指定敌人
-/// 自获 6 点格挡，目标获得 1 层虚弱。升级：+2 格挡，+1 虚弱。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
 public class Aria : LilyCard
 {
     public override bool GainsBlock => true;

@@ -1,24 +1,23 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// 残骸裹身：2 费 / 普通 / 技能 / 自身。
-/// 获得 18 点格挡；往抽牌堆随机插入 1 张[gold]污染[/gold]。
-/// 升级：+3 格挡。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 娈嬮瑁硅韩锛? 璐?/ 鏅€?/ 鎶€鑳?/ 鑷韩銆?/// 鑾峰緱 18 鐐规牸鎸★紱寰€鎶界墝鍫嗛殢鏈烘彃鍏?1 寮燵gold]姹℃煋[/gold]銆?/// 鍗囩骇锛?3 鏍兼尅銆?/// </summary>
 public class RemainsWrap : LilyCard
 {
     public override bool GainsBlock => true;
+
+    protected override IEnumerable<IHoverTip> RelatedCardHoverTips =>
+        new[] { HoverTipFactory.FromCard<Contamination>() };
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
     {
@@ -31,10 +30,9 @@ public class RemainsWrap : LilyCard
 
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // 1. 获得大量格挡
+        // 1. 鑾峰緱澶ч噺鏍兼尅
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
 
-        // 2. 往抽牌堆随机插入一张污染
         var contam = base.CombatState!.CreateCard<Contamination>(base.Owner!);
         await CardPileCmd.AddGeneratedCardToCombat(contam, PileType.Draw, addedByPlayer: true, CardPilePosition.Random);
     }

@@ -1,9 +1,8 @@
-using BaseLib.Abstracts; // 必须引用这个，才能找到 CustomRelicPoolModel
+using STS2RitsuLib.Scaffolding.Content;
 
-namespace EnderLilis.Scripts.Character;
+namespace EnderLilies.Scripts.Pools;
 
-// 重点：必须继承 CustomRelicPoolModel
-public class LilyRelicPool : CustomRelicPoolModel 
+public class LilyRelicPool : TypeListRelicPoolModel
 {
-    // 暂时里面什么都不写也没关系，但这个“冒号”后缀必须有
+    public override string EnergyColorName => "ender_lilies";
 }

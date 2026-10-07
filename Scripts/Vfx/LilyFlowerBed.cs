@@ -22,6 +22,8 @@ namespace EnderLilies.Scripts.Vfx;
 
 public partial class LilyFlowerBed : Node2D
 {
+    private static readonly bool EnableDebugDump = false;
+
     // 一代 Lily.java initFlowerSystem 里的 6 朵花 (x, y, scale, foreground)
     // y 值沿用一代（向上为正），二代 Godot 坐标 y 向下为正，Initialize 里取反。
     //
@@ -77,6 +79,7 @@ public partial class LilyFlowerBed : Node2D
 
         foreach (var pos in FlowerLayout)
         {
+            int flowerIndex = _flowers.Count;
             // ZIndex 全部 = 0（不再区分前后景）：
             //   二代 Lily mesh 比 Bounds 宽得多（x=±210 还在 mesh 内），背景花 z=-2
             //   会被完全遮住。用 z=0 + scene tree 顺序让 6 朵都画在 Lily 之上：
@@ -87,13 +90,12 @@ public partial class LilyFlowerBed : Node2D
             float finalScale = pos.Scale * DataScaleCompensation;
             var flower = new LilyFlower
             {
-                Name = $"Flower_{_flowers.Count}",
+                Name = $"Flower_{flowerIndex}",
                 Position = new Vector2(pos.X, -pos.Y),  // 一代 y 向上 → 二代 y 向下（原始像素）
                 Scale = new Vector2(finalScale, finalScale),  // 0.6~1.2 × 0.5 = 0.3~0.6
                 ZIndex = 0,
-                // 每朵花随机 0 ~ 3 秒的 idle 起始偏移。open_idle 循环约 2-3 秒（Spine 数据决定），
-                // 3 秒上限能完全覆盖一个周期 → 6 朵花的飘动相位基本均匀散开，视觉上"各飘各的"。
-                IdleTimeOffset = (float)(GD.Randf() * 3.0),
+                // 6 朵花按顺序摊开相位，再给一点随机量，避免随机数聚在一起导致看起来没错峰。
+                IdleTimeOffset = flowerIndex * 0.5f + (float)(GD.Randf() * 0.18f),
             };
             AddChild(flower);
             flower.Initialize(whiteData, redData);
@@ -106,9 +108,12 @@ public partial class LilyFlowerBed : Node2D
 
         // Spine skeleton 初始化是异步的，CallDeferred 一帧可能 get_global_bounds 仍空。
         // 用 2 秒延迟 Timer 确保 skeleton 完成 first-pose 再 dump。
-        var timer = new Godot.Timer { WaitTime = 2.0, OneShot = true, Autostart = true };
-        AddChild(timer);
-        timer.Timeout += () => { DumpFlowerDebug(); timer.QueueFree(); };
+        if (EnableDebugDump)
+        {
+            var timer = new Godot.Timer { WaitTime = 2.0, OneShot = true, Autostart = true };
+            AddChild(timer);
+            timer.Timeout += () => { DumpFlowerDebug(); timer.QueueFree(); };
+        }
     }
 
     private void DumpFlowerDebug()
@@ -195,10 +200,14 @@ public partial class LilyFlowerBed : Node2D
 /// </summary>
 public partial class LilyFlower : Node2D
 {
+    private const float IdleDelayScale = 1.0f;
+    private const float IdleTimeScale = 1.6f;
+
     private Node2D? _whiteSprite;
     private Node2D? _redSprite;
     private bool _isRed;
     private bool _inTransition;
+    private int _idleRetryCount;
 
     /// <summary>
     /// 本朵花的 idle 动画起始时间偏移（秒），构造时由 <see cref="LilyFlowerBed"/> 传入。
@@ -245,80 +254,99 @@ public partial class LilyFlower : Node2D
 
     private void PlayIdleAnim()
     {
-        // 用 IdleTimeOffset 让每朵花从自己的时间点开始播 idle，产生错峰飘动的效果。
-        // spine-godot 的 set_animation 返回 SpineTrackEntry，把 track_time 直接改成偏移秒数即可。
-        PlayAnimAt(_whiteSprite, "open_idle", loop: true, startTime: IdleTimeOffset);
-        PlayAnimAt(_redSprite, "open_idle", loop: true, startTime: IdleTimeOffset);
+        var whiteReady = PlayAnim(_whiteSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
+        var redReady = PlayAnim(_redSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
+        if ((!whiteReady || !redReady) && _idleRetryCount++ < 10)
+        {
+            CallDeferred(nameof(PlayIdleAnim));
+            return;
+        }
+
+        if (whiteReady || redReady)
+        {
+            var timer = GetTree()?.CreateTimer(IdleTimeOffset * IdleDelayScale);
+            if (timer != null)
+            {
+                timer.Timeout += RestartIdleForPhaseOffset;
+            }
+        }
     }
 
-    private static void PlayAnim(Node2D? sprite, string animName, bool loop)
+    private void RestartIdleForPhaseOffset()
     {
-        if (sprite == null) return;
+        if (!IsInstanceValid(this)) return;
+        PlayAnim(_whiteSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
+        PlayAnim(_redSprite, "open_idle", loop: true, timeScale: IdleTimeScale);
+    }
+
+    private static bool PlayAnim(Node2D? sprite, string animName, bool loop, float timeScale = 1.0f)
+    {
+        if (!TryGetAnimationState(sprite, animName, out var animState)) return false;
         try
         {
-            var animState = sprite.Call("get_animation_state").As<GodotObject>();
             // spine-godot: set_animation(name, loop, track=0)
-            animState?.Call("set_animation", animName, loop, 0);
+            var trackEntry = animState!.Call("set_animation", animName, loop, 0).As<GodotObject>();
+            if (trackEntry != null && Math.Abs(timeScale - 1.0f) > 0.001f)
+            {
+                trackEntry.Call("set_time_scale", timeScale);
+            }
+            return true;
         }
         catch (Exception e)
         {
             GD.PrintErr($"[EnderLilies] LilyFlower.PlayAnim({animName}) failed: {e.Message}");
-        }
-    }
-
-    /// <summary>
-    /// 同 <see cref="PlayAnim"/>，但允许指定动画起始时间（秒）。用于花的错峰 idle。
-    /// <para>
-    /// 原方案用 <c>SpineTrackEntry.Set("track_time", offset)</c>，但 spine-godot
-    /// 的 C# 绑定里 TrackEntry 不一定暴露为 GodotObject 属性。
-    /// 改用 <c>AnimationState.update(offset)</c> + <c>Skeleton.update_world_transform()</c>
-    /// 直接推进动画时钟——这是 spine-runtime 公认的 seek 方式，兼容所有 spine-godot 版本。
-    /// </para>
-    /// </summary>
-    private static void PlayAnimAt(Node2D? sprite, string animName, bool loop, float startTime)
-    {
-        if (sprite == null) return;
-        try
-        {
-            var animState = sprite.Call("get_animation_state").As<GodotObject>();
-            if (animState == null) return;
-            animState.Call("set_animation", animName, loop, 0);
-
-            if (startTime > 0f)
-            {
-                // 推进 AnimationState 的内部时钟到 startTime 秒位置
-                animState.Call("update", (double)startTime);
-
-                // 让骨骼立即反映新位置（否则要等下一帧 _process 才会 apply）
-                var skeleton = sprite.Call("get_skeleton").As<GodotObject>();
-                if (skeleton != null)
-                {
-                    animState.Call("apply", skeleton);
-                    skeleton.Call("update_world_transform");
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            GD.PrintErr($"[EnderLilies] LilyFlower.PlayAnimAt({animName}, offset={startTime:F2}) failed: {e.Message}");
+            return false;
         }
     }
 
     /// <summary>
     /// 在已有动画结束后自动接播下一个（Spine 内建队列）。用于 close_to_open 播完 → open_idle loop。
     /// </summary>
-    private static void QueueAnim(Node2D? sprite, string animName, bool loop)
+    private static bool QueueAnim(Node2D? sprite, string animName, bool loop)
     {
-        if (sprite == null) return;
+        if (!TryGetAnimationState(sprite, animName, out var animState)) return false;
         try
         {
-            var animState = sprite.Call("get_animation_state").As<GodotObject>();
             // spine-godot: add_animation(name, delay=0, loop, track=0)
-            animState?.Call("add_animation", animName, 0.0f, loop, 0);
+            animState!.Call("add_animation", animName, 0.0f, loop, 0);
+            return true;
         }
         catch (Exception e)
         {
             GD.PrintErr($"[EnderLilies] LilyFlower.QueueAnim({animName}) failed: {e.Message}");
+            return false;
+        }
+    }
+
+    private static bool TryGetAnimationState(Node2D? sprite, string animName, out GodotObject? animState)
+    {
+        animState = null;
+        if (sprite == null || !IsInstanceValid(sprite)) return false;
+
+        try
+        {
+            var skeleton = sprite!.Call("get_skeleton").As<GodotObject>();
+            var data = skeleton?.Call("get_data").As<GodotObject>();
+            if (data == null || !HasAnimation(data, animName)) return false;
+
+            animState = sprite.Call("get_animation_state").As<GodotObject>();
+            return animState != null;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static bool HasAnimation(GodotObject skeletonData, string animName)
+    {
+        try
+        {
+            return skeletonData.Call("find_animation", animName).As<GodotObject>() != null;
+        }
+        catch
+        {
+            return false;
         }
     }
 
@@ -348,7 +376,14 @@ public partial class LilyFlower : Node2D
         var opening = _isRed ? _whiteSprite : _redSprite;
 
         // Stage 1: 当前花闭合（动画时长由 Spine 决定）
-        PlayAnim(closing, "open_to_close", loop: false);
+        if (!PlayAnim(closing, "open_to_close", loop: false))
+        {
+            _isRed = red;
+            _whiteSprite.Visible = !red;
+            _redSprite.Visible = red;
+            _inTransition = false;
+            return;
+        }
 
         // Stage 2: 监听 closing 的 animation_completed signal（OneShot：收到一次后自动解绑）
         // spine-godot animation_completed 回调参数: (SpineSprite, SpineAnimationState, SpineTrackEntry)

@@ -3,7 +3,7 @@
 [ext_resource type="SpineSkeletonDataResource" uid="uid://m2wsruda0qha" path="res://EnderLilies/spine/lily_spine_data.tres" id="2_spine"]
 
 [node name="LilyMerchant" type="Node2D"]
-scale = Vector2(1.25, 1.25)
+scale = Vector2(1.05, 1.05)
 
 [node name="SpineSprite" type="SpineSprite" parent="."]
 skeleton_data_res = ExtResource("2_spine")

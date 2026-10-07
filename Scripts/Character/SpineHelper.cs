@@ -12,33 +12,36 @@ public static class SpineHelper
 {
     private static HashSet<ulong> _initializedSpines = new HashSet<ulong>();
 
-    public static void PlayLilyAnim(Creature entity, string animName, bool loop = false, Creature? target = null)
+    public static void PlayLilyAnim(Creature entity, string animName, bool loop = false, Creature? target = null, bool returnToIdle = true)
     {
         if (entity == null) return;
+        if (entity.Player?.Character is not LilyCharacter) return;
 
-        var nRoom = NCombatRoom.Instance; 
+        var nRoom = NCombatRoom.Instance;
         var nCreature = nRoom?.GetCreatureNode(entity);
         var visualsNode = nCreature?.Visuals;
         if (visualsNode == null) return;
 
         Node2D? spineNode = FindNodeByName(visualsNode, "Visuals") as Node2D;
         if (spineNode == null) return;
+        if (!spineNode.HasMethod("get_animation_state")) return;
 
         SetupSkinIfNeeded(spineNode);
         FaceTargetIfNeeded(entity, spineNode, target);
 
         try 
         {
-            // 【关键保护】tier ≥ 1 换到 p0002..p0006.skel（一代 STS1 资源）后，动画集和二代原生的
-            // p0001_Lily.skel 不一致 —— 二代用的 "ATTACKS/attack_SP/..." / "EVENTS/event_pain" 等路径
-            // 在一代 skel 里都不存在。如果直接 set_animation 不存在的动画，spine-godot 会把所有 slot
-            // pose 清空 → Lily 模型直接消失。必须先 find_animation 验证。
             var skeleton = spineNode.Call("get_skeleton").As<GodotObject>();
             var skeletonData = skeleton?.Call("get_data").As<GodotObject>();
             if (skeletonData != null && !HasAnimation(skeletonData, animName))
             {
+                if (!returnToIdle && HasAnimation(skeletonData, "EVENTS/event_shock"))
+                {
+                    GD.Print($"[SpineHelper] Animation '{animName}' not in current skel; falling back to EVENTS/event_shock.");
+                    animName = "EVENTS/event_shock";
+                }
                 // 目标动画不存在 → 尝试 fallback 到 idle；连 idle 都没有就彻底 skip（保持当前 pose）
-                if (HasAnimation(skeletonData, "locomotion/idle"))
+                else if (HasAnimation(skeletonData, "locomotion/idle"))
                 {
                     GD.Print($"[SpineHelper] Animation '{animName}' not in current skel; falling back to locomotion/idle.");
                     animName = "locomotion/idle";
@@ -54,12 +57,8 @@ public static class SpineHelper
             var animState = spineNode.Call("get_animation_state").As<GodotObject>();
             if (animState != null) 
             {
-                // Spine-Godot API（Godot 4 / spine-godot plugin）:
-                //   set_animation(name: String, loop: bool, track_id: int = 0)
-                //   add_animation(name: String, delay: float, loop: bool, track_id: int = 0)
-                // 之前参数顺序反了 → Spine 把 0 当成 animation name → 报 "Can not find animation: 0"
                 animState.Call("set_animation", animName, loop, 0);
-                if (!loop && skeletonData != null && HasAnimation(skeletonData, "locomotion/idle")) 
+                if (returnToIdle && !loop && skeletonData != null && HasAnimation(skeletonData, "locomotion/idle")) 
                 {
                     animState.Call("add_animation", "locomotion/idle", 0.0f, true, 0);
                 }
@@ -85,7 +84,10 @@ public static class SpineHelper
         float magnitude = Math.Abs(spineNode.Scale.X);
         if (magnitude <= 0f) magnitude = 0.50f;
 
-        float sign = targetCenter.X >= sourceCenter.X ? -1f : 1f;
+        var dx = targetCenter.X - sourceCenter.X;
+        if (Math.Abs(dx) < 2f) return;
+
+        float sign = dx >= 0f ? -1f : 1f;
         spineNode.Scale = new Vector2(sign * magnitude, spineNode.Scale.Y);
         GuardianFormationManager.Get(entity.Player)?.RefreshFormation();
     }
@@ -94,16 +96,23 @@ public static class SpineHelper
     {
         try
         {
+            return creature.VfxSpawnPosition;
+        }
+        catch
+        {
+        }
+
+        try
+        {
             var rect = creature.Hitbox.GetGlobalRect();
             return rect.Position + rect.Size * 0.5f;
         }
         catch
         {
-            return creature.VfxSpawnPosition;
+            return creature.GlobalPosition;
         }
     }
 
-    /// <summary>spine-godot: SpineSkeletonData.find_animation(name) 返回 null/SpineAnimation。</summary>
     private static bool HasAnimation(GodotObject skeletonData, string animName)
     {
         try
@@ -133,6 +142,9 @@ public static class SpineHelper
         ulong id = spineNode.GetInstanceId();
         if (_initializedSpines.Contains(id)) return;
 
+        // 惰性清理：spineNode 被 free 后 InstanceId 不会自己从集合移除，
+        // 长 run / 多场战斗会缓慢累积。新增前先剔除已失效的 id。
+        _initializedSpines.RemoveWhere(existing => !GodotObject.IsInstanceIdValid(existing));
         _initializedSpines.Add(id);
 
         // 莉莉大小调整与翻转
@@ -142,25 +154,12 @@ public static class SpineHelper
         // 默认按 tier 0 装皮肤；侵蚀度变高时由 LilyVisualsController 调 SetSkinForTier 覆盖
         SetSkinForTier(spineNode, 0);
     }
-
-    /// <summary>
-    /// 清除 sprite 的"已初始化"缓存 —— 当 <c>skeleton_data_res</c> 被整体替换后（比如
-    /// 侵蚀度切换到更高 tier 加载了 p0002~p0006 的 skel），旧的 skeleton 被丢弃，
-    /// 必须让 <see cref="SetupSkinIfNeeded"/> 重跑以应用 Scale/Skin。
-    /// </summary>
+    
     public static void InvalidateSpineCache(Node2D spineNode)
     {
         _initializedSpines.Remove(spineNode.GetInstanceId());
     }
-
-    /// <summary>
-    /// 按侵蚀度 tier 应用莉莉皮肤。对应一代 Lily.java 的 changeLilyForm：
-    ///   tier 0 (侵蚀 0-9)  → p0001_Lily + _Meat_Head_0（头花分离，需要合并）
-    ///   tier 1-5 (侵蚀 10-59) → p000{tier+1}_Lily 单一皮肤（已包含头饰，不需合并）
-    ///
-    /// 注意：tier ≥ 1 时骨架可能是另一套 skel（p0002..p0006），调用前 LilyVisualsController
-    /// 会先把 <c>skeleton_data_res</c> 换成对应 tres。此方法只负责 find_skin + set_skin。
-    /// </summary>
+    
     public static void SetSkinForTier(Node2D spineNode, int tier)
     {
         try

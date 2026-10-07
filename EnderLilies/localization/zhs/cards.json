@@ -1,115 +1,271 @@
 {
-  "ENDERLILIES-LILY_STRIKE.title": "打击",
-  "ENDERLILIES-LILY_STRIKE.description": "造成{Damage:diff()}点伤害。",
+  "ENDER_LILIES_CARD_LILY_STRIKE.title": "打击",
+  "ENDER_LILIES_CARD_LILY_STRIKE.description": "造成{Damage:diff()}点伤害。",
 
-  "ENDERLILIES-LILY_DEFEND.title": "防御",
-  "ENDERLILIES-LILY_DEFEND.description": "获得{Block:diff()}点格挡。",
+  "ENDER_LILIES_CARD_LILY_DEFEND.title": "防御",
+  "ENDER_LILIES_CARD_LILY_DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。",
 
-  "ENDERLILIES-ARIA.title": "咏叹调",
-  "ENDERLILIES-ARIA.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n给予目标{WeakPower:diff()}层[gold]虚弱[/gold]。",
+  "ENDER_LILIES_CARD_ARIA.title": "咏叹调",
+  "ENDER_LILIES_CARD_ARIA.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n给予目标{WeakPower:diff()}层[gold]虚弱[/gold]。",
 
-  "ENDERLILIES-FINAL_STRIKE.title": "终焉一击",
-  "ENDERLILIES-FINAL_STRIKE.description": "[gold]魂灵[/gold]。\n本回合每打出一张[gold]攻击[/gold]牌，此牌耗能 [blue]-1[/blue]。\n造成{Damage:diff()}点伤害。",
+  "ENDER_LILIES_CARD_FINAL_STRIKE.title": "终焉一击",
+  "ENDER_LILIES_CARD_FINAL_STRIKE.description": "[gold]魂灵[/gold]。\n本回合每打出一张[gold]攻击[/gold]牌，此牌耗能-1。\n造成{Damage:diff()}点伤害。",
 
-  "ENDERLILIES-EGO.title": "本我",
-  "ENDERLILIES-EGO.description": "[gold]残渣[/gold]的强化效果改为[blue]手动选择[/blue]。",
+  "ENDER_LILIES_CARD_ELEGY.title": "悲歌",
+  "ENDER_LILIES_CARD_ELEGY.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n给予目标{FilthPower:diff()}层[gold]污秽[/gold]。",
 
-  "ENDERLILIES-ELEGY.title": "悲歌",
-  "ENDERLILIES-ELEGY.description": "获得 {Block:diff()} 点[gold]格挡[/gold]。\n给予目标 {FilthPower:diff()} 层[gold]污秽[/gold]。",
+  "ENDER_LILIES_CARD_LINK.title": "连携",
+  "ENDER_LILIES_CARD_LINK.description": "造成{Damage:diff()}点伤害。\n若目标拥有[gold]虚弱[/gold]，获得{Energy:diff()}点能量并抽{Cards:diff()}张牌。",
 
-  "ENDERLILIES-LINK.title": "连携",
-  "ENDERLILIES-LINK.description": "造成 {Damage:diff()} 点伤害。\n若目标拥有[gold]虚弱[/gold]，获得[blue]+1[/blue]能量并抽 [blue]1[/blue] 张牌。",
+  "ENDER_LILIES_CARD_MANEUVER.title": "周旋",
+  "ENDER_LILIES_CARD_MANEUVER.description": "给予目标{WeakPower:diff()}层[gold]虚弱[/gold]。\n本回合内，你每次对其造成[gold]未被格挡[/gold]的伤害，便获得该伤害一半的[gold]格挡[/gold]。}",
 
-  "ENDERLILIES-RESOLVE.title": "决心",
-  "ENDERLILIES-RESOLVE.description": "[gold]决心[/gold]。\n自身[gold]污秽[/gold]层数达到[gold]最大生命值[/gold]才会死亡。",
+  "ENDER_LILIES_CARD_HIDDEN_POWER.title": "隐秘之力",
+  "ENDER_LILIES_CARD_HIDDEN_POWER.description": "获得{Amount:diff()}层[gold]残渣[/gold]。\n随机强化牌组中的一张[gold]魂灵[/gold]牌。",
 
-  "ENDERLILIES-MANEUVER.title": "周旋",
-  "ENDERLILIES-MANEUVER.description": "给予目标 {WeakPower:diff()} 层[gold]虚弱[/gold]。\n本回合内每次对其造成伤害，获得其伤害一半的[gold]格挡[/gold]。",
+  "ENDER_LILIES_CARD_THINGS_ONCE_LOST.title": "曾经失去的东西",
+  "ENDER_LILIES_CARD_THINGS_ONCE_LOST.description": "失去所有[gold]残渣[/gold]，回复等量的生命值。",
 
-  "ENDERLILIES-HIDDEN_POWER.title": "隐秘之力",
-  "ENDERLILIES-HIDDEN_POWER.description": "获得 {Amount:diff()} 层[gold]残渣[/gold]。\n立即随机[blue]强化[/blue]牌组中的一张[gold]魂灵[/gold]卡。",
+  "ENDER_LILIES_CARD_FOUL_PHANTOM.title": "污秽的幻影",
+  "ENDER_LILIES_CARD_FOUL_PHANTOM.description": "获得{FilthPower:diff()}层[gold]污秽[/gold]。\n获得{Cards:diff()}层[gold]残渣[/gold]。\n获得{Energy:energyIcons()}并抽{Cards:diff()}张牌。",
 
-  "ENDERLILIES-THINGS_ONCE_LOST.title": "曾经失去的东西",
-  "ENDERLILIES-THINGS_ONCE_LOST.description": "[gold]消耗[/gold]全部[gold]残渣[/gold]，回复等量生命。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_HEADLESS_KNIGHT.title": "无头骑士",
+  "ENDER_LILIES_CARD_HEADLESS_KNIGHT.description": "对所有敌人造成{Damage:diff()}点伤害。\n每有一名意图为[gold]攻击[/gold]的敌人，获得{Block:diff()}点[gold]格挡[/gold]。",
 
-  "ENDERLILIES-FOUL_PHANTOM.title": "污秽的幻影",
-  "ENDERLILIES-FOUL_PHANTOM.description": "失去 {HpLoss:diff()} 点生命值。\n获得 {Cards:diff()} 层[gold]残渣[/gold]。\n获得 {Energy:energyIcons()} 并抽 {Cards:diff()} 张牌。",
+  "ENDER_LILIES_CARD_FADEN.title": "法藤",
+  "ENDER_LILIES_CARD_FADEN.description": "[gold]守护者[/gold]。\n召唤法藤。",
 
-  "ENDERLILIES-HEADLESS_KNIGHT.title": "无头骑士",
-  "ENDERLILIES-HEADLESS_KNIGHT.description": "获得 {Block:diff()} 点[gold]格挡[/gold]。\n若目标意图为[gold]攻击[/gold]，对其造成 {Damage:diff()} 点伤害。",
+  "ENDER_LILIES_CARD_FALLEN_ARCHER.title": "堕落的弓兵",
+  "ENDER_LILIES_CARD_FALLEN_ARCHER.description": "[gold]魂灵[/gold]。\n对所有敌人造成{Damage:diff()}点伤害{Repeat:diff()}次。",
 
-  "ENDERLILIES-FALLEN_ARCHER.title": "堕落的弓兵",
-  "ENDERLILIES-FALLEN_ARCHER.description": "[gold]魂灵[/gold]。\n对所有敌人造成 {Damage:diff()} 点伤害，重复 {Hits:diff()} 次。",
+  "ENDER_LILIES_CARD_HIDDEN_EXPERIMENT.title": "隐藏的实验体",
+  "ENDER_LILIES_CARD_HIDDEN_EXPERIMENT.description": "[gold]魂灵[/gold]。\n每当受到敌人的[gold]攻击[/gold]时，对攻击者造成{Damage:diff()}点伤害。",
 
-  "ENDERLILIES-HIDDEN_EXPERIMENT.title": "隐藏的实验体",
-  "ENDERLILIES-HIDDEN_EXPERIMENT.description": "[gold]魂灵[/gold]。\n受到攻击伤害时，对所有敌人造成当前[gold]残渣[/gold]数量 + {ExtraDamage:diff()} 点伤害。",
+  "ENDER_LILIES_CARD_WESTERN_MERCHANT.title": "西方商人",
+  "ENDER_LILIES_CARD_WESTERN_MERCHANT.description": "[gold]魂灵[/gold]。\n回合结束时，对一名随机敌人造成{Damage:diff()}点伤害，重复3次（每次重新随机）。",
 
-  "ENDERLILIES-WESTERN_MERCHANT.title": "西方商人",
-  "ENDERLILIES-WESTERN_MERCHANT.description": "[gold]魂灵[/gold]。\n回合结束时，随机对一名敌人造成 {Damage:diff()} 点伤害 3 次。",
+  "ENDER_LILIES_CARD_CONTAMINATION.title": "污染",
+  "ENDER_LILIES_CARD_CONTAMINATION.description": "进入手牌时，获得1层[gold]侵蚀[/gold]。\n回合结束时若仍在手牌，自身获得{SelfFilth:diff()}层[gold]污秽[/gold]。\n打出时，给予所有敌人{FilthPower:diff()}层[gold]污秽[/gold]。",
 
-  "ENDERLILIES-CONTAMINATION.title": "污染",
-  "ENDERLILIES-CONTAMINATION.description": "[gold]保留[/gold]。\n抽到时：获得 1 层[gold]侵蚀[/gold]。\n打出时：给所有敌人施加 {FilthPower:diff()} 层[gold]污秽[/gold]。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_CORROSION.title": "腐蚀",
+  "ENDER_LILIES_CARD_CORROSION.description": "对所有敌人造成等同于其[gold]污秽[/gold]层数的伤害。",
 
-  "ENDERLILIES-CORROSION.title": "腐蚀",
-  "ENDERLILIES-CORROSION.description": "对每个敌人造成等同于其[gold]污秽[/gold]层数的伤害。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_REMAINS_WRAP.title": "残骸裹身",
+  "ENDER_LILIES_CARD_REMAINS_WRAP.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n在你的抽牌堆中加入1张[gold]污染[/gold]。",
 
-  "ENDERLILIES-REMAINS_WRAP.title": "残骸裹身",
-  "ENDERLILIES-REMAINS_WRAP.description": "获得 {Block:diff()} 点[gold]格挡[/gold]。\n向你的抽牌堆随机位置加入 1 张[gold]污染[/gold]。",
+  "ENDER_LILIES_CARD_FALSE_DAWN.title": "虚假的黎明",
+  "ENDER_LILIES_CARD_FALSE_DAWN.description": "本回合受到攻击伤害时，改为获得等量层数的[gold]污秽[/gold]。",
 
-  "ENDERLILIES-FALSE_DAWN.title": "虚假的黎明",
-  "ENDERLILIES-FALSE_DAWN.description": "本回合受到攻击伤害时，改为获得等量层数的[gold]污秽[/gold]（等量回血）。",
+  "ENDER_LILIES_CARD_RAIN_OF_DEATH.title": "死亡之雨",
+  "ENDER_LILIES_CARD_RAIN_OF_DEATH.description": "每回合开始时，所有角色获得等同于其[gold]最大生命值[/gold]10%的[gold]污秽[/gold]，至多[blue]50[/blue]层（至少1层）。",
 
-  "ENDERLILIES-RAIN_OF_DEATH.title": "死亡之雨",
-  "ENDERLILIES-RAIN_OF_DEATH.description": "每回合开始时，所有角色获得等同于其[gold]最大生命值[/gold] 10% 的[gold]污秽[/gold]。",
+  "ENDER_LILIES_CARD_DRAGON_BREATH.title": "腐龙之息",
+  "ENDER_LILIES_CARD_DRAGON_BREATH.description": "给予{IfUpgraded:show:所有敌人|目标}等同于你本回合造成的[gold]未被格挡[/gold]伤害的[gold]污秽[/gold]。",
 
-  "ENDERLILIES-DRAGON_BREATH.title": "腐龙之息",
-  "ENDERLILIES-DRAGON_BREATH.description": "本回合内，敌人每受到一次未被[gold]格挡[/gold]的[gold]攻击[/gold]伤害，获得等量层数的[gold]污秽[/gold]。",
+  "ENDER_LILIES_CARD_WE.title": "我们",
+  "ENDER_LILIES_CARD_WE.description": "若自身有[gold]污秽[/gold]：清除自身所有[gold]污秽[/gold]。获得所清除层数1/5的[gold]侵蚀[/gold]。给予目标所清除层数×{Multiplier:diff()}的[gold]污秽[/gold]。",
 
-  "ENDERLILIES-WE.title": "我们",
-  "ENDERLILIES-WE.description": "清除自身[gold]污秽[/gold]。获得所清除层数 1/5 的[gold]侵蚀[/gold]。给予目标所清除层数 ×{Multiplier:diff()} 的[gold]污秽[/gold]。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_WITCH_BUBBLE.title": "魔女的泡沫",
+  "ENDER_LILIES_CARD_WITCH_BUBBLE.description": "获得{IntangiblePower:diff()}层[gold]无实体[/gold]。\n获得{DexterityPower:diff()}点[gold]敏捷[/gold]。",
 
-  "ENDERLILIES-WITCH_BUBBLE.title": "魔女的泡沫",
-  "ENDERLILIES-WITCH_BUBBLE.description": "获得 {IntangiblePower:diff()} 层[gold]无实体[/gold]。\n获得 {DexterityPower:diff()} 点[gold]敏捷[/gold]。",
+  "ENDER_LILIES_CARD_WITCH_WISDOM.title": "魔女的智慧",
+  "ENDER_LILIES_CARD_WITCH_WISDOM.description": "[gold]预见[/gold]{Cards:diff()}。\n抽{Draw:diff()}张牌。",
 
-  "ENDERLILIES-WITCH_WISDOM.title": "魔女的智慧",
-  "ENDERLILIES-WITCH_WISDOM.description": "抽 {Cards:diff()}+1 张牌（[gold]预见[/gold]效果暂以增加抽牌数替代）。",
+  "ENDER_LILIES_CARD_BLACK_WITCH_ELAINE.title": "黑色魔女伊莱恩",
+  "ENDER_LILIES_CARD_BLACK_WITCH_ELAINE.description": "[gold]守护者[/gold]。\n召唤伊莱恩到[gold]奥义槽[/gold]。\n伊莱恩每回合[gold]预见[/gold]{Scry:diff()}。",
 
-  "ENDERLILIES-BLACK_WITCH_ELAINE.title": "黑色魔女伊莱恩",
-  "ENDERLILIES-BLACK_WITCH_ELAINE.description": "[gold]魂灵[/gold]。\n抽牌直到抽牌堆顶不是[gold]魂灵[/gold]牌。每抽到一张，获得 1 层[gold]残渣[/gold]并造成 {Damage:diff()} 点伤害。",
+  "ENDER_LILIES_CARD_PRIESTESS_FORM.title": "巫女形态",
+  "ENDER_LILIES_CARD_PRIESTESS_FORM.description": "每当你打出[gold]魂灵[/gold]牌后，立即使用当前[gold]残渣[/gold]强化它。\n每当你打出非[gold]魂灵[/gold]牌后，将其本场战斗内升级，并{IfUpgraded:show:升级所有手牌|随机升级一张手牌}。",
 
-  "ENDERLILIES-FLOWER_WITCH.title": "花之魔女",
-  "ENDERLILIES-FLOWER_WITCH.description": "[gold]魂灵[/gold]。\n本回合内，每当你打出一张[gold]攻击[/gold]牌，对所有敌人造成 {Damage:diff()} 点伤害并获得 {Residue:diff()} 层[gold]残渣[/gold]。",
+  "ENDER_LILIES_CARD_FLOWER_WITCH.title": "花之魔女",
+  "ENDER_LILIES_CARD_FLOWER_WITCH.description": "[gold]魂灵[/gold]。\n本回合内，每当你打出一张[gold]攻击[/gold]牌，对所有敌人造成{Damage:diff()}点伤害并获得{Residue:diff()}层[gold]残渣[/gold]。",
 
-  "ENDERLILIES-MENTAL_PURIFICATION.title": "心灵净化",
-  "ENDERLILIES-MENTAL_PURIFICATION.description": "本回合内，造成的所有伤害提升 {Percent:diff()}%。",
+  "ENDER_LILIES_CARD_FLOWER_DANCE.title": "花中狂舞",
+  "ENDER_LILIES_CARD_FLOWER_DANCE.description": "[gold]魂灵[/gold]。\n造成{CurrentDamage:diff()}点伤害。本回合每打出一张[gold]攻击[/gold]牌，此伤害增加{Damage:diff()}点。\n获得未被格挡伤害一半的[gold]格挡[/gold]。",
 
-  "ENDERLILIES-MAD_KNIGHT_WOLF.title": "狂骑士之狼",
-  "ENDERLILIES-MAD_KNIGHT_WOLF.description": "[gold]魂灵[/gold]。\n造成 {Damage:diff()} × 本回合已打出的攻击牌数量 点伤害。实际未被格挡伤害的一半转化为[gold]格挡[/gold]。",
+  "ENDER_LILIES_CARD_MAD_KNIGHT_WOLF.title": "狂骑士狼",
+  "ENDER_LILIES_CARD_MAD_KNIGHT_WOLF.description": "[gold]守护者[/gold]。\n召唤狂骑士狼。",
 
-  "ENDERLILIES-SALVATION.title": "救赎",
-  "ENDERLILIES-SALVATION.description": "清除所有敌人的[gold]污秽[/gold]。对所有敌人造成等量于所清除层数的伤害，并获得等量[gold]格挡[/gold]。全局[gold]侵蚀度[/gold] +(所清除层数 / 5)。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_SALVATION.title": "救赎",
+  "ENDER_LILIES_CARD_SALVATION.description": "清除所有敌人身上的[gold]污秽[/gold]。\n对所有敌人造成等同于清除总层数的伤害，并获得等量[gold]格挡[/gold]。\n获得所清除层数1/5的[gold]侵蚀[/gold]。",
 
-  "ENDERLILIES-SECRET_EXECUTOR.title": "暗处的处刑者",
-  "ENDERLILIES-SECRET_EXECUTOR.description": "[gold]魂灵[/gold]。\n造成 {Damage:diff()} 点伤害，目标获得等量[gold]污秽[/gold]；随机强化手牌中一张其他[gold]魂灵[/gold]牌。",
+  "ENDER_LILIES_CARD_FILTH_EXTRACTION.title": "污秽萃取",
+  "ENDER_LILIES_CARD_FILTH_EXTRACTION.description": "目标每有[blue]5[/blue]层[gold]污秽[/gold]，获得{Energy:energyIcons()}。\n最多触发{IfUpgraded:show:[blue]3[/blue]|[blue]2[/blue]}次。",
 
-  "ENDERLILIES-MEMORY_APPEARANCE.title": "记忆的显现",
-  "ENDERLILIES-MEMORY_APPEARANCE.description": "弃掉所有手牌。从弃牌堆中选择 (所弃数量 + 1) 张返回手牌。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_BLIGHTED_BRAND.title": "秽痕扩散",
+  "ENDER_LILIES_CARD_BLIGHTED_BRAND.description": "消耗{Residue:diff()}层[gold]残渣[/gold]。\n所有敌人获得{WeakPower:diff()}层[gold]虚弱[/gold]和{VulnerablePower:diff()}层[gold]易伤[/gold]。",
 
-  "ENDERLILIES-GUARDIANS_ECHO.title": "守护者的回响",
-  "ENDERLILIES-GUARDIANS_ECHO.description": "对随机敌人造成 {Damage:diff()} 点伤害并施加 {VulnerablePower:diff()} 层[gold]易伤[/gold]，重复 2 次。",
+  "ENDER_LILIES_CARD_SECRET_EXECUTOR.title": "暗部的执行人",
+  "ENDER_LILIES_CARD_SECRET_EXECUTOR.description": "[gold]魂灵[/gold]。\n造成{Damage:diff()}点伤害。\n使用当前[gold]残渣[/gold]随机强化手牌中一张其他[gold]魂灵[/gold]牌。",
 
-  "ENDERLILIES-SOUL_EVOCATION.title": "唤魂",
-  "ENDERLILIES-SOUL_EVOCATION.description": "获得 {SoulEvocationPower:diff()} 层[gold]唤魂[/gold]。",
+  "ENDER_LILIES_CARD_MEMORY_APPEARANCE.title": "记忆中的样子",
+  "ENDER_LILIES_CARD_MEMORY_APPEARANCE.description": "丢弃所有手牌。\n从弃牌堆选择丢弃手牌数+1的卡牌加入手牌。",
+  "ENDER_LILIES_CARD_MEMORY_APPEARANCE.selectionScreenPrompt": "选择返回手牌的卡牌",
 
-  "ENDERLILIES-BLACK_KNIGHT.title": "黑骑士",
-  "ENDERLILIES-BLACK_KNIGHT.description": "对目标造成 {Damage:diff()}点伤害，重复{Hits}次。\n右键召唤",
+  "ENDER_LILIES_CARD_ANNIHILATION_STRIKE.title": "湮灭打击",
+  "ENDER_LILIES_CARD_ANNIHILATION_STRIKE.description": "对随机敌人造成{Damage:diff()}点伤害，重复{Repeat:diff()}次。\n每次命中的敌人获得{VulnerablePower:diff()}层[gold]易伤[/gold]。",
 
-  "ENDERLILIES-CIEL_GUARDIAN.title": "西丽德",
-  "ENDERLILIES-CIEL_GUARDIAN.description": "获得{CielArmorPower:diff()}层[gold]多层护甲[/gold]。\n右键召唤",
+  "ENDER_LILIES_CARD_SOUL_EVOCATION.title": "唤魂",
+  "ENDER_LILIES_CARD_SOUL_EVOCATION.description": "每当一张[gold]魂灵[/gold]牌被[gold]残渣[/gold]强化时，抽{SoulEvocationPower:diff()}张牌。",
 
-  "ENDERLILIES-CIEL_PROTECTION.title": "西丽德惩戒",
-  "ENDERLILIES-CIEL_PROTECTION.description": "每个意图攻击的敌人：获得 {Block:diff()}点[gold]格挡[/gold]和1层[gold]残渣[/gold]。存在非攻击意图敌人时：生成一张[gold]席尔处刑[/gold]到手牌。\n[gold]消耗[/gold]。",
+  "ENDER_LILIES_CARD_BLACK_KNIGHT.title": "黑骑士",
+  "ENDER_LILIES_CARD_BLACK_KNIGHT.description": "[gold]守护者[/gold]。\n召唤黑骑士。",
 
-  "ENDERLILIES-CIEL_PUNISHMENT.title": "西利亚守护",
-  "ENDERLILIES-CIEL_PUNISHMENT.description": "若有[gold]残渣[/gold]：随机强化手牌中一张[gold]魂灵[/gold]牌（不消耗残渣）并立即打出。若残渣少于2：生成一张[gold]席尔庇护[/gold]到手牌。\n[gold]消耗[/gold]。"
+  "ENDER_LILIES_CARD_CIEL_GUARDIAN.title": "西利亚",
+  "ENDER_LILIES_CARD_CIEL_GUARDIAN.description": "[gold]守护者[/gold]。\n召唤西利亚。",
+
+  "ENDER_LILIES_CARD_CIEL_PROTECTION.title": "西利亚的庇护",
+  "ENDER_LILIES_CARD_CIEL_PROTECTION.description": "{IfUpgraded:show:[gold]保留[/gold]。\n|}每有一名意图为[gold]攻击[/gold]的敌人，造成{Damage:diff()}点伤害并获得1层[gold]残渣[/gold]。若有敌人意图不为[gold]攻击[/gold]，将一张[gold]西利德的惩戒[/gold]加入手牌。\n[gold]消耗[/gold]。",
+
+  "ENDER_LILIES_CARD_CIEL_PUNISHMENT.title": "西利德的惩戒",
+  "ENDER_LILIES_CARD_CIEL_PUNISHMENT.description": "造成{Damage:diff()}点伤害。\n立即使用当前[gold]残渣[/gold]强化手牌中一张随机[gold]魂灵[/gold]卡牌并打出。若打出时[gold]残渣[/gold]数量少于2，将一张[gold]西利亚的庇护{IfUpgraded:show:+}[/gold]加入手牌。",
+
+  "ENDER_LILIES_CARD_RESTING_PLACE.title": "安息之所",
+  "ENDER_LILIES_CARD_RESTING_PLACE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n若自身没有[gold]污秽[/gold]，额外获得{ExtraBlock:diff()}点[gold]格挡[/gold]。",
+
+  "ENDER_LILIES_CARD_EROSION_ARMOR.title": "侵蚀之铠",
+  "ENDER_LILIES_CARD_EROSION_ARMOR.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n当前[gold]侵蚀[/gold]每{Divider:diff()}点，额外获得1点[gold]格挡[/gold]。",
+
+  "ENDER_LILIES_CARD_ABYSSAL_TOUCH.title": "深渊之触",
+  "ENDER_LILIES_CARD_ABYSSAL_TOUCH.description": "[gold]魂灵[/gold]。\n造成{Damage:diff()}点伤害。目标每有{FilthStep:diff()}层[gold]污秽[/gold]，额外造成{BonusDamage:diff()}点伤害。",
+
+  "ENDER_LILIES_CARD_ENCROACHING_SHADOW.title": "侵食之影",
+  "ENDER_LILIES_CARD_ENCROACHING_SHADOW.description": "每回合开始时，给予一名随机敌人{EncroachingShadowPower:diff()}层[gold]污秽[/gold]。",
+
+  "ENDER_LILIES_CARD_HOENIR.title": "深渊守卫海尼尔",
+  "ENDER_LILIES_CARD_HOENIR.description": "[gold]守护者[/gold]。\n召唤海尼尔。",
+  
+  "ENDER_LILIES_CARD_GERROD.title": "老战士格落特",
+  "ENDER_LILIES_CARD_GERROD.description": "[gold]守护者[/gold]。\n召唤格落特。",
+
+  "ENDER_LILIES_CARD_SIEGRID.title": "西丽德",
+  "ENDER_LILIES_CARD_SIEGRID.description": "[gold]守护者[/gold]。\n召唤西丽德。",
+  
+  "ENDER_LILIES_CARD_HOENIR_KNIFE.title": "飞刃",
+  "ENDER_LILIES_CARD_HOENIR_KNIFE.description": "造成{Damage:diff()}点伤害，重复{Repeat:diff()}次。",
+  
+  "ENDER_LILIES_CARD_HOENIR_KNIFE_PLUS.title": "飞刃++",
+  "ENDER_LILIES_CARD_HOENIR_KNIFE_PLUS.description": "造成{Damage:diff()}点伤害，重复{Repeat:diff()}次。\n抽{Cards:diff()}张牌。",
+
+  "ENDER_LILIES_CARD_SHADOW_TRACKER.title": "影之追迹者",
+  "ENDER_LILIES_CARD_SHADOW_TRACKER.description": "获得{Residue:diff()}层[gold]残渣[/gold]。\n造成{Damage:diff()}点伤害。\n若以此击杀敌人，则在本局游戏剩余的战斗中，此牌获得的[gold]残渣[/gold]永久增加{ResidueGrowth:diff()}层，伤害永久增加{DamageGrowth:diff()}点。",
+
+  "ENDER_LILIES_CARD_ENDER_TRUTH.title": "终焉之理",
+  "ENDER_LILIES_CARD_ENDER_TRUTH.description": "本场战斗中，你的[gold]魂灵[/gold]牌耗能-{EnderTruthPower:diff()}。\n自身获得{FilthPower:diff()}层[gold]污秽[/gold]。",
+
+  "ENDER_LILIES_CARD_SOUL_PRISON.title": "魂之牢狱",
+  "ENDER_LILIES_CARD_SOUL_PRISON.description": "有[gold]污秽[/gold]的敌人对你造成的攻击伤害降低{SoulPrisonPower:diff()}%。\n你的回合结束时，所有敌人获得{Filth:diff()}层[gold]污秽[/gold]。",
+
+  "ENDER_LILIES_CARD_RUIN_DECLARATION.title": "破灭的宣告",
+  "ENDER_LILIES_CARD_RUIN_DECLARATION.description": "本回合下一张攻击牌造成双倍伤害。",
+
+  "ENDER_LILIES_CARD_FINAL_JUDGMENT.title": "终末审判",
+  "ENDER_LILIES_CARD_FINAL_JUDGMENT.description": "[gold]魂灵[/gold]。\n造成{Damage:diff()}点伤害。若目标拥有[gold]污秽[/gold]，每有{FilthStep:diff()}层[gold]污秽[/gold]，追加攻击1次，至多{MaxHits:diff()}次。",
+
+  "ENDER_LILIES_CARD_GUARDIAN_AWAKENING.title": "守护者觉醒",
+  "ENDER_LILIES_CARD_GUARDIAN_AWAKENING.description": "每回合开始时，每有一个[gold]守护者[/gold]充能球，抽1张牌{IfUpgraded:show:。若你拥有[gold]守护者[/gold]充能球，额外获得1点能量}。",
+
+  "ENDER_LILIES_CARD_CHAIN_OF_SORCERY.title": "魔导锁链",
+  "ENDER_LILIES_CARD_CHAIN_OF_SORCERY.description": "从抽牌堆或弃牌堆选择1张[gold]魂灵[/gold]牌加入手牌，使其[gold]保留[/gold]。",
+  "ENDER_LILIES_CARD_CHAIN_OF_SORCERY.selectionScreenPrompt": "选择一张魂灵牌加入手牌",
+
+  "ENDER_LILIES_CARD_GUARDIAN_MEMORY.title": "守护者的记忆",
+  "ENDER_LILIES_CARD_GUARDIAN_MEMORY.description": "从消耗堆选择1张牌加入手牌。该牌本场战斗耗能-{CostReduction:diff()}。",
+  "ENDER_LILIES_CARD_GUARDIAN_MEMORY.selectionScreenPrompt": "选择一张牌返回手牌",
+
+  "ENDER_LILIES_CARD_LAST_GUARDIAN.title": "超限",
+  "ENDER_LILIES_CARD_LAST_GUARDIAN.description": "释放[gold]守护者[/gold]槽中最左侧的[gold]守护者[/gold]并触发其奥义1次。\n将该[gold]守护者[/gold]放入你的抽牌堆。",
+
+  "ENDER_LILIES_CARD_BLACK_TORRENT.title": "黑色激流",
+  "ENDER_LILIES_CARD_BLACK_TORRENT.description": "每当你给予敌人[gold]污秽[/gold]时，额外给予{BlackTorrentPower:diff()}层[gold]污秽[/gold]。",
+
+  "ENDER_LILIES_CARD_GUARDIAN_OATH.title": "誓约",
+  "ENDER_LILIES_CARD_GUARDIAN_OATH.description": "本场战斗中，你的[gold]守护者[/gold]牌不再[gold]消耗[/gold]。",
+
+  "ENDER_LILIES_CARD_WHITE_PRIESTESS_LEGACY.title": "白巫女的遗志",
+  "ENDER_LILIES_CARD_WHITE_PRIESTESS_LEGACY.description": "每当你给敌人累计施加{Threshold:diff()}层[gold]污秽[/gold]，抽{WhitePriestessLegacyPower:diff()}张牌。\n每当一张[gold]魂灵[/gold]牌被[gold]残渣[/gold]强化时，它在下次打出前耗能变为0。",
+
+  "ENDER_LILIES_CARD_RESONANCE.title": "共鸣",
+  "ENDER_LILIES_CARD_RESONANCE.description": "抽{Cards:diff()}张牌。若其为[gold]魂灵[/gold]牌，则在下次打出前耗能-{CostReduction:diff()}。",
+
+  "ENDER_LILIES_CARD_MEMORY_BLADE.title": "回忆之刃",
+  "ENDER_LILIES_CARD_MEMORY_BLADE.description": "造成等同于本场战斗已产生[gold]残渣[/gold]总量的伤害，最低为{CalculationBase:diff()}点。{InCombat:\n（造成{CalculatedDamage:diff()}点伤害）|}",
+
+  "ENDER_LILIES_CARD_RESPITE_SIGNAL.title": "安息地信标",
+  "ENDER_LILIES_CARD_RESPITE_SIGNAL.description": "目标队友每造成一次未被格挡的伤害，给予受伤目标{Filth:diff()}层[gold]污秽[/gold]。",
+
+  "ENDER_LILIES_CARD_TWIN_LOADOUT.title": "莉&莉",
+  "ENDER_LILIES_CARD_TWIN_LOADOUT.description": "将自身所有正面[gold]能力[/gold]添加给所有玩家。",
+
+  "ENDER_LILIES_CARD_COVER.title": "掩护",
+  "ENDER_LILIES_CARD_COVER.description": "抽{Cards:diff()}张牌。\n丢弃手中所有[gold]攻击[/gold]牌，每丢弃一张获得{Block:diff()}点[gold]格挡[/gold]。",
+
+  "ENDER_LILIES_CARD_PERFECT_GUARD.title": "完美格挡",
+  "ENDER_LILIES_CARD_PERFECT_GUARD.description": "敌方回合内，若敌人的[gold]攻击[/gold]恰好耗尽你的[gold]格挡[/gold]且你未失去生命，充满[gold]奥义槽[/gold]并获得{MaxHp:diff()}点[gold]最大生命值[/gold]。",
+
+  "ENDER_LILIES_CARD_EXECUTION_ECHO.title": "处决回响",
+  "ENDER_LILIES_CARD_EXECUTION_ECHO.description": "造成{Damage:diff()}点伤害。\n若击杀目标，对一名随机敌人造成本次斩杀造成的伤害。",
+
+  "ENDER_LILIES_CARD_CONTAMINATION_BURST.title": "污染爆发",
+  "ENDER_LILIES_CARD_CONTAMINATION_BURST.description": "将手牌中任意张非[gold]污染[/gold]牌变化为[gold]污染[/gold]并丢弃。\n每变化一张牌，对目标造成{Damage:diff()}点伤害并给予{FilthPower:diff()}层[gold]污秽[/gold]。",
+  "ENDER_LILIES_CARD_CONTAMINATION_BURST.selectionScreenPrompt": "选择要变化为污染的牌",
+
+  "ENDER_LILIES_CARD_SOUL_SEEKING_SLASH.title": "引魂斩",
+  "ENDER_LILIES_CARD_SOUL_SEEKING_SLASH.description": "造成{Damage:diff()}点伤害。\n丢弃至多{Discard:diff()}张牌。每以此丢弃1张牌，[gold]预见[/gold]{ScryPerCard:diff()}。\n被预见的[gold]魂灵[/gold]牌立刻使用当前[gold]残渣[/gold]强化。",
+
+  "ENDER_LILIES_CARD_GUARDIAN_CHIEF.title": "守护者之长",
+  "ENDER_LILIES_CARD_GUARDIAN_CHIEF.description": "[gold]魂灵[/gold]。\n回合结束时自动打出。\n对所有敌人造成{Damage:diff()}点伤害，重复{Repeat:diff()}次。",
+
+  "ENDER_LILIES_CARD_DUSKEN_WHISPER.title": "晦暗低语",
+  "ENDER_LILIES_CARD_DUSKEN_WHISPER.description": "随机给予一名敌人{FilthPower:diff()}层[gold]污秽[/gold]。\n抽{Cards:diff()}张牌。",
+
+  "ENDER_LILIES_CARD_GLIMMERING_ECHO.title": "灵光回响",
+  "ENDER_LILIES_CARD_GLIMMERING_ECHO.description": "[gold]魂灵[/gold]。\n[gold]预见[/gold]{Scry:diff()}。\n每有一张被预见的[gold]魂灵[/gold]牌，获得{Energy:energyIcons()}。",
+
+  "ENDER_LILIES_CARD_ECHOING_WARD.title": "残响庇护",
+  "ENDER_LILIES_CARD_ECHOING_WARD.description": "[gold]魂灵[/gold]。\n每当这张牌被丢弃时，获得{Block:diff()}点[gold]格挡[/gold]。",
+
+  "ENDER_LILIES_CARD_JULIUS.title": "尤利乌斯",
+  "ENDER_LILIES_CARD_JULIUS.description": "[gold]守护者[/gold]。\n召唤尤利乌斯。",
+
+  "ENDER_LILIES_CARD_PERFECT_CURTAIN_CALL.title": "完美谢幕",
+  "ENDER_LILIES_CARD_PERFECT_CURTAIN_CALL.description": "仅当这是你手牌中唯一的牌时才能打出。\n对所有敌人造成{Damage:diff()}点伤害。\n抽{Cards:diff()}张牌。",
+
+  "ENDER_LILIES_CARD_DIRGE.title": "悼亡诗",
+  "ENDER_LILIES_CARD_DIRGE.description": "每当一名敌人死亡时，获得等同于其最大生命值的[gold]格挡[/gold]。{IfUpgraded:show:\n给予所有敌人[blue]1[/blue]层[gold]虚弱[/gold]。}",
+
+  "ENDER_LILIES_CARD_FINAL_REFRAIN.title": "终曲",
+  "ENDER_LILIES_CARD_FINAL_REFRAIN.description": "丢弃所有手牌。\n抽X+{Draw:diff()}张牌，然后选择X{IfUpgraded:show:+1|}张牌打出。\n本回合不能打出其他牌。",
+  "ENDER_LILIES_CARD_FINAL_REFRAIN.selectionScreenPrompt": "选择要打出的牌",
+
+  "ENDER_LILIES_CARD_BELATED_EDGE.title": "迟来的锋芒",
+  "ENDER_LILIES_CARD_BELATED_EDGE.description": "造成{Damage:diff()}点伤害。若这张牌在你的上回合结束时位于手牌，改为造成{EmpoweredDamage:diff()}点伤害。",
+
+  "ENDER_LILIES_CARD_WISH_CONFLUENCE.title": "祈愿汇流",
+  "ENDER_LILIES_CARD_WISH_CONFLUENCE.description": "造成{Damage:diff()}点伤害X次。\n为[gold]奥义槽[/gold]额外充能X点。",
+
+  "ENDER_LILIES_CARD_UNCLEAN_RETURN.title": "不洁归土",
+  "ENDER_LILIES_CARD_UNCLEAN_RETURN.description": "造成{Damage:diff()}点伤害。\n丢弃手牌中任意张[gold]污染[/gold]。每丢弃1张[gold]污染[/gold]，获得{Energy:energyIcons()}并抽{Cards:diff()}张牌。",
+  "ENDER_LILIES_CARD_UNCLEAN_RETURN.selectionScreenPrompt": "选择要丢弃的污染牌",
+
+  "ENDER_LILIES_CARD_NO_LONGER_PURE.title": "不再洁白",
+  "ENDER_LILIES_CARD_NO_LONGER_PURE.description": "若自身有[gold]污秽[/gold]，此牌耗能为0。\n造成{Damage:diff()}点伤害。\n自身获得{FilthPower:diff()}层[gold]污秽[/gold]。",
+
+  "ENDER_LILIES_CARD_BORROWED_TECHNIQUE.title": "借来的技艺",
+  "ENDER_LILIES_CARD_BORROWED_TECHNIQUE.description": "每回合第一张生成到你手牌中的非[gold]状态[/gold]牌获得[gold]保留[/gold]。若它在生成的回合结束时仍在手牌，下一次打出前其耗能变为0。",
+
+  "ENDER_LILIES_CARD_SOUL_RESIDENCE.title": "灵魂驻留",
+  "ENDER_LILIES_CARD_SOUL_RESIDENCE.description": "每回合第一张被[gold]残渣[/gold]强化过的[gold]魂灵[/gold]牌打出后，将其放回手牌。",
+
+  "ENDER_LILIES_CARD_LAST_PURE_WHITE.title": "最后的纯白",
+  "ENDER_LILIES_CARD_LAST_PURE_WHITE.description": "造成{Damage:diff()}点伤害。若你的[gold]侵蚀[/gold]少于{ErosionThreshold:diff()}点，改为造成3倍伤害并获得{ErosionGain:diff()}点[gold]侵蚀[/gold]。",
+
+  "ENDER_LILIES_CARD_FILTH_HOMECOMING.title": "污秽归巢",
+  "ENDER_LILIES_CARD_FILTH_HOMECOMING.description": "将其他敌人的全部[gold]污秽[/gold]转移给目标。\n造成{Damage:diff()}点伤害。",
+
+  "ENDER_LILIES_CARD_LINKED_WILLS.title": "遗志相连",
+  "ENDER_LILIES_CARD_LINKED_WILLS.description": "每当一名[gold]守护者[/gold]释放[gold]奥义[/gold]时，其他[gold]守护者[/gold]各触发一次被动。\n此效果不会递归触发。",
+
+  "ENDER_LILIES_CARD_INTERWOVEN_HYMN.title": "交织的祷歌",
+  "ENDER_LILIES_CARD_INTERWOVEN_HYMN.description": "每回合第一次打出[gold]攻击[/gold]牌后，本回合下一张[gold]技能[/gold]牌耗能降低1。\n每回合第一次打出[gold]技能[/gold]牌后，本回合下一张[gold]攻击[/gold]牌耗能降低1。"
 }

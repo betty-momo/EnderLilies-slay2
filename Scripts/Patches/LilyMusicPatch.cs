@@ -5,7 +5,9 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Nodes.Audio;
+using MegaCrit.Sts2.Core.Nodes.Screens.Settings;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
 
 namespace EnderLilies.Scripts.Patches;
 
@@ -43,7 +45,7 @@ public static class LilyMusicControllerAttachPatch
             if (runState == null) return;
             if (LocalContext.GetMe(runState)?.Character is not LilyCharacter) return;
             if (!LilyModConfig.ReplaceMusic) return;
-            LilyMusicController.Attach(__instance);
+            LilyMusicController.Attach(__instance, runState);
         }
         catch (Exception e)
         {
@@ -61,6 +63,96 @@ public static class LilyMusicControllerDetachPatch
     }
 }
 
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.UpdateMusic))]
+public static class LilyMusicUpdateMusicPatch
+{
+    public static bool Prefix(NRunMusicController __instance)
+    {
+        return LilyMusicController.AllowRunMusic(__instance);
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.PlayCustomMusic))]
+public static class LilyMusicPlayCustomMusicPatch
+{
+    public static bool Prefix(NRunMusicController __instance)
+    {
+        return LilyMusicController.AllowRunMusic(__instance);
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.StopCustomMusic))]
+public static class LilyMusicStopCustomMusicPatch
+{
+    public static bool Prefix(NRunMusicController __instance)
+    {
+        return LilyMusicController.AllowRunMusic(__instance);
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.UpdateTrack), new Type[] { })]
+public static class LilyMusicUpdateTrackPatch
+{
+    public static bool Prefix()
+    {
+        return !LilyMusicController.ShouldReplaceRunMusic;
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.UpdateMusicParameter))]
+public static class LilyMusicUpdateMusicParameterPatch
+{
+    public static bool Prefix()
+    {
+        return !LilyMusicController.ShouldReplaceRunMusic;
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.ToggleMerchantTrack))]
+public static class LilyMusicToggleMerchantTrackPatch
+{
+    public static bool Prefix()
+    {
+        return !LilyMusicController.ShouldReplaceRunMusic;
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.TriggerEliteSecondPhase))]
+public static class LilyMusicEliteSecondPhasePatch
+{
+    public static bool Prefix()
+    {
+        return !LilyMusicController.ShouldReplaceRunMusic;
+    }
+}
+
+[HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.TriggerCampfireGoingOut))]
+public static class LilyMusicCampfireGoingOutPatch
+{
+    public static bool Prefix()
+    {
+        return !LilyMusicController.ShouldReplaceRunMusic;
+    }
+}
+
+[HarmonyPatch(typeof(NBgmVolumeSlider), "OnValueChanged")]
+public static class LilyMusicBgmVolumePatch
+{
+    public static void Postfix()
+    {
+        LilyMusicController.RefreshVolume();
+    }
+}
+
+[HarmonyPatch(typeof(NMasterVolumeSlider), "OnValueChanged")]
+public static class LilyMusicMasterVolumePatch
+{
+    public static void Postfix()
+    {
+        LilyMusicController.RefreshVolume();
+    }
+}
+
 /// <summary>
 /// Lily 专属 BGM 播放控制器。绕开游戏的 FMOD 系统，自己用一个 AudioStreamPlayer
 /// 播 <c>res://EnderLilies/audio/music/Lily_StageN.ogg</c>；根据
@@ -69,22 +161,56 @@ public static class LilyMusicControllerDetachPatch
 public static class LilyMusicController
 {
     private static AudioStreamPlayer? _player;
+    private static IRunState? _runState;
     private static int _currentStage = -1;
     private static Action<int, int>? _erosionListener;
+    private static bool _stoppingOriginal;
 
     private const string MusicDir = "res://EnderLilies/audio/music";
+    private const float BaseVolumeLinear = 0.56234133f; // -5 dB, matching the old fixed VolumeDb.
 
-    public static void Attach(NRunMusicController host)
+    public static bool ShouldReplaceRunMusic
     {
-        if (_player != null) return; // 幂等
+        get
+        {
+            if (!LilyModConfig.ReplaceMusic || _runState == null) return false;
+
+            try
+            {
+                return LocalContext.GetMe(_runState)?.Character is LilyCharacter;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
+
+    public static bool AllowRunMusic(NRunMusicController host)
+    {
+        if (!ShouldReplaceRunMusic) return true;
+        StopOriginal(host);
+        return false;
+    }
+
+    public static void Attach(NRunMusicController host, IRunState runState)
+    {
+        _runState = runState;
+        if (_player != null && GodotObject.IsInstanceValid(_player))
+        {
+            RefreshVolume();
+            RefreshStage();
+            StopOriginal(host);
+            return;
+        }
 
         _player = new AudioStreamPlayer
         {
             Name = "LilyBgmPlayer",
-            VolumeDb = -5f,
             Bus = "Master"
         };
         host.AddChild(_player);
+        RefreshVolume();
 
         // 初始播放 + 监听侵蚀变化
         RefreshStage();
@@ -95,7 +221,7 @@ public static class LilyMusicController
         // 游戏会一片安静——此时用户可以删除 Patch 或把 _muteOriginal 改成 false。
         if (LilyModConfig.ReplaceMusic && _muteOriginal)
         {
-            try { host.StopMusic(); } catch { /* ignore */ }
+            StopOriginal(host);
         }
 
         GD.Print("[EnderLilies] LilyMusicController attached.");
@@ -109,6 +235,7 @@ public static class LilyMusicController
             _erosionListener = null;
         }
         _currentStage = -1;
+        _runState = null;
         if (_player != null && GodotObject.IsInstanceValid(_player))
         {
             _player.Stop();
@@ -119,6 +246,15 @@ public static class LilyMusicController
 
     // 若你暂时不想停原 BGM（比如 ogg 还没放进来），把这个改成 false
     private const bool _muteOriginal = true;
+
+    public static void RefreshVolume()
+    {
+        if (_player == null || !GodotObject.IsInstanceValid(_player)) return;
+
+        float bgm = Mathf.Clamp(SaveManager.Instance.SettingsSave.VolumeBgm, 0f, 1f);
+        float master = Mathf.Clamp(SaveManager.Instance.SettingsSave.VolumeMaster, 0f, 1f);
+        _player.VolumeLinear = BaseVolumeLinear * Mathf.Pow(bgm, 2f) * Mathf.Pow(master, 2f);
+    }
 
     private static void RefreshStage()
     {
@@ -154,5 +290,24 @@ public static class LilyMusicController
         string path = $"{MusicDir}/Lily_Stage{stage}.ogg";
         if (!ResourceLoader.Exists(path)) return null;
         return ResourceLoader.Load<AudioStream>(path, null, ResourceLoader.CacheMode.Reuse);
+    }
+
+    private static void StopOriginal(NRunMusicController? host)
+    {
+        if (!_muteOriginal || host == null || _stoppingOriginal) return;
+
+        try
+        {
+            _stoppingOriginal = true;
+            host.StopMusic();
+        }
+        catch (Exception e)
+        {
+            GD.PrintErr($"[EnderLilies] Failed to stop original music: {e.Message}");
+        }
+        finally
+        {
+            _stoppingOriginal = false;
+        }
     }
 }

@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,10 +11,9 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace EnderLilies.Scripts.Cards;
 
-[Pool(typeof(LilyCardPool))] // 记得换成你自己的莉莉卡池
 public class LilyDefend : LilyCard
 {
-    // 告诉引擎这是张防御牌
+    // 鍛婅瘔寮曟搸杩欐槸寮犻槻寰＄墝
     public override bool GainsBlock => true;
 
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Defend };
@@ -25,10 +23,10 @@ public class LilyDefend : LilyCard
     {
     }
 
-    // 实现基类要求的 OnPlayEffect
+    // 瀹炵幇鍩虹被瑕佹眰鐨?OnPlayEffect
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // 调用官方防御逻辑：给主人加格挡
+        // 璋冪敤瀹樻柟闃插尽閫昏緫锛氱粰涓讳汉鍔犳牸鎸?
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
     }
 

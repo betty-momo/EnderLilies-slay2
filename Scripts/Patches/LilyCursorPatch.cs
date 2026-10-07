@@ -9,32 +9,6 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace EnderLilies.Scripts.Patches;
 
-// ============================================================================
-// Lily 专属鼠标 + 星尘粒子尾迹（对应一代 LilyCursorPatch + LilyCursorTrail）
-// ============================================================================
-//
-// 一代（LibGDX）逻辑：
-//   游戏本来就没有系统 cursor，每帧在 GameCursor.render 里自己画光标贴图。
-//   一代 patch GameCursor.update/render，加上粒子 + 换 cursor.png。永不失效。
-//
-// 二代（Godot 4）的坑：
-//   Godot 默认用 OS cursor + Control.MouseDefaultCursorShape 自动切 CursorShape，
-//   任何代码都可以调 Input.SetCustomMouseCursor(null, ...) 把 cursor 重置。
-//   所以"只替换一次 OS cursor"的方案会被反复打断（点按钮 / 切场景 / UI 动画都可能）。
-//
-// 解决：一劳永逸，跟一代一模一样的思路 —— "自己画 cursor"。
-//   1. Input.MouseMode = Hidden  → 系统 cursor 完全消失，**任何代码都无法 reset
-//      一个不存在的东西**。
-//   2. LilyCursorOverlay 每帧在 CanvasLayer 上画 cursor.png 到鼠标位置。
-//      这是"游戏自己画"的等价实现。
-//   3. 粒子尾迹跟一代一样：鼠标位移 > 5px 生成一个；0.6s 寿命；加法混合发光。
-//
-// 性能：每帧只多 1 次 DrawTexture + 粒子的 DrawRect 循环；无任何 native cursor 调用。
-//
-// 资源：
-//   res://EnderLilies/images/ui/cursor.png    ← 缺失时保留系统 cursor + 仅粒子尾迹
-// ============================================================================
-
 [HarmonyPatch(typeof(NRunMusicController), nameof(NRunMusicController.SetRunState))]
 public static class LilyCursorAttachPatch
 {
@@ -140,6 +114,7 @@ public partial class LilyCursorOverlay : CanvasLayer
     private const float SpawnDistanceThreshold = 5f;
     private const float ParticleLife = 0.6f;
     private const float DriftMax = 30f;
+    private static readonly Vector2 CursorHotspot = new(12f, 2f);
 
     private readonly List<Particle> _particles = new();
     private Vector2 _currentMousePos;
@@ -171,7 +146,7 @@ public partial class LilyCursorOverlay : CanvasLayer
     {
         float dt = (float)delta;
 
-        // 0. 守护 MouseMode = Hidden —— 游戏/BaseLib 可能在某些 UI 切换时把 MouseMode
+        // 0. 守护 MouseMode = Hidden —— 游戏或其他 UI 流程可能在切换时把 MouseMode
         //    改回 Visible（用户实测"系统 cursor 和 Lily cursor 同时出现"就是这种情况）。
         //    每帧一次字段比较 + 偶尔枚举赋值，开销远小于 SetCustomMouseCursor（后者涉及
         //    GPU 纹理上传）。对 Spine 动画性能无影响。
@@ -255,8 +230,7 @@ public partial class LilyCursorOverlay : CanvasLayer
         if (_cursorCanvas == null) return;
         var tex = LilyCursorController.CursorTex;
         if (tex == null) return;
-        var size = new Vector2(tex.GetWidth(), tex.GetHeight());
-        _cursorCanvas.DrawTexture(tex, _currentMousePos - size / 2f);
+        _cursorCanvas.DrawTexture(tex, _currentMousePos - CursorHotspot);
     }
 
     private struct Particle

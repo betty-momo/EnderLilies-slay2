@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using EnderLilies.Scripts.Orbs;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -39,6 +40,18 @@ public static class LilyVfx
         if (creatureNode == null) return null;
 
         return SpawnAt(scenePath, room.CombatVfxContainer, creatureNode.VfxSpawnPosition, offset, zIndex, topLevel: true, fallbackDuration: fallbackDuration);
+    }
+
+    public static void PlayGuardianUltimateSfx(AbstractGuardianOrb guardian)
+    {
+        PlayAudioStream(guardian.UltimateSfxPath, guardian.UltimateSfxVolumeDb);
+    }
+
+    public static Node2D? SpawnGuardianUltimateVfx(AbstractGuardianOrb guardian, Creature target)
+    {
+        var path = guardian.UltimateVfxScenePath;
+        if (string.IsNullOrWhiteSpace(path)) return null;
+        return SpawnOnCombatCreature(path, target, guardian.UltimateVfxOffset, guardian.UltimateVfxDuration, guardian.UltimateVfxZIndex);
     }
 
     public static Node2D? SpawnAtRestSitePlayer(string scenePath, Player player, Vector2 offset = default, double fallbackDuration = 1.0, int zIndex = 2000)
@@ -118,6 +131,27 @@ public static class LilyVfx
     private static void PlayPurifySfx()
     {
         try { SfxCmd.Play("event:/sfx/ui/enchant_shimmer"); } catch { }
+    }
+
+    private static void PlayAudioStream(string? path, float volumeDb = 0f)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !ResourceLoader.Exists(path)) return;
+        var stream = ResourceLoader.Load<AudioStream>(path, null, ResourceLoader.CacheMode.Reuse);
+        if (stream == null) return;
+
+        var host = NCombatRoom.Instance?.CombatVfxContainer ?? (Node?)NGame.Instance;
+        if (host == null) return;
+
+        var player = new AudioStreamPlayer
+        {
+            Name = "LilyOneShotSfx",
+            Stream = stream,
+            VolumeDb = volumeDb,
+            Bus = "Master"
+        };
+        host.AddChildSafely(player);
+        player.Finished += player.QueueFreeSafely;
+        player.Play();
     }
 
     private static void Shake(ShakeStrength strength, ShakeDuration duration)

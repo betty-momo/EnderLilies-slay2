@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,11 +10,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// 魔女的泡沫：2 费 / 稀有 / 能力 / 自身。
-/// 获得 1 层[gold]无实体[/gold] + Dexterity 层[gold]敏捷[/gold]。
-/// 升级：+1 敏捷。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 榄斿コ鐨勬场娌細2 璐?/ 绋€鏈?/ 鑳藉姏 / 鑷韩銆?/// 鑾峰緱 1 灞俒gold]鏃犲疄浣揫/gold] + Dexterity 灞俒gold]鏁忔嵎[/gold]銆?/// 鍗囩骇锛?1 鏁忔嵎銆?/// </summary>
 public class WitchBubble : LilyCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]

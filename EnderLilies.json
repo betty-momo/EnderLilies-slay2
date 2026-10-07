@@ -3,9 +3,15 @@
   "name": "终焉之莉莉",
   "author": "Betty",
   "description": "终焉之莉莉角色Mod",
-  "version": "1.0",
+  "version": "0.5.9",
   "has_pck": true,         
   "has_dll": true,        
-  "dependencies": ["BaseLib"],    
+  "dependencies": [
+    {
+      "id": "STS2-RitsuLib",
+      "min_version": "0.4.54"
+    }
+  ],
+  "min_game_version": "0.107.1",
   "affects_gameplay": true 
 }

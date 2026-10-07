@@ -6,10 +6,15 @@
         <LangVersion>12.0</LangVersion>
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+        <DefaultItemExcludes>$(DefaultItemExcludes);.godot\**;__tmp_*\**</DefaultItemExcludes>
 
         <!-- 改成你的杀戮尖塔2目录 -->
         <Sts2Dir>D:\SteamLibrary\steamapps\common\Slay the Spire 2</Sts2Dir>
         <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+        <RitsuLibReferenceTarget Condition="'$(RitsuLibReferenceTarget)' == ''">0.111.0</RitsuLibReferenceTarget>
+        <RitsuLibDir Condition="'$(RitsuLibDir)' == ''">D:\SteamLibrary\steamapps\workshop\content\2868840\3747602295</RitsuLibDir>
     </PropertyGroup>
 
     <ItemGroup>
@@ -22,19 +27,22 @@
             <HintPath>$(Sts2DataDir)\0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <!-- 新增：引用 BaseLib -->
-        <Reference Include="BaseLib">
-            <HintPath>$(Sts2Dir)\mods\BaseLib\BaseLib.dll</HintPath>
-            <Private>false</Private>
-        </Reference>
     </ItemGroup>
 
+    <Import Project="$(RitsuLibDir)\RitsuLib.References.props" />
+
     <ItemGroup>
+      <Folder Include="EnderLilies\images\cards\" />
       <Folder Include="EnderLilies\scenes\" />
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Remove="EnderLilies\scenes\LilyVisuals.cs" />
+      <Compile Remove=".godot\**" />
+      <EmbeddedResource Remove=".godot\**" />
+      <None Remove=".godot\**" />
+      <Compile Remove="__tmp_*\**" />
+      <EmbeddedResource Remove="__tmp_*\**" />
+      <None Remove="__tmp_*\**" />
     </ItemGroup>
 
     <!-- 自动复制dll和json -->

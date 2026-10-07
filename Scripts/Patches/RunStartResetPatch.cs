@@ -1,5 +1,6 @@
 using System.Reflection;
 using EnderLilies.Scripts.Managers;
+using EnderLilies.Scripts.RestSite;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Runs;
@@ -33,6 +34,7 @@ public static class RunStartResetPatch
         // 同 run 内跨战斗保留，现在这里是"开新 run"时机，应该清零。
         UltimateManager.ResetGauge();
         ErosionManager.ResetErosion();
-        GD.Print($"[EnderLilies] RunStartReset: gauge/erosion reset to 0 for new run.");
+        PurifyRestSiteOption.ResetKeepRestSiteOpen();
+        GD.Print($"[EnderLilies] RunStartReset: gauge/erosion/restsite-flag reset for new run.");
     }
 }

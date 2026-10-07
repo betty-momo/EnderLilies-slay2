@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using MegaCrit.Sts2.Core.Logging;
+using EnderLilies.Scripts.Relics;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 
@@ -14,17 +16,55 @@ public static class UltimateManager
     public const int MaxGauge = 20;
 
     private static readonly Dictionary<ulong, int> _gaugeByPlayer = new();
+    private static readonly HashSet<ulong> _pendingByPlayer = new();
     private static readonly Dictionary<ulong, List<Action<int, int>>> _listenersByPlayer = new();
     private static readonly List<Action<int, int>> _listeners = new();
 
     public static int Gauge => LocalContext.NetId.HasValue ? GetGauge(LocalContext.NetId.Value) : 0;
     public static bool IsFull => Gauge >= MaxGauge;
 
-    public static int GetGauge(Player? player) => player == null ? 0 : GetGauge(player.NetId);
+    public static int GetGauge(Player? player)
+    {
+        if (player == null) return 0;
+        RestorePersistedGauge(player);
+        return GetGauge(player.NetId);
+    }
 
     public static int GetGauge(ulong netId) => _gaugeByPlayer.TryGetValue(netId, out var value) ? value : 0;
 
     public static bool IsFullFor(Player? player) => GetGauge(player) >= MaxGauge;
+
+    public static bool IsUltimatePending(Player? player)
+    {
+        return player != null && _pendingByPlayer.Contains(player.NetId);
+    }
+
+    public static bool TryReserveUltimate(Player? player)
+    {
+        if (player == null) return false;
+        RestorePersistedGauge(player);
+
+        ulong netId = player.NetId;
+        int gauge = GetGauge(netId);
+        if (gauge < MaxGauge) return false;
+        if (!_pendingByPlayer.Add(netId)) return false;
+
+        NotifyListeners(netId, gauge, gauge);
+        return true;
+    }
+
+    public static void ReleaseUltimateReservation(Player? player)
+    {
+        if (player == null) return;
+        ReleaseUltimateReservation(player.NetId);
+    }
+
+    public static void ReleaseUltimateReservation(ulong netId)
+    {
+        if (!_pendingByPlayer.Remove(netId)) return;
+        int gauge = GetGauge(netId);
+        NotifyListeners(netId, gauge, gauge);
+    }
 
     public static void AddGauge(int amount)
     {
@@ -34,8 +74,8 @@ public static class UltimateManager
 
     public static void AddGauge(Player? player, int amount)
     {
-        if (player == null) return;
-        AddGauge(player.NetId, amount);
+        if (player == null || amount <= 0) return;
+        SetGauge(player, GetGauge(player) + amount);
     }
 
     public static void AddGauge(ulong netId, int amount)
@@ -53,11 +93,12 @@ public static class UltimateManager
     public static void ConsumeGauge(Player? player)
     {
         if (player == null) return;
-        SetGauge(player.NetId, 0);
+        SetGauge(player, 0);
     }
 
     public static void ResetGauge()
     {
+        _pendingByPlayer.Clear();
         foreach (var kv in _gaugeByPlayer.ToArray())
         {
             if (kv.Value != 0)
@@ -78,13 +119,14 @@ public static class UltimateManager
     {
         if (player == null) return;
         SetGauge(player.NetId, value);
+        PersistGauge(player, GetGauge(player.NetId));
     }
 
     public static void SetGauge(ulong netId, int value)
     {
         int clamped = Math.Clamp(value, 0, MaxGauge);
         int old = GetGauge(netId);
-        if (clamped == old) return;
+        if (clamped == old && _gaugeByPlayer.ContainsKey(netId)) return;
         _gaugeByPlayer[netId] = clamped;
         NotifyListeners(netId, old, clamped);
         // 注：此前写 user://EnderLilies.cfg 会跨 run 保留，
@@ -143,7 +185,7 @@ public static class UltimateManager
             foreach (var l in playerListeners.ToArray())
             {
                 try { l(oldValue, newValue); }
-                catch { /* ignore */ }
+                catch (Exception e) { Log.Warn($"[EnderLilies] UltimateManager listener threw (netId={netId}): {e.Message}"); }
             }
         }
         if (LocalContext.NetId == netId)
@@ -151,8 +193,54 @@ public static class UltimateManager
             foreach (var l in _listeners.ToArray())
             {
                 try { l(oldValue, newValue); }
-                catch { /* ignore */ }
+                catch (Exception e) { Log.Warn($"[EnderLilies] UltimateManager global listener threw (netId={netId}): {e.Message}"); }
             }
         }
+    }
+
+    private static void PersistGauge(Player player, int value)
+    {
+        var dullAmulet = player.GetRelic<DullAmulet>();
+        if (dullAmulet != null)
+        {
+            dullAmulet.SetSavedUltimateGauge(value);
+            return;
+        }
+        var pureAmulet = player.GetRelic<PureAmulet>();
+        if (pureAmulet != null)
+        {
+            pureAmulet.SetSavedUltimateGauge(value);
+            return;
+        }
+        player.GetRelic<FullAmulet>()?.SetSavedUltimateGauge(value);
+    }
+
+    public static void RestorePersistedGauge(Player? player, bool force = false)
+    {
+        if (player == null) return;
+        if (!force && _gaugeByPlayer.ContainsKey(player.NetId)) return;
+
+        int saved;
+        var dullAmulet = player.GetRelic<DullAmulet>();
+        if (dullAmulet != null)
+        {
+            saved = dullAmulet.SavedUltimateGauge;
+        }
+        else
+        {
+            var pureAmulet = player.GetRelic<PureAmulet>();
+            if (pureAmulet != null)
+            {
+                saved = pureAmulet.SavedUltimateGauge;
+                SetGauge(player.NetId, Math.Clamp(saved, 0, MaxGauge));
+                return;
+            }
+
+            var fullAmulet = player.GetRelic<FullAmulet>();
+            if (fullAmulet == null) return;
+            saved = fullAmulet.SavedUltimateGauge;
+        }
+
+        SetGauge(player.NetId, Math.Clamp(saved, 0, MaxGauge));
     }
 }

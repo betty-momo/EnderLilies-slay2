@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
 using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -11,11 +11,8 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// 隐秘之力：1 费 / 普通 / 技能 / 自身
-/// 获得 2 层[gold]残渣[/gold]；立即随机强化牌组中的一张[gold]魂灵[/gold]卡，强化量 = 当前残渣层数。
-/// 升级：+1 残渣（3 层）。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 闅愮涔嬪姏锛? 璐?/ 鏅€?/ 鎶€鑳?/ 鑷韩
+/// 鑾峰緱 2 灞俒gold]娈嬫福[/gold]锛涚珛鍗抽殢鏈哄己鍖栫墝缁勪腑鐨勪竴寮燵gold]榄傜伒[/gold]鍗★紝寮哄寲閲?= 褰撳墠娈嬫福灞傛暟銆?/// 鍗囩骇锛?1 娈嬫福锛? 灞傦級銆?/// </summary>
 public class HiddenPower : LilyCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
@@ -34,22 +31,12 @@ public class HiddenPower : LilyCard
 
         int gain = base.DynamicVars["Amount"].IntValue;
 
-        // 1. 先获得 N 层残渣
-        await PowerCmd.Apply<ResiduePower>(creature, gain, creature, this);
+        await LilyCombatMechanics.ApplyResidue(creature, gain, creature, this);
 
-        // 2. 立即强化一张魂灵卡（强化量 = 当前残渣层数，不消耗）
-        //    一代 ReinforceRandomSpiritAction：扫描 抽/手/弃 三个牌堆，不过滤 residueBonus。
-        var residue = creature.GetPower<ResiduePower>();
-        if (residue != null && residue.Amount > 0 && creature.Player != null)
-        {
-            var eligible = CollectSpiritCards(creature.Player);
-            if (eligible.Count > 0)
-            {
-                var rng = creature.Player.RunState.Rng.CombatCardSelection;
-                var picked = rng.NextItem(eligible);
-                await picked!.ApplyResidue(residue.Amount, choiceContext);
-            }
-        }
+        // 2. 绔嬪嵆寮哄寲涓€寮犻瓊鐏靛崱锛堝己鍖栭噺 = 褰撳墠娈嬫福灞傛暟锛屼笉娑堣€楋級
+        await LilyCombatMechanics.ReinforceRandomSpiritCardWithCurrentResidue(
+            choiceContext,
+            creature.Player);
     }
 
     protected override void OnUpgrade()

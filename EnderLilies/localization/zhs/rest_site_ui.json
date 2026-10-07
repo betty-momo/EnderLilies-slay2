@@ -1,5 +1,12 @@
 {
   "OPTION_PURIFY.name": "净化",
-  "OPTION_PURIFY.description": "消耗 [orange]10 点侵蚀[/orange]，移除莉莉身上的污痕。",
-  "OPTION_PURIFY.descriptionDisabled": "[red]侵蚀不足 10 点，无法净化。[/red]"
+  "OPTION_PURIFY.description": "消耗[orange]当前全部侵蚀[/orange]，按当前侵蚀达到的最高档位获得对应效果。\n当前侵蚀：[blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\n当前效果：{Effect}",
+  "OPTION_PURIFY.descriptionDisabled": "[red]侵蚀不足 10 点，无法净化。[/red]\n当前侵蚀：[blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\n当前效果：{Effect}",
+  "OPTION_PURIFY.currentEffect.none": "无",
+  "OPTION_PURIFY.currentEffect.heal": "回复 [blue]{Heal}[/blue] 点生命。",
+  "OPTION_PURIFY.currentEffect.upgrade": "升级一张牌。",
+  "OPTION_PURIFY.currentEffect.remove": "移除一张牌。",
+  "OPTION_PURIFY.currentEffect.transformUpgrade": "变化一张牌并将其升级。",
+  "OPTION_PURIFY.currentEffect.randomRelic": "获得一件随机罕见遗物。",
+  "OPTION_PURIFY.currentEffect.fullAmulet": "净化纯净吊坠。"
 }

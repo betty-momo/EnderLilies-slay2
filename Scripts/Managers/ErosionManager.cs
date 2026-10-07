@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MegaCrit.Sts2.Core.Logging;
 using System.Threading.Tasks;
+using EnderLilies.Scripts.Cards;
 using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 
@@ -17,7 +21,7 @@ namespace EnderLilies.Scripts.Managers;
 ///   2. 在战斗开始时给玩家施加对应层数的 ErosionPower
 ///   3. 广播侵蚀度变化（给后续的形态切换 / 污染牌生成等逻辑用）
 ///
-/// 暂不跨 run 持久化（Phase A 范畴）。Phase D 再考虑接入 BaseLib.Config 或 CustomSingletonModel。
+/// 侵蚀保存在莉莉遗物的附加状态中，并在战斗开始时恢复。
 /// </summary>
 public static class ErosionManager
 {
@@ -31,7 +35,12 @@ public static class ErosionManager
 
     public static bool IsMax => Erosion >= MaxErosion;
 
-    public static int GetErosion(Player? player) => player == null ? 0 : GetErosion(player.NetId);
+    public static int GetErosion(Player? player)
+    {
+        if (player == null) return 0;
+        RestorePersistedErosion(player);
+        return GetErosion(player.NetId);
+    }
 
     public static int GetErosion(ulong netId) => _erosionByPlayer.TryGetValue(netId, out var value) ? value : 0;
 
@@ -43,8 +52,8 @@ public static class ErosionManager
 
     public static void AddErosion(Player? player, int amount)
     {
-        if (player == null) return;
-        AddErosion(player.NetId, amount);
+        if (player == null || amount <= 0) return;
+        SetErosion(player, GetErosion(player) + amount);
     }
 
     public static void AddErosion(ulong netId, int amount)
@@ -61,8 +70,8 @@ public static class ErosionManager
 
     public static void ReduceErosion(Player? player, int amount)
     {
-        if (player == null) return;
-        ReduceErosion(player.NetId, amount);
+        if (player == null || amount <= 0) return;
+        SetErosion(player, GetErosion(player) - amount);
     }
 
     public static void ReduceErosion(ulong netId, int amount)
@@ -81,13 +90,14 @@ public static class ErosionManager
     {
         if (player == null) return;
         SetErosion(player.NetId, value);
+        PersistErosion(player, GetErosion(player.NetId));
     }
 
     public static void SetErosion(ulong netId, int value)
     {
         int clamped = Math.Clamp(value, 0, MaxErosion);
         int current = GetErosion(netId);
-        if (clamped == current) return;
+        if (clamped == current && _erosionByPlayer.ContainsKey(netId)) return;
 
         _erosionByPlayer[netId] = clamped;
         NotifyListeners(netId, current, clamped);
@@ -161,8 +171,9 @@ public static class ErosionManager
         {
             foreach (var l in playerListeners.ToArray())
             {
+                // 防御性：一个监听器坏了不影响其它，但要留痕。
                 try { l(oldValue, newValue); }
-                catch { /* 防御性：一个监听器坏了不影响其它 */ }
+                catch (Exception e) { Log.Warn($"[EnderLilies] ErosionManager listener threw (netId={netId}): {e.Message}"); }
             }
         }
         if (LocalContext.NetId == netId)
@@ -170,20 +181,78 @@ public static class ErosionManager
             foreach (var l in _listeners.ToArray())
             {
                 try { l(oldValue, newValue); }
-                catch { /* 防御性：一个监听器坏了不影响其它 */ }
+                catch (Exception e) { Log.Warn($"[EnderLilies] ErosionManager global listener threw (netId={netId}): {e.Message}"); }
             }
         }
     }
 
+    private static void PersistErosion(Player player, int value)
+    {
+        var dullAmulet = player.GetRelic<DullAmulet>();
+        if (dullAmulet != null)
+        {
+            dullAmulet.SetSavedErosion(value);
+            return;
+        }
+        var pureAmulet = player.GetRelic<PureAmulet>();
+        if (pureAmulet != null)
+        {
+            pureAmulet.SetSavedErosion(value);
+            return;
+        }
+        player.GetRelic<FullAmulet>()?.SetSavedErosion(value);
+    }
+
+    public static void RestorePersistedErosion(Player? player, bool force = false)
+    {
+        if (player == null) return;
+        if (!force && _erosionByPlayer.ContainsKey(player.NetId)) return;
+
+        int saved;
+        var dullAmulet = player.GetRelic<DullAmulet>();
+        if (dullAmulet != null)
+        {
+            saved = dullAmulet.SavedErosion;
+        }
+        else
+        {
+            var pureAmulet = player.GetRelic<PureAmulet>();
+            if (pureAmulet != null)
+            {
+                saved = pureAmulet.SavedErosion;
+                SetErosion(player.NetId, Math.Clamp(saved, 0, MaxErosion));
+                return;
+            }
+
+            var fullAmulet = player.GetRelic<FullAmulet>();
+            if (fullAmulet == null) return;
+            saved = fullAmulet.SavedErosion;
+        }
+
+        SetErosion(player.NetId, Math.Clamp(saved, 0, MaxErosion));
+    }
+
     /// <summary>
     /// 战斗开始钩子：若侵蚀度 > 0，给指定玩家施加对应层数的 ErosionPower。
-    /// 调用方通常是 LilyCharacter 或一个 Harmony Patch。Phase A 暂未接线，但 API 已就绪。
+    /// 调用方通常是战斗初始化补丁。
     /// </summary>
     public static async Task ApplyErosionAtCombatStart(Creature playerCreature)
     {
         if (playerCreature == null) return;
-        int erosion = GetErosion(playerCreature.Player);
+
+        Player? player = playerCreature.Player;
+        if (player == null) return;
+
+        int erosion = GetErosion(player);
         if (erosion <= 0) return;
+
         await PowerCmd.Apply<ErosionPower>(playerCreature, erosion, playerCreature, null, silent: false);
+
+        int contaminationCount = erosion / 10;
+        for (int i = 0; i < contaminationCount; i++)
+        {
+            var contamination = playerCreature.CombatState!.CreateCard<Contamination>(player);
+            await CardPileCmd.AddGeneratedCardToCombat(contamination, PileType.Discard, addedByPlayer: true);
+        }
     }
 }

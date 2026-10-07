@@ -1,3 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Godot;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+
 namespace EnderLilies.Scripts.Orbs;
 
 /// <summary>
@@ -37,13 +44,101 @@ public abstract class AbstractGuardianOrb : CustomOrbModel
     public virtual float SpineScale => 0.5f;
 
     /// <summary>
+    /// Horizontal orientation used while <see cref="CustomOrbModel.DefaultSpineAnim"/> is playing.
+    /// Some source animations contain their own horizontal flip even when the other
+    /// animations in the same skeleton use the standard guardian orientation.
+    /// </summary>
+    public virtual float IdleSpineFacingMultiplier => 1f;
+
+    /// <summary>
+    /// Key used by the Lily-side formation renderer. Guardians with the same key
+    /// share one visible Spine body, matching the StS1 "same ID only draws once" behavior.
+    /// </summary>
+    public virtual string FormationKey => Id.ToString();
+
+    /// <summary>
+    /// Extra local offset applied on top of the formation slot. Use this for per-guardian
+    /// tuning without changing the shared slot layout.
+    /// </summary>
+    public virtual Vector2 FormationOffset => Vector2.Zero;
+
+    /// <summary>
+    /// Extra visual scale multiplier applied after <see cref="SpineScale"/> and the slot scale.
+    /// </summary>
+    public virtual float FormationScaleMultiplier => 1f;
+
+    /// <summary>
+    /// Extra Z offset for guardians that need to render slightly before/after other guardians
+    /// within the Lily formation layer.
+    /// </summary>
+    public virtual int FormationZIndexOffset => 0;
+
+    /// <summary>
     /// 奥义（Evoke）释放时守护者 Spine 播放的攻击动画名（一次性，播完自动回 idle）。
     /// 对应一代：
     /// <list type="bullet">
     ///   <item><description>BlackKnightOrb.triggerUltimate → <c>s5000_Unknown/attack_SP_Lv3</c></description></item>
-    ///   <item><description>CielOrb.triggerUltimate → <c>e5020_Old_Sister/attack_A</c>（二代实际 <c>s5010_Younger_Sister/attack_A</c>）</description></item>
+    ///   <item><description>CielOrb.triggerUltimate → <c>e5020_Old_Sister/attack_A</c></description></item>
+    ///   <item><description>SiegridOrb.triggerUltimate → <c>s5010_Younger_Sister/attack_A</c></description></item>
     /// </list>
     /// 返回 null 表示该 Orb 不要求单独攻击动画（Evoke 时不切换动画）。
     /// </summary>
     public virtual string? AttackSpineAnim => null;
+
+    public virtual string? UltimateSpineDataPath => null;
+
+    public virtual string? UltimateSpineAnim => null;
+
+    public virtual string? UltimateSpineSkin => null;
+
+    public virtual string[]? UltimateSpineSkins => null;
+
+    public virtual float UltimateSpineScale => SpineScale;
+
+    public virtual Vector2 UltimateSpineOffset => Vector2.Zero;
+
+    public virtual double UltimateSpineDuration => 1.25;
+
+    public virtual bool HideFormationSpineDuringUltimate => false;
+
+    /// <summary>
+    /// Attack animation to play for this specific ultimate trigger.
+    /// Override when an orb has multiple equivalent visual attacks.
+    /// </summary>
+    public virtual string? PickAttackSpineAnim()
+    {
+        return AttackSpineAnim;
+    }
+
+    /// <summary>
+    /// Chooses combat target ids for the custom guardian ultimate action. These ids are
+    /// serialized with the action so multiplayer clients resolve the same targets.
+    /// </summary>
+    public virtual IReadOnlyList<uint> CreateUltimateTargetIds()
+    {
+        return Array.Empty<uint>();
+    }
+
+    /// <summary>
+    /// Executes a manually-triggered guardian ultimate using target ids selected when
+    /// the synchronized action was enqueued.
+    /// </summary>
+    public virtual Task<IEnumerable<Creature>> EvokeUltimate(
+        PlayerChoiceContext playerChoiceContext,
+        IReadOnlyList<uint> targetIds)
+    {
+        return Evoke(playerChoiceContext);
+    }
+
+    public virtual string? UltimateVfxScenePath => null;
+
+    public virtual string? UltimateSfxPath => null;
+
+    public virtual Vector2 UltimateVfxOffset => new(0f, -20f);
+
+    public virtual double UltimateVfxDuration => 0.75;
+
+    public virtual int UltimateVfxZIndex => 2200;
+
+    public virtual float UltimateSfxVolumeDb => 0f;
 }

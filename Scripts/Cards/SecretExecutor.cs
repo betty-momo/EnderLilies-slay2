@@ -1,11 +1,8 @@
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using BaseLib.Utils;
 using EnderLilies.Scripts.Pools;
-using EnderLilies.Scripts.Powers;
+using EnderLilies.Scripts.Utils;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -14,12 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace EnderLilies.Scripts.Cards;
 
 /// <summary>
-/// 暗处的处刑者：2 费 / 罕见 / 攻击 / 指定敌人 — [gold]魂灵[/gold]。
-/// 造成 Damage 伤害，目标获得等量[gold]污秽[/gold]，
-/// 随机强化手牌中一张其他[gold]魂灵[/gold]牌（+1 残渣强化）。
-/// 升级：15 → 18 伤害。
-/// </summary>
-[Pool(typeof(LilyCardPool))]
+/// 閺嗘顦╅惃鍕槱閸掓垼鈧拑绱? 鐠?/ 缂冩洝顫?/ 閺€璇插毊 / 閹稿洤鐣鹃弫灞兼眽 閳?[gold]姒勫倻浼抂/gold]閵?/// 闁姵鍨?Damage 娴笺倕顔婇敍灞借嫙闂呭繑婧€瀵搫瀵查幍瀣娑擃厺绔村鐘插従娴犳湷gold]姒勫倻浼抂/gold]閻楀矉绱?1 濞堝绂忓鍝勫閿涘鈧?/// 閸楀洨楠囬敍?5 閳?18 娴笺倕顔婇妴?/// </summary>
 public class SecretExecutor : LilyCard
 {
     public override bool HasSpiritTag => true;
@@ -37,39 +29,18 @@ public class SecretExecutor : LilyCard
     {
         if (cardPlay.Target == null) return;
 
-        // 1. 伤害
-        AttackCommand cmd = await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        // 2. 给目标施加 **实际打出** 伤害等量的污秽
-        // 一代 `new CorruptionPower(m, this.damage)` 的 this.damage 是 calculateCardDamage 后
-        // 的动态值（含力量/易伤/Erosion Additive 等 hook 加成）。二代的等价是 DamageResult.TotalDamage
-        // （被格挡 + 实际扣血）加上 OverkillDamage（超出血量的部分）—— 代表"命中前的期望伤害"。
-        int filthLayers = cmd.Results.Sum(r => r.TotalDamage + r.OverkillDamage);
-        if (cardPlay.Target.IsAlive && filthLayers > 0)
-        {
-            await PowerCmd.Apply<FilthPower>(cardPlay.Target, filthLayers, base.Owner.Creature, this);
-        }
-
-        // 3. 随机强化手牌中一张其他魂灵牌
-        var hand = PileType.Hand.GetPile(base.Owner);
-        var spirits = hand.Cards
-            .OfType<LilyCard>()
-            .Where(c => c != this && c.HasSpiritTag)
-            .ToList();
-
-        if (spirits.Count > 0)
-        {
-            var rng = base.Owner.RunState.Rng.CombatCardSelection;
-            var picked = rng.NextItem(spirits);
-            if (picked != null)
-            {
-                await picked.ApplyResidue(1, choiceContext);
-            }
-        }
+        // 2. 闂呭繑婧€瀵搫瀵查幍瀣娑擃厺绔村鐘插従娴犳牠鐡婇悘鐢靛
+        await LilyCombatMechanics.ReinforceRandomSpiritCardWithCurrentResidue(
+            choiceContext,
+            base.Owner,
+            handOnly: true,
+            c => c != this);
     }
 
     protected override void OnUpgrade()
