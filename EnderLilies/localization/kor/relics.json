@@ -1,0 +1,11 @@
+{
+  "ENDER_LILIES_RELIC_DULL_AMULET.title": "역병 걸린 부적",
+  "ENDER_LILIES_RELIC_DULL_AMULET.description": "릴리는 [gold]흑기사[/gold]로 각 전투를 시작합니다.\n차단되지 않은 피해를 입힐 때마다 피해를 입은 대상에게 [blue]1[/blue] [gold]오염[/gold]를 적용합니다.\n턴이 끝나면 사용하지 않은 에너지당 [blue]2[/blue] [gold]잔여물[/gold]를 얻습니다.",
+  "ENDER_LILIES_RELIC_DULL_AMULET.flavor": "[sine]\"수천년이 지난 후에도... 마음의 역병은 여전히 ​​부적에 달라붙어 정화의 빛을 묻고 있습니다.\"[/sine]",
+  "ENDER_LILIES_RELIC_FULL_AMULET.title": "정화된 부적",
+  "ENDER_LILIES_RELIC_FULL_AMULET.description": "침식이 완전히 정화되었다는 증거입니다.",
+  "ENDER_LILIES_RELIC_FULL_AMULET.flavor": "[sine][white]\"재앙이 흩어지고 정화의 빛이 다시 한 번 빛납니다. 백색 여사제와 그녀의 수호자가 걸어온 여정의 증거입니다.\"[/white][/sine]",
+  "ENDER_LILIES_RELIC_PURE_AMULET.title": "순수한 부적",
+  "ENDER_LILIES_RELIC_PURE_AMULET.description": "릴리는 [gold]흑기사[/gold]와 함께 각 전투를 시작합니다.\n적의 공격을 성공적으로 차단할 때마다 해당 적에게 [blue]{BlockFilth}[/blue] [gold]오염[/gold]를 적용합니다.\n차단되지 않은 피해를 입힐 때마다 손상된 대상에 [blue]{DamageFilth}[/blue] [gold]오염[/gold]를 적용합니다.\n[blue]{ResidueInterval}[/blue] 턴마다 턴 시작 시 [gold]잔여물[/gold]이(가) 사용되지 않습니다.",
+  "ENDER_LILIES_RELIC_PURE_AMULET.flavor": "[sine][white]\"정화와 시간이 마침내 대재앙을 극복했습니다... 그러나 그것은 사라지지 않을 것입니다. 이제 그것은 당신에게 도움이 됩니다.\"[/white][/sine]"
+}

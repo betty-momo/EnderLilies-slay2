@@ -1,0 +1,12 @@
+{
+  "OPTION_PURIFY.name": "Очистите",
+  "OPTION_PURIFY.description": "Потратьте [orange]всей текущей эрозии[/orange] и получите эффект, основанный на наивысшем достигнутом уровне эрозии.\nТекущая эрозия: [blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\nТекущий эффект: {Effect}",
+  "OPTION_PURIFY.descriptionDisabled": "[red]Для очистки требуется не менее 10 единиц эрозии.[/red]\nТекущая эрозия: [blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\nТекущий эффект: {Effect}",
+  "OPTION_PURIFY.currentEffect.none": "Нет.",
+  "OPTION_PURIFY.currentEffect.heal": "Восстановите [blue]{Heal}[/blue] ОЗ.",
+  "OPTION_PURIFY.currentEffect.upgrade": "Обновите карту.",
+  "OPTION_PURIFY.currentEffect.remove": "Удалить карту.",
+  "OPTION_PURIFY.currentEffect.transformUpgrade": "Преобразуйте карту, а затем улучшите ее.",
+  "OPTION_PURIFY.currentEffect.randomRelic": "Получите случайную необычную реликвию.",
+  "OPTION_PURIFY.currentEffect.fullAmulet": "Очистите чистый амулет."
+}

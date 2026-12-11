@@ -1,0 +1,17 @@
+{
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.title": "Лили",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.titleObject": "Лили",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.description": "Выжившая Белая Жрица с [purple] Края Земли[/purple].\n В своем путешествии по очищению Зараженных она прибывает в Шпиль и призывает [purple] Стражей[/purple], чтобы они сражались за нее.",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounSubject": "она",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounObject": "ее",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounPossessive": "ее",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.possessiveAdjective": "ее",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.banter.alive.endTurnPing": "[sine]...Пожалуйста, подождите...[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.banter.dead.endTurnPing": "[sine]...[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.aromaPrinciple": "[sine][white]...Очистить...[/white][/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.goldMonologue": "[sine]Могут ли эти фрагменты... пробудить память?[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.eventDeathPrevention": "Это еще... еще не закончилось...",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.cardsModifierTitle": "Карты Лилии",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.cardsModifierDescription": "Карты Белой Жрицы появятся в наградах.",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.unlockText": "Выиграйте один раз с помощью [pink]любого персонажа[/pink], чтобы разблокировать Лили."
+}

@@ -1,0 +1,11 @@
+{
+  "ENDER_LILIES_RELIC_DULL_AMULET.title": "Заражённый амулет",
+  "ENDER_LILIES_RELIC_DULL_AMULET.description": "Лили начинает каждый бой с [gold]Черный рыцарь[/gold].\nКаждый раз, когда вы наносите разблокированный урон, примените [blue]1[/blue] [gold]Скверна[/gold] к поврежденной цели.\nВ конце вашего хода получите [blue]2[/blue] [gold]Остаток[/gold] за каждую неизрасходованную Энергию.",
+  "ENDER_LILIES_RELIC_DULL_AMULET.flavor": "[sine]«Даже спустя тысячи лет... порча сердца все еще цепляется за амулет, хороня свет очищения».[/sine]",
+  "ENDER_LILIES_RELIC_FULL_AMULET.title": "Очищенный амулет",
+  "ENDER_LILIES_RELIC_FULL_AMULET.description": "Доказательство того, что Эрозия полностью очищена.",
+  "ENDER_LILIES_RELIC_FULL_AMULET.flavor": "[sine][white]«Морья рассеялась, и свет очищения сияет снова — доказательство путешествия, пройденного Белой Жрицей и ее Стражами».[/white][/sine]",
+  "ENDER_LILIES_RELIC_PURE_AMULET.title": "Чистый Амулет",
+  "ENDER_LILIES_RELIC_PURE_AMULET.description": "Лили начинает каждый бой с [gold]Черный рыцарь[/gold].\nКаждый раз, когда вы успешно блокируете вражескую атаку, примените [blue]{BlockFilth}[/blue] [gold]Скверна[/gold] к этому врагу.\nКаждый раз, когда вы наносите разблокированный урон, примените [blue]{DamageFilth}[/blue] [gold]Скверна[/gold] к поврежденной цели.\nКаждые ходы [blue]{ResidueInterval}[/blue] ваш [gold]Остаток[/gold] не тратится в начале вашего хода.",
+  "ENDER_LILIES_RELIC_PURE_AMULET.flavor": "[sine][white]\"Очищение и время наконец победили Мор... но оно не исчезнет. Теперь оно служит вам.\"[/white][/sine]"
+}

@@ -1,0 +1,12 @@
+{
+  "OPTION_PURIFY.name": "정화하다",
+  "OPTION_PURIFY.description": "[orange]현재 모든 침식[/orange]을 사용하고 도달한 최고 침식 등급에 따라 효과를 얻습니다.\n현재 침식: [blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\n현재 효과: {Effect}",
+  "OPTION_PURIFY.descriptionDisabled": "[red]정화하려면 최소 10의 침식이 필요합니다.[/red]\n현재 침식: [blue]{Erosion}[/blue]/[blue]{MaxErosion}[/blue]\n현재 효과: {Effect}",
+  "OPTION_PURIFY.currentEffect.none": "없음.",
+  "OPTION_PURIFY.currentEffect.heal": "[blue]{Heal}[/blue] HP를 치유합니다.",
+  "OPTION_PURIFY.currentEffect.upgrade": "카드를 업그레이드하세요.",
+  "OPTION_PURIFY.currentEffect.remove": "카드를 제거합니다.",
+  "OPTION_PURIFY.currentEffect.transformUpgrade": "카드를 변환한 다음 업그레이드하세요.",
+  "OPTION_PURIFY.currentEffect.randomRelic": "무작위로 희귀한 유물을 획득하세요.",
+  "OPTION_PURIFY.currentEffect.fullAmulet": "순수한 부적을 정화하세요."
+}

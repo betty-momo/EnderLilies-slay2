@@ -1,0 +1,17 @@
+{
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.title": "릴리",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.titleObject": "릴리",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.description": "[purple]Land's End[/purple]에서 살아남은 백인 여사제입니다.\n 역병을 정화하기 위한 여정에서 그녀는 첨탑에 도착하여 자신을 위해 싸울 [purple]수호자s[/purple]을(를) 소환합니다.",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounSubject": "그녀는",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounObject": "그녀는",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.pronounPossessive": "그녀는",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.possessiveAdjective": "그녀는",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.banter.alive.endTurnPing": "[sine]...잠시 기다려 주십시오...[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.banter.dead.endTurnPing": "[sine]...[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.aromaPrinciple": "[sine][white]...정제...[/white][/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.goldMonologue": "[sine]이 조각은... 기억을 깨우시나요?[/sine]",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.eventDeathPrevention": "아직... 끝나지 않았습니다...",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.cardsModifierTitle": "릴리 카드",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.cardsModifierDescription": "흰색 여사제 카드가 보상에 등장합니다.",
+  "ENDER_LILIES_CHARACTER_LILY_CHARACTER.unlockText": "[pink]모든 캐릭터[/pink]로 한 번 승리하여 릴리를 잠금 해제하세요."
+}
